@@ -1,0 +1,737 @@
+AP ECONOMIC INTELLIGENCE AI
+Part 4 – Economic Intelligence and Machine Learning
+Chapters 16–20 | Research, Design and Implementation Blueprint
+
+This part develops the core analytical intelligence of the project. It explains how the system will evaluate Andhra Pradesh districts, understand sector-wise economic performance, classify districts using machine learning, discover development patterns through clustering, and build advanced ensemble models.
+Chapter 16 – District-Wise Economic Performance Analysis
+16.1 Introduction to District-Wise Economic Analysis
+District-wise economic performance analysis evaluates the economic condition, development level, growth pattern and investment potential of each district in Andhra Pradesh.
+
+The system should compare districts using measurable economic indicators rather than relying on population or total economic output alone.
+
+The analysis will consider:
+- Gross District Domestic Product (GDDP).
+- Net District Domestic Product (NDDP).
+- Per capita income.
+- Annual economic growth.
+- Agricultural and industrial contribution.
+- Employment and workforce participation.
+- Infrastructure availability.
+- Human development indicators.
+- Investment and market accessibility.
+The primary objective is to identify economically advanced districts, emerging districts, developing districts and districts requiring targeted development support.
+16.2 District Economic Performance Indicators
+The system will maintain a structured collection of indicators.
+Category	Indicators
+Economic output	GDDP, NDDP, per capita income
+Growth	Annual growth rate, CAGR
+Agriculture	Crop production, cultivated area, irrigation
+Livestock	Cattle population, buffalo population, livestock density
+Industry	Industrial units, manufacturing contribution
+Employment	Workforce participation, employment distribution
+Infrastructure	Roads, electricity, transport connectivity
+Human development	Literacy, health and education indicators
+Investment	Capital investment, project activity
+Market access	Distance to ports, industrial corridors and markets
+Each indicator must include its source, year, geographical unit, measurement unit and price basis wherever applicable.
+16.3 Economic Growth Measurement
+Economic growth measures the change in economic output between two periods.
+
+Annual growth rate:
+\[
+Growth_t=\frac{GDP_t-GDP_{t-1}}{GDP_{t-1}}\times100
+\]
+
+Compound Annual Growth Rate:
+\[
+CAGR=\left[\left(\frac{V_f}{V_i}\right)^{1/n}-1\right]\times100
+\]
+
+Where:
+- \(V_f\) = Final economic value.
+- \(V_i\) = Initial economic value.
+- \(n\) = Number of years.
+For district comparisons, the system should distinguish current-price growth from constant-price growth. Constant-price growth is more appropriate for assessing real economic expansion because it adjusts for price changes.
+16.4 Per Capita Economic Performance
+A district with a high total GDDP does not necessarily have high income per person.
+
+Per capita income provides a population-adjusted measure.
+\[
+PCI=\frac{NDDP}{Population}
+\]
+
+The system should compare:
+1. Total economic output.
+2. Net economic output.
+3. Per capita income.
+4. Population growth.
+5. Economic growth per person.
+This prevents large-population districts from automatically receiving higher development ratings.
+16.5 District Performance Comparison Framework
+The platform will provide district comparisons through:
+- Highest and lowest GDDP.
+- Highest and lowest per capita income.
+- Fastest and slowest economic growth.
+- Sector-wise economic contribution.
+- Agriculture-dependent districts.
+- Industry-oriented districts.
+- Infrastructure gaps.
+- Investment opportunity indicators.
+The comparison engine should support year-wise, district-wise and sector-wise filters.
+
+Historical district comparisons must use consistent geographical boundaries. Where district boundaries have changed, the system should use the documented historical district crosswalk established in Chapter 10.
+16.6 Statistical Analysis of District Performance
+The system will use descriptive and comparative statistical methods.
+
+Mean:
+\[
+\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i
+\]
+
+Standard deviation:
+\[
+\sigma=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n}}
+\]
+
+Coefficient of variation:
+\[
+CV=\frac{\sigma}{\bar{x}}\times100
+\]
+
+These methods help identify:
+- Differences in economic performance.
+- Variability among districts.
+- Concentration of economic activity.
+- Unequal development patterns.
+- Districts with unusually high or low indicator values.
+Statistical outliers should be investigated before being treated as genuine economic anomalies.
+16.7 Interactive Economic Performance Dashboard
+blog.csdn.net
+
+
+The dashboard will contain:
+
+Top KPI cards
+- Total districts analysed.
+- Average district per capita income.
+- Average real economic growth.
+- Highest-performing district.
+- Districts with available investment indicators.
+Analytical visualisations
+- District-wise GDDP comparison.
+- Per capita income ranking.
+- Economic growth trend.
+- Sector contribution charts.
+- District performance heatmap.
+- Historical economic comparison.
+Interactive functionality
+- District selection.
+- Year selection.
+- Economic indicator selection.
+- Sector filters.
+- Export to Excel and PDF.
+- District comparison reports.
+The dashboard should display the data coverage period and source information alongside important indicators.
+16.8 Expected Research Outcomes and Implementation Deliverables
+The chapter will produce:
+1. District economic performance dataset.
+2. Economic growth calculation module.
+3. Per capita income analysis module.
+4. District comparison engine.
+5. District performance dashboard.
+6. Statistical analysis reports.
+7. District-level economic profiles.
+8. Data-quality and geographical comparability documentation.
+The results will establish the analytical foundation for sector intelligence, classification and investment opportunity modelling.
+Chapter 17 – Sector-Wise Economic Intelligence
+17.1 Introduction to Sector-Wise Economic Intelligence
+Sector-wise economic intelligence evaluates the contribution of different economic sectors to district development.
+
+A district's economic strength depends not only on its overall output but also on the structure of its economy.
+
+For example:
+- An agriculture-oriented district may depend heavily on crop production and allied activities.
+- An industrial district may have substantial manufacturing and infrastructure activity.
+- A service-oriented district may have strong trade, transportation, finance and information technology activities.
+The proposed system will analyse these differences and identify opportunities for balanced economic development.
+17.2 Identification of Major Economic Sectors
+The system will classify economic activities into three broad sectors.
+
+Primary sector
+- Agriculture.
+- Horticulture.
+- Fisheries.
+- Livestock.
+- Forestry.
+- Mining and quarrying.
+Secondary sector
+- Manufacturing.
+- Construction.
+- Electricity.
+- Gas and water supply.
+- Industrial processing.
+Tertiary sector
+- Trade and commerce.
+- Transportation.
+- Tourism.
+- Banking and finance.
+- Information technology.
+- Education.
+- Healthcare.
+- Other services.
+Where data permits, the system will further divide these categories into detailed sub-sectors.
+17.3 Sector Contribution Analysis
+The contribution of a sector to district economic output can be calculated as:
+\[
+SectorShare=\frac{SectorGVA}{TotalGVA}\times100
+\]
+
+For example, if a district has a total GVA of ₹10,000 crore and agriculture contributes ₹2,500 crore:
+\[
+AgricultureShare=\frac{2500}{10000}\times100=25\%
+\]
+
+This is an illustrative calculation, not an actual district statistic.
+
+The system should use comparable GVA data from the same reference year and price basis.
+17.4 Agriculture and Allied Sector Intelligence
+Agriculture and allied activities are important components of Andhra Pradesh's economy.
+
+The system will analyse:
+- Crop-wise production.
+- Cultivated area.
+- Irrigation coverage.
+- Crop productivity.
+- Livestock population.
+- Fisheries and aquaculture indicators.
+- Agricultural market accessibility.
+- Weather-related exposure.
+Crop productivity:
+\[
+Productivity=\frac{TotalProduction}{CultivatedArea}
+\]
+
+Livestock density:
+\[
+LivestockDensity=\frac{LivestockPopulation}{GeographicalArea}
+\]
+
+The analysis will identify districts with agricultural strengths, productivity limitations, livestock opportunities and potential for value-added agricultural industries.
+
+Historical livestock census data from 2007 and 2019 should be analysed at their original geographical level unless a defensible district-boundary crosswalk is available.
+17.5 Industrial and Manufacturing Intelligence
+The industrial intelligence module will examine:
+- Industrial units.
+- Manufacturing activity.
+- Industrial investment.
+- Employment generation.
+- Industrial infrastructure.
+- Industrial parks and clusters.
+- Logistics connectivity.
+- Access to ports and transport corridors.
+Industrial investment intensity:
+\[
+InvestmentIntensity=\frac{IndustrialInvestment}{DistrictPopulation}
+\]
+
+Industrial employment ratio:
+\[
+IndustrialEmploymentRatio=
+\frac{IndustrialEmployment}{TotalEmployment}\times100
+\]
+
+The system can identify districts with emerging industrial capacity and infrastructure gaps.
+17.6 Service Sector and Human Development Analysis
+The service sector will be analysed through indicators such as:
+- Trade and commerce.
+- Transport and logistics.
+- Tourism.
+- Education.
+- Healthcare.
+- Financial services.
+- Digital connectivity.
+- Employment in service activities.
+Human development indicators will provide additional context.
+
+For example, literacy, healthcare access and educational infrastructure may influence the long-term availability of a skilled workforce.
+
+The system should avoid interpreting correlation as causation. A relationship between literacy and economic output does not independently establish that one caused the other.
+17.7 Sector Diversification and Dependency Analysis
+Economic diversification measures how evenly economic activity is distributed across sectors.
+
+One possible method is the Herfindahl-Hirschman Index:
+\[
+HHI=\sum_{i=1}^{n}s_i^2
+\]
+
+Where \(s_i\) is the proportion of the district's economic activity represented by sector \(i\).
+- A higher HHI indicates greater concentration in fewer sectors.
+- A lower HHI indicates a more diversified sector structure.
+A normalised diversification score can be calculated as:
+\[
+Diversification=1-
+\frac{HHI-\frac{1}{n}}{1-\frac{1}{n}}
+\]
+
+This formulation assumes that sector shares sum to one and that the selected sectors are measured consistently.
+
+The system will use this analysis to identify districts that may be vulnerable to sector-specific economic shocks.
+17.8 Expected Research Outcomes and Implementation Deliverables
+The sector intelligence module will generate:
+- Primary, secondary and tertiary sector profiles.
+- District-wise sector contribution reports.
+- Agriculture and livestock intelligence.
+- Industrial development indicators.
+- Service sector comparison.
+- Economic diversification scores.
+- Sector dependency risk indicators.
+- Investment opportunity inputs.
+These outputs will become features for the machine learning and investment intelligence modules.
+Chapter 18 – Machine Learning-Based District Classification
+18.1 Introduction to Machine Learning Classification
+Machine learning-based district classification will group districts into economic development categories using measurable economic indicators.
+
+The purpose is to develop an analytical model capable of identifying economic development patterns and evaluating district characteristics.
+
+The classification system can support:
+- Economic development assessment.
+- District-level policy planning.
+- Investment prioritisation.
+- Infrastructure planning.
+- Identification of economically emerging regions.
+The model must distinguish between supervised classification, which requires labelled examples, and unsupervised clustering, which discovers groups without predefined labels.
+18.2 Definition of Economic Development Classes
+The proposed system will use four development categories:
+Class	Description
+Class A	Economically advanced
+Class B	Developing with strong economic potential
+Class C	Emerging development region
+Class D	Priority development region
+These categories are proposed analytical labels, not official Government of Andhra Pradesh classifications.
+
+A transparent labelling methodology is required before training a supervised model.
+
+For example, an independently defined development index could be used to establish training labels. However, the same index should not then be presented as an independently predicted outcome without addressing circularity.
+18.3 Feature Selection for Classification
+The model will use features from the previous chapters.
+
+Economic features
+- GDDP.
+- NDDP.
+- Per capita income.
+- Real economic growth.
+Agriculture features
+- Crop productivity.
+- Irrigation coverage.
+- Livestock density.
+- Agriculture sector contribution.
+Industrial features
+- Industrial investment.
+- Manufacturing contribution.
+- Industrial employment.
+Infrastructure features
+- Road connectivity.
+- Electricity access.
+- Transport accessibility.
+Human development features
+- Literacy.
+- Healthcare access.
+- Education indicators.
+Features must be selected based on availability, relevance and measurement quality.
+18.4 Data Preparation and Feature Scaling
+Machine learning algorithms can be sensitive to differences in feature scales.
+
+For example, GDDP may be measured in crores while literacy is measured as a percentage.
+
+Min-max normalisation:
+\[
+X'=\frac{X-X_{min}}{X_{max}-X_{min}}
+\]
+
+Standardisation:
+\[
+Z=\frac{X-\mu}{\sigma}
+\]
+
+The preprocessing pipeline should also include:
+- Missing-value handling.
+- Categorical encoding.
+- Duplicate removal.
+- Outlier investigation.
+- Feature selection.
+- Training and test separation.
+Any transformation parameters must be fitted using training data only to avoid data leakage.
+18.5 Candidate Classification Algorithms
+The system will evaluate multiple algorithms.
+Algorithm	Application
+Logistic Regression	Baseline classification
+Decision Tree	Interpretable classification
+Random Forest	Nonlinear classification
+Support Vector Machine	Margin-based classification
+K-Nearest Neighbours	Similarity-based classification
+XGBoost	Gradient-boosted classification
+LightGBM	Efficient boosted trees
+CatBoost	Handling categorical features
+The final model should be selected using validation results, interpretability and stability rather than algorithm popularity.
+18.6 Model Training and Evaluation
+The dataset will be divided into training, validation and test sets.
+
+For a small dataset containing only 26 current districts, a random split can produce unstable estimates. The project should therefore use stratified cross-validation where feasible, repeated validation and careful reporting of uncertainty.
+
+Accuracy:
+\[
+Accuracy=\frac{TP+TN}{TP+TN+FP+FN}
+\]
+
+Precision:
+\[
+Precision=\frac{TP}{TP+FP}
+\]
+
+Recall:
+\[
+Recall=\frac{TP}{TP+FN}
+\]
+
+F1-score:
+\[
+F1=2\times\frac{Precision\times Recall}{Precision+Recall}
+\]
+
+Additional evaluation should include:
+- Confusion matrix.
+- Macro-F1.
+- Weighted-F1.
+- Per-class recall.
+- Calibration.
+- Cross-validation performance.
+Accuracy alone is insufficient when development classes are imbalanced.
+18.7 Classification Implementation Architecture
+upgrad.com
+
+
+Suggested implementation structure:
+ai/
+├── classification/
+│   ├── data_loader.py
+│   ├── preprocessing.py
+│   ├── feature_selection.py
+│   ├── train.py
+│   ├── evaluate.py
+│   ├── predict.py
+│   └── explainability.py
+│
+├── models/
+│   ├── district_classifier.pkl
+│   └── preprocessing_pipeline.pkl
+│
+└── reports/
+    ├── classification_report.json
+    └── confusion_matrix.png
+
+
+The trained model can be exposed through a FastAPI endpoint:
+from fastapi import FastAPI
+import joblib
+
+app = FastAPI()
+
+model = joblib.load(
+    "models/district_classifier.pkl"
+)
+
+@app.post("/predict/district-class")
+def predict_district(features: dict):
+    prediction = model.predict(
+        [list(features.values())]
+    )
+
+    return {
+        "predicted_class": str(prediction[0])
+    }
+
+
+For production, feature ordering and preprocessing must be controlled through a validated schema and saved pipeline rather than relying on arbitrary dictionary ordering.
+18.8 Expected Research Outcomes and Implementation Deliverables
+The classification module will provide:
+1. District classification dataset.
+2. Feature engineering pipeline.
+3. Multiple classification models.
+4. Model comparison report.
+5. Confusion matrix.
+6. District development classification.
+7. Prediction API.
+8. Model performance documentation.
+The model will be presented as a decision-support tool, not as an official determination of district development status.
+Chapter 19 – Unsupervised Learning and District Clustering
+19.1 Introduction to Unsupervised Learning
+Unsupervised learning discovers patterns in datasets without requiring predefined output labels.
+
+In this project, clustering will identify groups of districts that exhibit similar economic characteristics.
+
+For example, the model may discover:
+- Agriculture-oriented districts.
+- Industrially concentrated districts.
+- Service-oriented districts.
+- Economically diversified districts.
+- Infrastructure-constrained districts.
+These are possible analytical patterns, not predetermined findings. Actual clusters must emerge from the acquired data.
+19.2 District Clustering Dataset
+The clustering dataset will include:
+Feature group	Example variables
+Economic	GDDP, NDDP, per capita income
+Agriculture	Crop productivity, irrigation
+Livestock	Cattle and buffalo indicators
+Industrial	Manufacturing share, investment
+Employment	Sector-wise workforce
+Infrastructure	Roads, transport access
+Human development	Literacy, health indicators
+Market access	Travel distance, logistics connectivity
+The analysis should use a common reference period where possible.
+
+If indicators are collected from different years, the dashboard and model documentation must disclose the temporal mismatch.
+19.3 K-Means Clustering Algorithm
+K-Means is a widely used clustering algorithm that divides observations into \(K\) clusters.
+
+Its objective is to minimise within-cluster squared distances.
+\[
+J=\sum_{j=1}^{K}\sum_{x_i\in C_j}
+\|x_i-\mu_j\|^2
+\]
+
+Where:
+- \(K\) = Number of clusters.
+- \(C_j\) = Cluster \(j\).
+- \(\mu_j\) = Cluster centroid.
+- \(x_i\) = District feature vector.
+The algorithm works through:
+1. Selecting the number of clusters.
+2. Initialising cluster centroids.
+3. Assigning districts to the nearest centroid.
+4. Recalculating centroids.
+5. Repeating until convergence.
+K-Means is sensitive to feature scaling and outliers, so standardisation and robustness checks are essential.
+19.4 Hierarchical Clustering
+Hierarchical clustering identifies nested groups of similar districts.
+
+Two major approaches are:
+- Agglomerative clustering.
+- Divisive clustering.
+Agglomerative clustering starts with individual observations and progressively combines similar clusters.
+
+The resulting dendrogram provides a visual representation of district similarities.
+
+This method is useful for exploring relationships between districts without initially fixing the number of clusters.
+19.5 DBSCAN and Density-Based Clustering
+DBSCAN identifies dense groups of observations and separates sparse observations as potential noise.
+
+Its main parameters are:
+- eps: Maximum neighbourhood distance.
+- min_samples: Minimum observations required to form a dense region.
+DBSCAN can identify irregular cluster shapes and unusual observations.
+
+However, it may be less suitable when districts have very different densities or when the dataset is extremely small.
+19.6 Cluster Validation and Optimal Cluster Selection
+The system will compare cluster configurations using multiple evaluation methods.
+
+Silhouette score:
+\[
+S=\frac{b-a}{\max(a,b)}
+\]
+
+Where:
+- \(a\) = Average distance within the same cluster.
+- \(b\) = Average distance to the nearest alternative cluster.
+The silhouette score ranges from -1 to 1.
+
+Other validation methods include:
+- Elbow method.
+- Davies-Bouldin index.
+- Calinski-Harabasz index.
+- Cluster stability.
+- Domain interpretability.
+No single metric should determine the final cluster configuration.
+19.7 District Cluster Visualisation and Economic Interpretation
+medium.com
+
+
+The platform will display:
+- District cluster map.
+- PCA-based cluster scatter plot.
+- Cluster-wise economic indicators.
+- Cluster comparison heatmap.
+- Dendrogram.
+- Cluster profile cards.
+- District similarity analysis.
+After clustering, each group should be interpreted using its actual feature distribution.
+
+For example, a cluster with relatively high manufacturing contribution and industrial employment may be interpreted as an industrial-oriented group if the underlying data supports that description.
+19.8 Expected Research Outcomes and Implementation Deliverables
+The clustering module will deliver:
+1. District feature matrix.
+2. K-Means implementation.
+3. Hierarchical clustering implementation.
+4. DBSCAN implementation.
+5. Cluster validation report.
+6. District similarity matrix.
+7. PCA visualisation.
+8. Cluster interpretation report.
+The results will help identify economic similarities and differences among Andhra Pradesh districts.
+Chapter 20 – Advanced Ensemble Machine Learning
+20.1 Introduction to Ensemble Machine Learning
+Ensemble learning combines multiple machine learning models to improve prediction quality, robustness and generalisation.
+
+Instead of relying on one algorithm, the system will evaluate several models and combine their outputs when justified by validation results.
+
+The proposed project will use ensemble learning for:
+- Economic development prediction.
+- District performance estimation.
+- Investment opportunity scoring.
+- Economic risk classification.
+- Selected economic indicator forecasting.
+Ensemble models are not automatically more accurate. They must be compared against simpler baseline models.
+20.2 Bagging-Based Ensemble Learning
+Bagging stands for Bootstrap Aggregating.
+
+It trains multiple models using different bootstrap samples of the original dataset.
+
+The final prediction is generated by combining individual model predictions.
+
+For classification:
+\[
+\hat{y}=\operatorname{Mode}
+(h_1(x),h_2(x),...,h_n(x))
+\]
+
+For regression:
+\[
+\hat{y}=\frac{1}{n}\sum_{i=1}^{n}h_i(x)
+\]
+
+Random Forest is a major bagging-based algorithm.
+
+Its advantages include:
+- Reduced variance.
+- Ability to model nonlinear relationships.
+- Feature importance estimation.
+- Robustness to many irrelevant variables.
+20.3 Boosting-Based Ensemble Learning
+Boosting trains models sequentially, with each new model attempting to improve upon the errors made by previous models.
+
+The system will evaluate:
+- AdaBoost.
+- Gradient Boosting.
+- XGBoost.
+- LightGBM.
+- CatBoost.
+A simplified gradient boosting formulation is:
+\[
+F_m(x)=F_{m-1}(x)+\eta h_m(x)
+\]
+
+Where:
+- \(F_m(x)\) = Updated model.
+- \(h_m(x)\) = New weak learner.
+- \(\eta\) = Learning rate.
+Boosting algorithms can model complex nonlinear relationships and interactions between economic indicators.
+
+However, hyperparameter tuning and overfitting controls are necessary, especially with small district datasets.
+20.4 Stacking and Blending Models
+Stacking combines predictions from multiple base models through a secondary model called a meta-learner.
+
+A possible architecture is:
+medium.com
+
+
+Base models
+- Random Forest.
+- XGBoost.
+- LightGBM.
+- CatBoost.
+Meta-model
+- Linear Regression for regression tasks.
+- Logistic Regression for classification tasks.
+The meta-model learns how to combine the predictions of the base models.
+
+Critical requirement: the meta-model must be trained using out-of-fold predictions from the base models. Using predictions from models trained on the same observations can cause data leakage and misleading evaluation results.
+20.5 Ensemble Feature Engineering
+The ensemble pipeline will use:
+- Economic growth indicators.
+- Sector contribution ratios.
+- Per capita economic indicators.
+- Agriculture and livestock indicators.
+- Infrastructure indicators.
+- Demographic features.
+- Human development indicators.
+- Geographic accessibility indicators.
+Potential interaction features include:
+\[
+EconomicInteraction=
+AgricultureProductivity\times IrrigationCoverage
+\]
+
+\[
+IndustrialAccess=
+IndustrialInfrastructure\times TransportAccessibility
+\]
+
+These are candidate features. Their usefulness must be tested empirically, and correlated or redundant features should be examined.
+20.6 Hyperparameter Optimisation
+The system will tune model parameters using cross-validation.
+
+Examples:
+Model	Parameters
+Random Forest	n_estimators, max_depth, min_samples_split
+XGBoost	learning_rate, max_depth, n_estimators
+LightGBM	num_leaves, learning_rate, max_depth
+CatBoost	iterations, depth, learning_rate
+Stacking	Base estimators, meta-estimator
+Candidate optimisation methods:
+- Grid Search.
+- Random Search.
+- Bayesian Optimisation.
+- Optuna.
+For a small number of district observations, tuning must be conservative. A large hyperparameter search can easily overfit the validation data.
+20.7 Ensemble Evaluation and Model Selection
+Regression evaluation:
+
+Mean Absolute Error
+\[
+MAE=\frac{1}{n}\sum_{i=1}^{n}|y_i-\hat{y}_i|
+\]
+
+Root Mean Squared Error
+\[
+RMSE=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat{y}_i)^2}
+\]
+
+Coefficient of Determination
+\[
+R^2=1-
+\frac{\sum_i(y_i-\hat{y}_i)^2}
+{\sum_i(y_i-\bar{y})^2}
+\]
+
+Classification evaluation will use accuracy, precision, recall, macro-F1 and confusion matrices as described in Chapter 18.
+
+Model selection should consider:
+- Predictive performance.
+- Cross-validation stability.
+- Model complexity.
+- Interpretability.
+- Data leakage risk.
+- Prediction uncertainty.
+- Computational requirements.
+20.8 Expected Research Outcomes and Implementation Deliverables
+The advanced ensemble module will produce:
+1. Random Forest model.
+2. XGBoost model.
+3. LightGBM model.
+4. CatBoost model.
+5. Stacking ensemble.
+6. Hyperparameter optimisation pipeline.
+7. Comparative evaluation report.
+8. Production-ready model artefacts and prediction APIs.
+The final model will be selected only after validation on appropriate held-out data.
+
+Important research limitation: Andhra Pradesh currently has 26 districts, so a single-year district-level dataset has only 26 observations. This is too small for a reliable, high-dimensional ensemble model. The project should build a multi-year district panel, use carefully validated additional observations, and avoid treating repeated measurements from the same district as independent. For future prediction, use chronological and district-aware validation where appropriate.

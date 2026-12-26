@@ -1,0 +1,883 @@
+AP ECONOMIC INTELLIGENCE AI
+Part 8 – Data Engineering and Full-Stack MERN Application Development
+Chapters 36–40 | Enterprise Software Architecture and Implementation Blueprint
+
+This part converts the research and AI concepts into an implementable software architecture. It covers automated data integration, system architecture, React frontend engineering, Node.js backend development and secure database design.
+
+The objective is to build a modular, scalable and maintainable application that integrates economic data, machine learning, GIS, Agentic AI and business intelligence.
+Chapter 36 – Automated Data Integration and ETL Intelligence
+36.1 Introduction to Automated Data Integration
+Automated data integration collects information from multiple sources, transforms it into standardised formats and stores it in the analytical database.
+
+The proposed system will integrate data from:
+- Andhra Pradesh government departments.
+- Directorate of Economics and Statistics.
+- MoSPI.
+- RBI.
+- Census publications.
+- Livestock Census.
+- Agriculture departments.
+- Industrial departments.
+- Government policy documents.
+- Geospatial datasets.
+- Weather datasets.
+- Research publications.
+The primary objective is to minimise manual data entry and maintain a repeatable, auditable data pipeline.
+36.2 ETL and ELT Architecture
+ETL means Extract, Transform and Load.
+
+ELT means Extract, Load and Transform.
+
+The system will support both approaches depending on the source and processing requirements.
+dzone.com
+
+
+ETL workflow:
+1. Extract data from source.
+2. Validate source format.
+3. Transform and clean data.
+4. Validate economic indicators.
+5. Load into analytical storage.
+6. Update data lineage.
+7. Publish data for analytics.
+ELT workflow:
+1. Extract source data.
+2. Load raw data into storage.
+3. Transform within the database or processing layer.
+4. Validate transformed records.
+5. Publish analytical tables.
+The project should retain original source files and avoid overwriting raw observations during cleaning.
+36.3 Data Source Connectors
+The platform will develop reusable data connectors.
+
+API connectors
+- REST APIs.
+- JSON responses.
+- Government open-data APIs.
+File connectors
+- CSV.
+- Excel.
+- PDF.
+- JSON.
+- GeoJSON.
+Database connectors
+- MongoDB.
+- PostgreSQL.
+- External approved databases.
+Web document connectors
+- Official government reports.
+- Policy portals.
+- Statistical publications.
+Every connector should have configurable authentication, retry logic, timeouts and source-specific validation.
+
+The system must comply with source licensing, access rules and applicable terms of use.
+36.4 Automated Data Extraction
+The ingestion engine will use different extraction methods.
+Data type	Extraction method
+API data	Python Requests or HTTPX
+CSV	Pandas
+Excel	Pandas and OpenPyXL
+PDF tables	Camelot or Tabula where suitable
+PDF text	PyMuPDF or pdfplumber
+HTML	BeautifulSoup
+GeoJSON	GeoPandas
+Database	SQLAlchemy or database drivers
+For scanned government documents, OCR may be necessary.
+
+Extracted figures should be checked against the original publication before being accepted as validated economic observations.
+36.5 Data Transformation and Standardisation
+Different sources may use different district names, units and year conventions.
+
+The transformation engine will standardise:
+- District identifiers.
+- District names.
+- Year formats.
+- Economic indicator names.
+- Measurement units.
+- Currency units.
+- Price bases.
+- Sector classifications.
+- Geographic boundaries.
+Example:
+import pandas as pd
+
+df = pd.read_csv("district_economics.csv")
+
+df["district_name"] = (
+    df["district_name"]
+    .str.strip()
+    .str.title()
+)
+
+df["year"] = pd.to_numeric(
+    df["year"],
+    errors="coerce"
+)
+
+df = df.dropna(
+    subset=["district_name", "year"]
+)
+
+df.to_csv(
+    "district_economics_clean.csv",
+    index=False
+)
+
+
+This is a basic cleaning example. Production transformation must also validate units, duplicates, source metadata and geographical consistency.
+36.6 Data Validation and Quality Monitoring
+The pipeline will apply automated validation rules.
+
+Examples:
+- District identifier must exist.
+- Year must be valid.
+- Indicator value must have an accepted numeric format.
+- Unit must match the indicator definition.
+- Duplicate records must be identified.
+- Missing values must be flagged.
+- Source information must be present.
+- Geographic version must be documented.
+A quality score can be calculated using the Chapter 11 framework:
+\[
+DQ=0.30C+0.25A+0.20V+0.15U+0.10T
+\]
+
+Where:
+- \(C\) = Completeness.
+- \(A\) = Accuracy.
+- \(V\) = Validity.
+- \(U\) = Uniqueness.
+- \(T\) = Timeliness.
+All components must be measured using defined validation rules. They must not be assigned arbitrary scores simply to produce a high quality rating.
+36.7 Pipeline Scheduling and Monitoring
+The system will support:
+- Manual ingestion.
+- Scheduled ingestion.
+- Event-driven ingestion.
+- Incremental data updates.
+- Failed-job retries.
+- Pipeline status monitoring.
+- Data freshness monitoring.
+Suggested technologies:
+- Apache Airflow for advanced workflow orchestration.
+- Prefect for Python workflow management.
+- Celery or BullMQ for background tasks.
+- Redis for job queues.
+- Cron-based scheduling for simpler tasks.
+A small initial deployment can use scheduled Python jobs and expand to an orchestration platform when needed.
+36.8 Expected Research Outcomes and Implementation Deliverables
+The ETL module will produce:
+1. Data source registry.
+2. API and file connectors.
+3. Raw data storage.
+4. Data transformation pipelines.
+5. Data quality validation engine.
+6. Scheduled ingestion service.
+7. Pipeline monitoring dashboard.
+8. Data lineage and audit records.
+This module will establish the data foundation required by every analytical component of the platform.
+Chapter 37 – Complete System Architecture and Technology Stack
+37.1 Introduction to the Overall System Architecture
+The proposed AP Economic Intelligence AI will use a modular, service-oriented architecture.
+
+The system will connect the user interface, backend APIs, analytical database, machine learning services, GIS, RAG, Agentic AI and Power BI.
+
+The architecture should support independent development and deployment of major components.
+37.2 High-Level Enterprise Architecture
+nature.com
+
+
+The proposed architecture contains:
+
+Presentation layer
+- React frontend.
+- Admin dashboard.
+- Economic intelligence dashboard.
+- Conversational AI interface.
+- GIS interface.
+Application layer
+- Node.js and Express.
+- Authentication.
+- API gateway.
+- Business logic.
+- Background jobs.
+Data layer
+- MongoDB.
+- PostgreSQL.
+- PostGIS.
+- Redis.
+- File and object storage.
+AI and analytics layer
+- Python.
+- FastAPI.
+- Scikit-learn.
+- XGBoost.
+- PyTorch.
+- PyTorch Geometric.
+- RAG.
+- Agentic AI.
+Business intelligence layer
+- Power BI.
+- DAX.
+- Semantic models.
+- Executive reporting.
+37.3 Frontend Technology Stack
+Technology	Purpose
+React 19	User interface
+TypeScript	Type safety
+Vite	Build tooling
+Tailwind CSS	Styling
+shadcn/ui	UI components
+Framer Motion	Animations
+Zustand	Application state
+TanStack Query	API data management
+React Router	Navigation
+Recharts / ECharts	Data visualisation
+Leaflet / MapLibre	GIS mapping
+The frontend will use reusable components and a consistent design system.
+37.4 Backend Technology Stack
+Technology	Purpose
+Node.js	Runtime
+Express.js	API framework
+TypeScript	Backend type safety
+Mongoose	MongoDB ODM
+Prisma or SQLAlchemy in analytics services	Database access
+JWT	Authentication
+bcrypt	Password hashing
+Zod	Input validation
+Socket.IO	Real-time updates
+BullMQ	Background jobs
+Redis	Cache and queues
+The system should use a clear separation between routing, controllers, services, repositories and middleware.
+37.5 AI and Data Science Technology Stack
+The AI services will be implemented in Python.
+
+Data processing
+- Pandas.
+- NumPy.
+- SciPy.
+- GeoPandas.
+Machine learning
+- Scikit-learn.
+- XGBoost.
+- LightGBM.
+- CatBoost.
+Deep learning
+- PyTorch.
+- TensorFlow where required.
+- PyTorch Geometric.
+NLP and Agentic AI
+- Transformers.
+- Sentence Transformers.
+- LangGraph.
+- LangChain.
+- Vector retrieval libraries.
+Visualisation
+- Matplotlib.
+- Plotly.
+- ECharts.
+The project should begin with traditional machine learning and add deep learning and multi-agent services incrementally.
+37.6 Database and Storage Architecture
+The project will use multiple data storage technologies based on their responsibilities.
+Technology	Responsibility
+MongoDB Atlas	Application users, configurations, workflow records
+PostgreSQL	Structured economic data
+PostGIS	Geospatial database operations
+Redis	Caching, sessions where appropriate, job queues
+Vector database / pgvector	Document embeddings
+Object storage	Original datasets, documents and model artefacts
+MongoDB should not become the default store for every analytical workload. PostgreSQL is better suited to relational economic datasets and complex aggregations.
+37.7 System Integration and API Communication
+The application will integrate through REST APIs and controlled internal service communication.
+
+Example:
+React Frontend
+      |
+      v
+Node.js API Gateway
+      |
+      +------ MongoDB
+      |
+      +------ PostgreSQL / PostGIS
+      |
+      +------ Redis / Background Jobs
+      |
+      +------ Python FastAPI
+      |          |
+      |          +--- ML Models
+      |          +--- Forecasting
+      |          +--- GIS Analytics
+      |          +--- Simulation
+      |
+      +------ Agentic AI / RAG
+      |
+      +------ Power BI
+
+
+All service-to-service communication must be authenticated and validated.
+37.8 Expected Research Outcomes and Implementation Deliverables
+The architecture chapter will deliver:
+1. System architecture diagram.
+2. Technology selection matrix.
+3. Frontend-backend integration design.
+4. AI service architecture.
+5. Database architecture.
+6. API communication design.
+7. Deployment topology.
+8. Technical implementation specification.
+The architecture will guide the actual development of the application in the next chapters.
+Chapter 38 – Frontend Development: React and TypeScript
+38.1 Introduction to Frontend Development
+The frontend is the primary interaction layer of AP Economic Intelligence AI.
+
+It will present economic information through interactive dashboards, maps, tables, charts, prediction results and AI-assisted research interfaces.
+
+The application should use a premium enterprise dashboard design with consistent navigation and reusable components.
+38.2 Frontend Application Structure
+Recommended project structure:
+frontend/
+├── public/
+│   ├── images/
+│   └── icons/
+│
+├── src/
+│   ├── app/
+│   │   ├── App.tsx
+│   │   └── router.tsx
+│   │
+│   ├── components/
+│   │   ├── common/
+│   │   ├── dashboard/
+│   │   ├── charts/
+│   │   ├── maps/
+│   │   └── forms/
+│   │
+│   ├── pages/
+│   │   ├── Dashboard.tsx
+│   │   ├── Districts.tsx
+│   │   ├── EconomicAnalysis.tsx
+│   │   ├── Forecasting.tsx
+│   │   ├── Investment.tsx
+│   │   ├── DigitalTwin.tsx
+│   │   ├── PolicyIntelligence.tsx
+│   │   └── AIResearch.tsx
+│   │
+│   ├── services/
+│   ├── hooks/
+│   ├── store/
+│   ├── types/
+│   ├── utils/
+│   └── main.tsx
+│
+├── package.json
+└── vite.config.ts
+
+
+This structure separates pages, reusable components, API services and application state.
+38.3 Dashboard Design and Navigation
+The proposed main navigation will contain:
+- Overview.
+- District Intelligence.
+- Economic Performance.
+- Sector Intelligence.
+- Machine Learning.
+- Forecasting.
+- Deep Learning.
+- Spatial Intelligence.
+- Investment Intelligence.
+- Financial Analytics.
+- Scenario Modelling.
+- Economic Digital Twin.
+- Policy Intelligence.
+- AI Research Assistant.
+- Power BI Analytics.
+- Administration.
+Role-based permissions will determine which modules users can access.
+38.4 Reusable UI Component Development
+The application will use reusable components such as:
+- KPI cards.
+- District selectors.
+- Date and year filters.
+- Search components.
+- Data tables.
+- Chart containers.
+- Map panels.
+- Report previews.
+- AI conversation panels.
+- Loading skeletons.
+- Error messages.
+- Notification panels.
+Example reusable KPI component:
+type KpiCardProps = {
+  title: string;
+  value: string;
+  description?: string;
+};
+
+export function KpiCard({
+  title,
+  value,
+  description
+}: KpiCardProps) {
+  return (
+    <div className="rounded-xl border p-5">
+      <p className="text-sm text-muted-foreground">
+        {title}
+      </p>
+
+      <h2 className="mt-2 text-2xl font-bold">
+        {value}
+      </h2>
+
+      {description && (
+        <p className="mt-1 text-xs text-muted-foreground">
+          {description}
+        </p>
+      )}
+    </div>
+  );
+}
+
+
+All displayed values should originate from the API or explicitly labelled illustrative data.
+38.5 Interactive Data Visualisation
+The frontend will use charts to communicate complex economic patterns.
+
+Proposed visualisations:
+Visualisation	Application
+Bar chart	District economic comparison
+Line chart	Historical growth
+Area chart	Sector contribution over time
+Heatmap	District performance
+Scatter plot	Economic indicator relationships
+Radar chart	District profiles
+Treemap	Sector contribution
+Sankey diagram	Economic flow relationships
+Choropleth map	Geographic economic performance
+Forecast fan chart	Prediction uncertainty
+Every visualisation should have meaningful labels, units, source information and accessible colour contrast.
+38.6 State Management and API Integration
+The frontend will use:
+- Zustand for shared application state.
+- TanStack Query for API fetching and caching.
+- React Router for page navigation.
+- Axios or Fetch for HTTP communication.
+Example API service:
+import axios from "axios";
+
+export const api = axios.create({
+  baseURL: import.meta.env.VITE_API_BASE_URL,
+  timeout: 15000
+});
+
+export async function getDistricts() {
+  const response = await api.get("/districts");
+
+  return response.data;
+}
+
+
+The application should handle loading, empty, error and stale-data states.
+38.7 Responsive Design and Accessibility
+The frontend must support:
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile browser.
+Accessibility requirements include:
+- Keyboard navigation.
+- Screen-reader labels.
+- Semantic HTML.
+- Accessible chart descriptions.
+- Clear focus states.
+- Adequate contrast.
+- Responsive typography.
+Complex GIS maps and data tables may need simplified mobile layouts.
+38.8 Expected Research Outcomes and Implementation Deliverables
+The frontend module will produce:
+1. React and TypeScript application.
+2. Dashboard layout.
+3. Navigation system.
+4. Reusable UI library.
+5. Economic visualisation components.
+6. GIS map integration.
+7. API integration layer.
+8. Responsive user interface.
+The frontend will serve as the unified interface for all economic intelligence modules.
+Chapter 39 – Backend Development: Node.js and Express
+39.1 Introduction to Backend Development
+The backend provides the business logic, authentication, data access, API services and system integration required by the application.
+
+It will act as the central application service connecting React, databases, Python AI services and external data providers.
+
+The backend should use a modular architecture rather than placing all functionality inside a single server file.
+39.2 Backend Project Structure
+Recommended structure:
+backend/
+├── src/
+│   ├── config/
+│   ├── controllers/
+│   ├── routes/
+│   ├── services/
+│   ├── repositories/
+│   ├── models/
+│   ├── middleware/
+│   ├── validators/
+│   ├── jobs/
+│   ├── integrations/
+│   ├── utils/
+│   └── server.ts
+│
+├── tests/
+├── logs/
+├── .env.example
+├── package.json
+└── tsconfig.json
+
+
+Responsibilities:
+- Controllers handle HTTP requests.
+- Services implement business logic.
+- Repositories access data.
+- Models define database structures.
+- Middleware handles authentication and common processing.
+- Validators enforce request schemas.
+39.3 REST API Architecture
+The system will expose versioned APIs.
+
+Proposed API groups:
+API prefix	Function
+/api/v1/auth	Authentication
+/api/v1/users	User management
+/api/v1/districts	District profiles
+/api/v1/economics	Economic indicators
+/api/v1/sectors	Sector intelligence
+/api/v1/classification	District classification
+/api/v1/forecasting	Forecast results
+/api/v1/investment	Investment analysis
+/api/v1/scenarios	Economic scenarios
+/api/v1/policies	Policy intelligence
+/api/v1/ai	AI assistant
+/api/v1/reports	Report generation
+Example request:
+GET /api/v1/districts
+
+
+Example response:
+{
+  "success": true,
+  "data": [
+    {
+      "districtId": "DISTRICT_001",
+      "districtName": "District A"
+    }
+  ]
+}
+
+
+This is an illustrative API response, not an actual district dataset.
+39.4 Backend Business Logic and Service Layer
+The backend service layer will contain independent services.
+
+Examples:
+- DistrictService.
+- EconomicIndicatorService.
+- ForecastService.
+- InvestmentService.
+- PolicyService.
+- ReportService.
+- AIOrchestratorService.
+A service should be responsible for a defined business capability.
+
+Complex analytical operations should be delegated to Python services rather than implemented directly in Express.
+39.5 Authentication and Role-Based Access Control
+The system will implement secure authentication.
+
+Proposed roles:
+Role	Access
+Super Admin	Complete platform administration
+Administrator	User and data management
+Government Analyst	Economic analysis and reports
+Researcher	Research and model access
+Investor	Approved investment intelligence
+Viewer	Read-only access
+Security components:
+- Password hashing.
+- JWT authentication.
+- Refresh-token rotation.
+- Role-based authorisation.
+- Input validation.
+- Rate limiting.
+- Audit logging.
+- Secure cookies where applicable.
+Tokens should have appropriate expiry periods and should not be exposed through insecure browser storage practices.
+39.6 Python AI Service Integration
+Node.js will communicate with Python FastAPI services.
+
+Example API communication:
+import axios from "axios";
+
+export async function getEconomicPrediction(
+  payload: Record<string, unknown>
+) {
+  const response = await axios.post(
+    `${process.env.AI_SERVICE_URL}/predict/economic`,
+    payload,
+    {
+      timeout: 30000,
+      headers: {
+        "Content-Type": "application/json"
+      }
+    }
+  );
+
+  return response.data;
+}
+
+
+The Python service should use service authentication and strict request validation.
+
+Long-running model training and simulations should run as background jobs rather than blocking ordinary HTTP requests.
+39.7 Background Processing and Real-Time Updates
+The backend will support background jobs for:
+- Data ingestion.
+- Model training.
+- Forecast generation.
+- Monte Carlo simulation.
+- Document processing.
+- Report generation.
+BullMQ and Redis can manage background jobs.
+
+Socket.IO can send updates to the frontend.
+
+Example events:
+- data-ingestion-started
+- data-ingestion-completed
+- forecast-generation-completed
+- model-training-progress
+- report-generation-completed
+The application must authenticate real-time connections and ensure users receive only the events they are authorised to view.
+39.8 Expected Research Outcomes and Implementation Deliverables
+The backend module will produce:
+1. Node.js and Express application.
+2. Versioned REST API.
+3. Authentication system.
+4. Role-based access control.
+5. Business service layer.
+6. Python AI integration.
+7. Background job processing.
+8. Real-time communication.
+This backend will become the central application gateway for the complete project.
+Chapter 40 – MongoDB Database Design and Security
+40.1 Introduction to Database Design
+Database design defines how application information is structured, stored, retrieved and protected.
+
+The project will use MongoDB for application data and PostgreSQL for structured analytical and geospatial datasets.
+
+MongoDB will primarily store:
+- User accounts.
+- Application configurations.
+- Workflow records.
+- Agent execution logs.
+- User preferences.
+- Saved scenarios.
+- Report metadata.
+- Notification records.
+- Audit logs.
+Large analytical economic datasets should generally be stored in PostgreSQL rather than being duplicated unnecessarily across MongoDB collections.
+40.2 MongoDB Collection Architecture
+Proposed MongoDB collections:
+Collection	Purpose
+users	User accounts
+roles	Access roles
+permissions	Permission definitions
+user_sessions	Session metadata
+district_profiles	Application-level district summaries
+saved_scenarios	User-created scenarios
+investment_projects	Investment project records
+policy_documents	Policy metadata
+ai_conversations	Conversation metadata
+agent_runs	Agent workflow records
+reports	Report metadata
+notifications	User notifications
+audit_logs	Security and activity events
+The application should avoid duplicating the authoritative analytical values stored in PostgreSQL unless a controlled cache or snapshot is needed.
+40.3 User Schema Design
+Example Mongoose schema:
+import mongoose, { Schema } from "mongoose";
+
+const UserSchema = new Schema(
+  {
+    name: {
+      type: String,
+      required: true,
+      trim: true
+    },
+
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+      lowercase: true
+    },
+
+    passwordHash: {
+      type: String,
+      required: true,
+      select: false
+    },
+
+    role: {
+      type: String,
+      enum: [
+        "super_admin",
+        "admin",
+        "analyst",
+        "researcher",
+        "investor",
+        "viewer"
+      ],
+      default: "viewer"
+    },
+
+    isActive: {
+      type: Boolean,
+      default: true
+    }
+  },
+  {
+    timestamps: true
+  }
+);
+
+export const User = mongoose.model(
+  "User",
+  UserSchema
+);
+
+
+Passwords must be hashed before storage. Plain-text passwords must never be stored.
+40.4 Economic Indicator Data Modelling
+Although MongoDB can store economic indicators, the main analytical model will use relational structures in PostgreSQL.
+
+Proposed analytical entities:
+- District dimension.
+- Time dimension.
+- Economic indicator dimension.
+- Sector dimension.
+- Economic fact table.
+- Source registry.
+- Data quality record.
+- Geographic boundary version.
+Example fact table:
+CREATE TABLE fact_economic_indicator (
+    observation_id BIGSERIAL PRIMARY KEY,
+    district_id VARCHAR(50) NOT NULL,
+    indicator_id VARCHAR(100) NOT NULL,
+    reference_year INTEGER NOT NULL,
+    value NUMERIC(20, 4),
+    unit VARCHAR(50),
+    price_basis VARCHAR(50),
+    source_id VARCHAR(100),
+    geography_version VARCHAR(50)
+);
+
+
+Production design should add appropriate foreign keys, constraints, uniqueness rules and indexes.
+40.5 Database Indexing and Query Optimisation
+MongoDB indexes will support common application queries.
+
+Examples:
+db.users.createIndex(
+  { email: 1 },
+  { unique: true }
+);
+
+db.saved_scenarios.createIndex({
+  userId: 1,
+  createdAt: -1
+});
+
+db.agent_runs.createIndex({
+  workflowId: 1,
+  status: 1
+});
+
+
+PostgreSQL indexes will support district, indicator and year filters.
+
+Example:
+CREATE INDEX idx_economic_district_year
+ON fact_economic_indicator (
+    district_id,
+    reference_year
+);
+
+
+Indexes should be based on observed query patterns and reviewed using query plans.
+40.6 Database Security and Access Control
+The database security architecture will include:
+- Strong authentication.
+- Least-privilege database accounts.
+- Encryption in transit.
+- Encryption at rest.
+- Network restrictions.
+- Secret management.
+- Automated backups.
+- Audit logging.
+- Access monitoring.
+- Data retention controls.
+The backend should use environment variables or a secret manager for database credentials.
+
+Example:
+MONGODB_URI=mongodb+srv://...
+DATABASE_URL=postgresql://...
+REDIS_URL=redis://...
+JWT_SECRET=replace_with_secure_secret
+
+
+These values are placeholders. Actual credentials must never be committed to GitHub.
+40.7 Data Backup, Recovery and Database Monitoring
+The project will implement:
+
+Backup management
+- Scheduled backups.
+- Backup retention.
+- Encrypted storage.
+- Recovery procedures.
+- Periodic restoration tests.
+Monitoring
+- Database connection health.
+- Query latency.
+- Storage consumption.
+- Index efficiency.
+- Connection pool usage.
+- Failed authentication.
+- Backup status.
+The platform should define recovery objectives, including Recovery Point Objective (RPO) and Recovery Time Objective (RTO), according to its operational requirements.
+40.8 Expected Research Outcomes and Implementation Deliverables
+The database chapter will deliver:
+1. MongoDB collection design.
+2. Mongoose schemas.
+3. PostgreSQL analytical schema.
+4. District and indicator dimensions.
+5. Database indexes.
+6. Authentication and authorisation integration.
+7. Backup and recovery design.
+8. Database security and monitoring specification.
+The result will be a secure data architecture supporting both application operations and large-scale economic analysis.
+Part 8 – Completion Summary
+Chapters 36–40 completed
+Chapters delivered
+
+5 of 5
+
+Subsections delivered
+
+40 of 40
+
+- Chapter 36: Automated Data Integration and ETL Intelligence
+- Chapter 37: Complete System Architecture and Technology Stack
+- Chapter 38: Frontend Development – React and TypeScript
+- Chapter 39: Backend Development – Node.js and Express
+- Chapter 40: MongoDB Database Design and Security

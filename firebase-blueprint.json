@@ -1,0 +1,379 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated analyst or admin profile stored per Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "organization": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["analyst", "researcher", "admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "organization", "role", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin role assignment document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "grantedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "grantedBy", "createdAt"]
+    },
+    "DigitalTwinScenario": {
+      "title": "DigitalTwinScenario",
+      "description": "User-owned saved 2034/2047 Economic Digital Twin scenario snapshot.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "districtId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "districtName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "scenarioPreset": {
+          "type": "string",
+          "enum": ["baseline", "optimistic", "constrained", "custom"]
+        },
+        "industrialBoostPct": {
+          "type": "number"
+        },
+        "agriProductivityBoostPct": {
+          "type": "number"
+        },
+        "infraConnectivityBoost": {
+          "type": "number"
+        },
+        "populationGrowthPct": {
+          "type": "number"
+        },
+        "gddp2034Cr": {
+          "type": "number"
+        },
+        "gddp2047Cr": {
+          "type": "number"
+        },
+        "pci2047Rs": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "label",
+        "districtId",
+        "districtName",
+        "scenarioPreset",
+        "industrialBoostPct",
+        "agriProductivityBoostPct",
+        "infraConnectivityBoost",
+        "populationGrowthPct",
+        "gddp2034Cr",
+        "gddp2047Cr",
+        "pci2047Rs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RiskReview": {
+      "title": "RiskReview",
+      "description": "Human-in-the-loop analyst risk acknowledgement and review note for an AP district.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "districtId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "districtName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["acknowledged", "escalated", "resolved"]
+        },
+        "analystNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "riskScoreAtReview": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "districtId",
+        "districtName",
+        "status",
+        "analystNote",
+        "riskScoreAtReview",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DatasetManifest": {
+      "title": "DatasetManifest",
+      "description": "Provenance and checksum manifest for official AP dataset uploads.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "datasetType": {
+          "type": "string",
+          "enum": ["districts_26", "livestock_13", "crosswalk_13_26", "geojson_26"]
+        },
+        "sourceName": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "referenceYear": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 30
+        },
+        "sourceUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "recordCount": {
+          "type": "number"
+        },
+        "validationStatus": {
+          "type": "string",
+          "enum": ["pending_review", "verified_official", "rejected"]
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "datasetType",
+        "sourceName",
+        "publisher",
+        "referenceYear",
+        "sourceUrl",
+        "sha256",
+        "recordCount",
+        "validationStatus",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DistrictOverride": {
+      "title": "DistrictOverride",
+      "description": "Admin-published verified official economic baseline override for a single AP district.",
+      "type": "object",
+      "properties": {
+        "districtId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "gddpCurrentCr": {
+          "type": "number"
+        },
+        "nddpCurrentCr": {
+          "type": "number"
+        },
+        "perCapitaIncomeRs": {
+          "type": "number"
+        },
+        "populationLakhs": {
+          "type": "number"
+        },
+        "mandals": {
+          "type": "number"
+        },
+        "agricultureSharePct": {
+          "type": "number"
+        },
+        "industrySharePct": {
+          "type": "number"
+        },
+        "servicesSharePct": {
+          "type": "number"
+        },
+        "sourceRef": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "referenceYear": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 30
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "districtId",
+        "gddpCurrentCr",
+        "nddpCurrentCr",
+        "perCapitaIncomeRs",
+        "populationLakhs",
+        "mandals",
+        "agricultureSharePct",
+        "industrySharePct",
+        "servicesSharePct",
+        "sourceRef",
+        "referenceYear",
+        "isPublished",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/userProfiles/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private authenticated analyst profile keyed by user UID."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin role registry keyed by user UID."
+    },
+    "/scenarios/{scenarioId}": {
+      "schema": { "$ref": "#/entities/DigitalTwinScenario" },
+      "description": "Cloud-persisted 2034/2047 Digital Twin scenarios owned by authenticated users."
+    },
+    "/riskReviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/RiskReview" },
+      "description": "Analyst risk review records with terminal resolved-state locking."
+    },
+    "/datasetUploads/{uploadId}": {
+      "schema": { "$ref": "#/entities/DatasetManifest" },
+      "description": "Official dataset ingestion manifests with SHA-256 checksums and admin verification workflow."
+    },
+    "/districtOverrides/{districtId}": {
+      "schema": { "$ref": "#/entities/DistrictOverride" },
+      "description": "Admin-verified official district baseline overrides readable when published."
+    }
+  }
+}

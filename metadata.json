@@ -1,0 +1,6 @@
+{
+  "name": "AP Economic Intelligence AI",
+  "description": "AI-Assisted District-Wise Economic Development Analysis, Geospatial Intelligence, Executive BI, and Investment Scenario Modelling Platform for Andhra Pradesh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

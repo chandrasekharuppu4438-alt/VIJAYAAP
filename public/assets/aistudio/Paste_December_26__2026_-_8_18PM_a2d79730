@@ -1,0 +1,811 @@
+AP ECONOMIC INTELLIGENCE AI
+PART 3 – DATA ENGINEERING, STATISTICAL ANALYSIS AND ECONOMIC INDICATOR DEVELOPMENT
+Chapters 11–15
+ 40 Detailed Subsections
+
+
+Project: AI-Assisted District-Wise Economic Development Analysis and Investment Scenario Modelling for Andhra Pradesh.
+
+Technical focus: Python · Pandas · NumPy · Statistical Analysis · Feature Engineering · MongoDB · PostgreSQL · Data Warehousing · Power BI.
+
+This part establishes the data foundation for the entire project. The machine-learning and deep-learning models developed in later chapters will depend on the quality of these datasets, indicators and database structures.
+CHAPTER 11 – DATA PREPROCESSING AND QUALITY ASSURANCE
+11.1 Introduction
+Data preprocessing is a fundamental stage in the development of an AI-powered economic intelligence system.
+
+Economic datasets collected from government departments, census publications, statistical surveys and administrative databases may contain missing values, duplicate records, inconsistent formats, different measurement units and geographical inconsistencies.
+
+Using raw datasets directly for statistical analysis or machine learning can produce inaccurate results.
+
+Therefore, this chapter proposes a systematic preprocessing and data quality assurance framework that transforms raw economic information into validated, standardised and analysis-ready datasets.
+
+The preprocessing system will be developed using Python and its data engineering libraries.
+11.2 Data Preprocessing Objectives
+The primary objectives are:
+1. Identify incomplete observations.
+2. Detect and remove duplicate records.
+3. Standardise district names and identifiers.
+4. Standardise date formats.
+5. Convert numerical fields into appropriate data types.
+6. Standardise measurement units.
+7. Identify inconsistent observations.
+8. Detect unusual values and outliers.
+9. Maintain source-level data traceability.
+10. Generate quality assessment reports.
+The system should preserve the original raw data so that every transformation can be reproduced.
+11.3 Data Cleaning Methodology
+The following data cleaning operations will be implemented.
+
+A. Duplicate detection
+
+Duplicate observations may occur when multiple files or reports contain the same district and reference year.
+
+A composite key can be constructed using:
+\[
+K=(DistrictID,IndicatorID,Year,SourceID)
+\]
+
+Records with identical keys will be examined before removal.
+
+B. Standardisation
+
+District names, sector names, units and categories will be converted into standard formats.
+
+Example:
+Original value	Standardised value
+East Godavari Dist.	East Godavari
+E.Godavari	East Godavari
+1000 Kg	1 Metric Tonne
+2022-23	2022–23
+The original value should also be retained for audit purposes.
+
+C. Data type conversion
+- Population → Integer.
+- Economic output → Decimal.
+- Date → Date format.
+- District code → String.
+- Percentage → Decimal or percentage field.
+- Geographic coordinates → Floating-point values.
+11.4 Missing-Value Analysis and Treatment
+Missing values can occur because of incomplete surveys, unavailable historical records, changes in administrative boundaries or differences in publication methodology.
+
+The system will classify missing data into:
+- Not reported.
+- Not applicable.
+- Not collected.
+- Temporarily unavailable.
+- Suppressed.
+- Unknown.
+Proposed missing-value methods include:
+
+Mean imputation
+\[
+X_{missing}=\frac{\sum X_i}{n}
+\]
+
+Median imputation
+
+Replace a missing observation with the median of an appropriate comparison group.
+
+Interpolation
+
+For suitable time-series data:
+\[
+X_t=X_{t-1}+
+\frac{X_{t+1}-X_{t-1}}{2}
+\]
+
+K-nearest-neighbour imputation
+
+Estimate missing values using similar observations.
+
+Not every missing value should be imputed. In particular, historical census observations that were never collected must not be presented as actual census figures.
+11.5 Outlier Detection and Treatment
+Outliers are observations that differ substantially from the expected distribution.
+
+The proposed system will implement several methods.
+
+Interquartile Range
+\[
+IQR=Q_3-Q_1
+\]
+
+Lower bound:
+\[
+LB=Q_1-1.5(IQR)
+\]
+
+Upper bound:
+\[
+UB=Q_3+1.5(IQR)
+\]
+
+Z-score
+\[
+Z=\frac{X-\mu}{\sigma}
+\]
+
+Advanced methods
+- Isolation Forest.
+- Local Outlier Factor.
+- Robust covariance.
+- Autoencoder-based anomaly detection.
+Outliers will initially be flagged for review, not automatically deleted. A genuine increase in district production may represent a real economic event rather than an error.
+11.6 Data Validation Rules
+The system will implement the following validation rules:
+Validation	Rule
+District ID	Must exist in master district registry
+Observation year	Must be valid
+Population	Cannot be negative
+Economic output	Must use documented units
+Percentage	Must have a valid interpretation and range
+Livestock total	Must reconcile with component populations
+Geographic mapping	Must have a documented relationship
+Source	Must have provenance information
+Validation should also check that district totals reconcile with published state totals where the source methodology permits comparison.
+11.7 Automated Data Quality Scoring
+A proposed composite data quality score is:
+\[
+DQ=0.30C+0.25A+0.20V+0.15U+0.10T
+\]
+
+Where:
+- C = Completeness.
+- A = Accuracy.
+- V = Validity.
+- U = Uniqueness.
+- T = Timeliness.
+Each component will be scaled from 0 to 100.
+
+The weights are proposed design parameters and should be documented and reviewed.
+
+The score will be accompanied by individual quality dimensions so that a high overall score does not hide a serious weakness in one area.
+Example Python implementation
+
+import pandas as pd
+
+def assess_data_quality(df):
+    total = len(df)
+
+    if total == 0:
+        return {"error": "Dataset is empty"}
+
+    completeness = (
+        1 - df.isna().sum().sum() /
+        (total * len(df.columns))
+    ) * 100
+
+    uniqueness = (
+        1 - df.duplicated().sum() / total
+    ) * 100
+
+    validity = 100  # Replace with actual validation rules
+    accuracy = 100  # Requires source-level verification
+    timeliness = 100  # Requires publication-date checks
+
+    score = (
+        0.30 * completeness +
+        0.25 * accuracy +
+        0.20 * validity +
+        0.15 * uniqueness +
+        0.10 * timeliness
+    )
+
+    return {
+        "completeness": round(completeness, 2),
+        "accuracy": accuracy,
+        "validity": validity,
+        "uniqueness": round(uniqueness, 2),
+        "timeliness": timeliness,
+        "quality_score": round(score, 2)
+    }
+
+
+
+The placeholder values for accuracy, validity and timeliness must be replaced with actual validation results before production use.
+11.8 Expected Outcomes
+The chapter will produce:
+- Standardised economic datasets.
+- Missing-value reports.
+- Duplicate detection reports.
+- Outlier analysis reports.
+- Geographic validation records.
+- Automated data quality scores.
+- Data cleaning logs.
+- Reproducible preprocessing scripts.
+These outputs will provide a reliable foundation for exploratory analysis and machine-learning model development.
+CHAPTER 12 – EXPLORATORY DATA ANALYSIS AND STATISTICAL ANALYSIS
+12.1 Introduction
+Exploratory Data Analysis (EDA) is the process of examining datasets to understand their structure, distribution, relationships and statistical characteristics.
+
+Before applying machine-learning or deep-learning algorithms, it is important to understand the underlying economic data.
+
+EDA will help identify important indicators, historical changes, unusual patterns and potential relationships among district-level economic variables.
+
+The proposed system will use Python-based statistical and visualisation libraries.
+12.2 Objectives of Exploratory Data Analysis
+The objectives are:
+1. Understand the structure of economic datasets.
+2. Calculate descriptive statistics.
+3. Analyse district-wise distributions.
+4. Identify relationships between economic indicators.
+5. Examine historical trends.
+6. Detect anomalies.
+7. Identify potential modelling variables.
+8. Develop visual summaries for Power BI.
+12.3 Univariate Statistical Analysis
+Univariate analysis examines one variable at a time.
+
+The following statistical measures will be calculated.
+
+Mean
+\[
+\bar X=\frac{1}{n}\sum_{i=1}^{n}X_i
+\]
+
+Median
+
+The middle observation after sorting the dataset.
+
+Variance
+\[
+\sigma^2=\frac{\sum(X_i-\mu)^2}{N}
+\]
+
+Standard deviation
+\[
+\sigma=\sqrt{\sigma^2}
+\]
+
+Minimum and maximum
+
+Identify the smallest and largest observations.
+
+Quartiles
+
+Divide the distribution into four equal parts.
+
+These statistics can be applied to population, livestock, production, employment and economic output indicators.
+12.4 Bivariate Statistical Analysis
+Bivariate analysis examines the relationship between two variables.
+
+Proposed comparisons include:
+- Population versus economic output.
+- Agricultural production versus irrigation.
+- Livestock population versus milk production.
+- Infrastructure versus industrial activity.
+- Education versus workforce participation.
+- Investment versus sector growth.
+Pearson correlation:
+\[
+r=
+\frac{\sum(X_i-\bar X)(Y_i-\bar Y)}
+{\sqrt{\sum(X_i-\bar X)^2\sum(Y_i-\bar Y)^2}}
+\]
+
+Spearman correlation can also be used when analysing monotonic relationships or ranked observations.
+
+Correlation does not establish causation. Further analysis is required before making causal claims.
+12.5 Multivariate Statistical Analysis
+Multivariate analysis examines relationships among multiple variables simultaneously.
+
+The proposed methods include:
+
+Correlation matrix: Identifies relationships among economic indicators.
+
+Principal Component Analysis: Reduces dimensionality and identifies combinations of variables that explain variation.
+
+Factor analysis: Examines latent structures among related economic indicators.
+
+Multicollinearity analysis: Identifies highly correlated model input features.
+
+Variance Inflation Factor:
+\[
+VIF_j=\frac{1}{1-R_j^2}
+\]
+
+A high VIF can indicate that a feature contains substantial information already represented by other features.
+12.6 Statistical Hypothesis Testing
+The research will apply appropriate statistical tests to examine economic differences and relationships.
+Statistical test	Application
+Pearson correlation	Linear association
+Spearman correlation	Rank association
+Independent t-test	Comparison of two independent means
+Paired t-test	Comparison of paired observations
+ANOVA	Comparison of multiple group means
+Kruskal–Wallis	Non-parametric group comparison
+Chi-square	Association between categorical variables
+Mann–Whitney U	Comparison of two independent distributions
+Test selection will depend on the data structure, sample size, independence assumptions and distributional characteristics.
+12.7 Data Visualisation and EDA Dashboard
+The EDA module will generate:
+- Histograms.
+- Box plots.
+- Scatter plots.
+- Correlation heatmaps.
+- Pair plots.
+- District comparison charts.
+- Historical trend lines.
+- Distribution maps.
+public.tableau.com
+
+
+Example Python implementation
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("data/processed/economic_data.csv")
+
+print("Dataset shape:", df.shape)
+print(df.info())
+print(df.describe(include="all"))
+
+numeric_df = df.select_dtypes(include="number")
+
+print("Missing values:")
+print(df.isna().sum())
+
+print("Correlation:")
+print(numeric_df.corr())
+
+numeric_df.hist(
+    figsize=(14, 10),
+    bins=20
+)
+
+plt.tight_layout()
+plt.show()
+
+
+
+12.8 Expected Outcomes
+This chapter will produce:
+- Statistical summary reports.
+- Correlation analysis.
+- District comparison charts.
+- Economic trend analysis.
+- Hypothesis-testing results.
+- Anomaly identification.
+- Feature selection recommendations.
+- EDA dashboards.
+The findings will support the development of economic indicators and machine-learning models in the following chapters.
+CHAPTER 13 – ECONOMIC INDICATOR ENGINEERING
+13.1 Introduction
+Economic indicator engineering involves constructing meaningful analytical variables from raw economic and administrative datasets.
+
+Raw population counts, production values and infrastructure statistics may not provide a fair basis for comparing districts of different sizes.
+
+Therefore, the proposed platform will calculate standardised indicators such as per-capita income, population density, productivity, sector contribution and infrastructure availability.
+
+These indicators will support district benchmarking, machine learning, investment analysis and Power BI reporting.
+13.2 Objectives of Indicator Engineering
+The main objectives are:
+1. Standardise district economic measurements.
+2. Calculate comparable economic ratios.
+3. Develop sector performance indicators.
+4. Construct historical growth measures.
+5. Create development and infrastructure indicators.
+6. Generate machine-learning input features.
+7. Support district-level rankings.
+8. Improve analytical consistency.
+13.3 Economic Performance Indicators
+The following indicators will be developed wherever data is available.
+
+Gross District Domestic Product
+
+Represents the estimated economic output generated within a district under the applicable statistical methodology.
+
+Per-capita income
+\[
+PCI=\frac{NDDP}{Population}
+\]
+
+The numerator and population reference period must be compatible.
+
+Annual growth rate
+\[
+Growth(\%)=
+\frac{Y_t-Y_{t-1}}{Y_{t-1}}\times100
+\]
+
+Sector contribution
+\[
+SectorShare=
+\frac{SectorGVA}{TotalGVA}\times100
+\]
+
+Investment intensity
+\[
+InvestmentIntensity=
+\frac{Investment}{EconomicOutput}
+\]
+
+These indicators must preserve current versus constant price distinctions.
+13.4 Agricultural and Livestock Indicators
+Agricultural indicators:
+- Crop yield.
+- Irrigation coverage.
+- Agricultural production growth.
+- Cropping intensity.
+- Agricultural output per unit area.
+Example:
+\[
+CropYield=\frac{CropProduction}{HarvestedArea}
+\]
+
+Livestock indicators:
+- Cattle density.
+- Buffalo density.
+- Livestock population growth.
+- Milk production per animal.
+- Livestock population composition.
+Example:
+\[
+MilkProductivity=
+\frac{MilkProduction}{RelevantAnimalPopulation}
+\]
+
+The denominator must match the definition of the production measure, such as average milch animals rather than total livestock population.
+13.5 Industrial and Employment Indicators
+Industrial indicators:
+- Industrial establishment density.
+- Manufacturing employment.
+- Industrial output growth.
+- MSME establishment counts.
+- Investment per establishment.
+Employment indicators:
+\[
+EmploymentRate=
+\frac{EmployedPopulation}{RelevantPopulation}\times100
+\]
+
+The denominator should follow the official definition of the relevant workforce or population group.
+
+Additional indicators can include:
+- Labour force participation.
+- Worker population ratio.
+- Unemployment rate.
+- Employment by sector.
+13.6 Infrastructure and Human Development Indicators
+Infrastructure indicators:
+- Road length per unit area.
+- Electricity access.
+- Water supply availability.
+- Transport accessibility.
+- Digital connectivity.
+- Logistics accessibility.
+Human development indicators:
+- Literacy rate.
+- Educational attainment.
+- Healthcare availability.
+- Workforce skill indicators.
+- Population dependency ratios.
+These indicators should be selected based on reliable source availability and consistent district definitions.
+13.7 Feature Engineering and Normalisation
+Feature engineering transforms raw indicators into model-ready variables.
+
+Proposed operations:
+- Percentage change.
+- Lagged indicators.
+- Rolling averages.
+- Growth acceleration.
+- Per-capita values.
+- Density measures.
+- Sector ratios.
+- Categorical encoding.
+- Missingness indicators.
+Min-max normalisation:
+\[
+X'=\frac{X-X_{\min}}{X_{\max}-X_{\min}}
+\]
+
+Z-score standardisation:
+\[
+Z=\frac{X-\mu}{\sigma}
+\]
+
+Normalisation parameters must be calculated using training data only when preparing predictive models, to prevent data leakage.
+13.8 Expected Outcomes
+This chapter will deliver:
+- A standard economic indicator catalogue.
+- Sector-specific feature definitions.
+- District-level calculated indicators.
+- Historical growth variables.
+- Normalised analytical datasets.
+- Model-ready feature tables.
+- Indicator calculation documentation.
+The indicator catalogue will become a central reference for the entire application.
+CHAPTER 14 – DISTRICT ECONOMIC DEVELOPMENT INDEX
+14.1 Introduction
+District-level economic performance cannot always be understood through a single indicator.
+
+For example, a district may have relatively strong agricultural production but weaker industrial activity or infrastructure.
+
+A composite economic development index can combine multiple indicators to provide a structured comparison of district development characteristics.
+
+This chapter proposes a transparent District Economic Development Index for Andhra Pradesh.
+14.2 Objectives
+The objectives are:
+1. Identify key dimensions of economic development.
+2. Select relevant indicators.
+3. Standardise indicators.
+4. Assign documented weights.
+5. Calculate composite district scores.
+6. Rank districts using the selected methodology.
+7. Compare alternative weighting methods.
+8. Examine the sensitivity of district rankings.
+14.3 Proposed Development Dimensions
+The index will include six major dimensions.
+Dimension	Example indicators
+Economic performance	GDDP, per-capita income, economic growth
+Agriculture and livestock	Production, productivity, livestock indicators
+Industrial development	Manufacturing, MSMEs, industrial employment
+Human development	Literacy, health, workforce
+Infrastructure	Roads, power, water, connectivity
+Market accessibility	Transport, logistics and market access
+The final indicator selection will depend on data completeness and comparability.
+14.4 Indicator Normalisation
+Indicators are measured in different units and scales.
+
+For example:
+- Economic output may be measured in crore rupees.
+- Population may be measured in individuals.
+- Literacy may be measured in percentages.
+- Road density may be measured in kilometres per square kilometre.
+Therefore, normalisation is required.
+
+For positive indicators:
+\[
+X'_{di}=
+\frac{X_{di}-X_{min,i}}
+{X_{max,i}-X_{min,i}}
+\]
+
+For negative indicators:
+\[
+X'_{di}=
+1-
+\frac{X_{di}-X_{min,i}}
+{X_{max,i}-X_{min,i}}
+\]
+
+Here, \(d\) represents a district and \(i\) represents an indicator.
+14.5 Weight Determination
+Three major approaches will be compared.
+
+A. Equal weighting
+
+Each indicator receives an equal weight within its selected dimension.
+
+B. Expert-based weighting
+
+Weights are assigned using documented consultation and a structured assessment process.
+
+C. Statistical weighting
+
+PCA or entropy weighting can be used to derive weights based on observed dataset characteristics.
+
+The platform will retain the selected weighting method and its version.
+14.6 Composite Development Index Calculation
+The proposed index is:
+\[
+DI_d=\sum_{i=1}^{n}w_iX'_{di}
+\]
+
+Subject to:
+\[
+\sum_{i=1}^{n}w_i=1
+\]
+
+An illustrative dimensional weighting could be:
+Dimension	Proposed weight
+Economic performance	25%
+Agriculture and livestock	20%
+Industrial development	20%
+Human development	15%
+Infrastructure	10%
+Market accessibility	10%
+These are initial design assumptions, not established official weights. The research must test alternative weight configurations.
+14.7 District Classification and Ranking
+After calculating the composite index, the system can generate:
+- District scores.
+- District rankings.
+- Dimension-wise performance.
+- Development gaps.
+- Regional comparisons.
+- Indicator contribution analysis.
+Possible reporting categories include:
+- Higher relative performance.
+- Moderate relative performance.
+- Emerging performance.
+- Lower relative performance.
+The classification thresholds must be defined and documented using an appropriate statistical or policy methodology.
+14.8 Expected Outcomes
+The chapter will deliver:
+- A District Economic Development Index.
+- A documented indicator weighting framework.
+- District ranking dashboards.
+- Dimension-level comparison charts.
+- Development gap analysis.
+- Sensitivity analysis reports.
+- Power BI index visualisations.
+The index will be presented as a research-derived analytical measure, not an official government ranking.
+CHAPTER 15 – DATA WAREHOUSE AND DATABASE ARCHITECTURE
+15.1 Introduction
+The proposed economic intelligence platform requires a reliable database architecture to store district profiles, economic indicators, historical observations, datasets, model outputs and user activities.
+
+MongoDB will be used for flexible application data, while PostgreSQL will provide structured analytical storage and relational reporting capabilities.
+
+This hybrid approach separates operational application requirements from large-scale analytical requirements.
+15.2 Database Architecture Objectives
+The objectives are:
+1. Maintain a centralised district master.
+2. Store historical economic observations.
+3. Preserve dataset provenance.
+4. Support efficient querying.
+5. Maintain geographical relationships.
+6. Store AI model outputs.
+7. Support Power BI integration.
+8. Maintain versioned analytical results.
+15.3 MongoDB Application Database
+MongoDB Atlas will store application-oriented data.
+
+Proposed collections:
+Collection	Purpose
+users	User accounts
+roles	Permission definitions
+districts	Current district master
+historicalDistricts	Historical district records
+districtMappings	Geographic crosswalk
+datasets	Dataset metadata
+economicIndicators	Indicator metadata
+modelRegistry	Model versions
+predictions	Model outputs
+scenarios	Scenario configurations
+investmentScores	Investment assessments
+reports	Generated reports
+auditLogs	System activity
+15.4 PostgreSQL Analytical Database
+PostgreSQL will maintain structured analytical data.
+
+Proposed tables:
+
+Dimension tables
+- DimDistrict.
+- DimDate.
+- DimSector.
+- DimIndicator.
+- DimSource.
+- DimScenario.
+Fact tables
+- FactEconomicIndicators.
+- FactLivestock.
+- FactAgriculture.
+- FactIndustry.
+- FactEmployment.
+- FactInfrastructure.
+- FactInvestment.
+- FactForecasts.
+This structure supports analytical queries and Power BI semantic modelling.
+15.5 Data Warehouse Schema
+#chatgpt-mermaid-_r_232_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_232_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_232_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_232_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-_r_232_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-_r_232_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_232_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_232_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_232_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_232_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_232_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_232_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_232_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_232_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_232_ p{margin:0;}#chatgpt-mermaid-_r_232_ .entityBox{fill:rgb(9, 23, 44);stroke:rgb(31, 78, 148);}#chatgpt-mermaid-_r_232_ .relationshipLabelBox{fill:rgb(48, 48, 48);opacity:0.7;background-color:rgb(48, 48, 48);}#chatgpt-mermaid-_r_232_ .relationshipLabelBox rect{opacity:0.5;}#chatgpt-mermaid-_r_232_ .labelBkg{background-color:rgba(48, 48, 48, 0.5);}#chatgpt-mermaid-_r_232_ .edgeLabel{background-color:rgb(0, 0, 0);}#chatgpt-mermaid-_r_232_ .edgeLabel .label rect{fill:rgb(0, 0, 0);}#chatgpt-mermaid-_r_232_ .edgeLabel .label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_232_ .edgeLabel .label{fill:rgb(31, 78, 148);font-size:14px;}#chatgpt-mermaid-_r_232_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_232_ .edge-pattern-dashed{stroke-dasharray:8,8;}#chatgpt-mermaid-_r_232_ .node rect,#chatgpt-mermaid-_r_232_ .node circle,#chatgpt-mermaid-_r_232_ .node ellipse,#chatgpt-mermaid-_r_232_ .node polygon{fill:rgb(9, 23, 44);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-_r_232_ .relationshipLine{stroke:rgb(175, 175, 175);stroke-width:1px;fill:none;}#chatgpt-mermaid-_r_232_ .marker{fill:none!important;stroke:rgb(175, 175, 175)!important;stroke-width:1;}#chatgpt-mermaid-_r_232_ [data-look=neo].labelBkg{background-color:rgba(48, 48, 48, 0.5);}#chatgpt-mermaid-_r_232_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-_r_232_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_232_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_232_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_232_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_232_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_232_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_232_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_232_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_232_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-_r_232_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_232_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_232_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_232_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_232_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_232_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_232_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_232_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}DIM_DISTRICTstringdistrict_idPKstringdistrict_namestringdistrict_codeFACT_ECONOMICstringdistrict_idFKintdate_idFKstringindicator_idFKstringsector_idFKstringsource_idFKfloatvalueDIM_DATEintdate_idPKintyearstringperiodDIM_INDICATORstringindicator_idPKstringindicator_namestringunitDIM_SOURCEstringsource_idPKstringorganisationstringsource_urlDIM_SECTORstringsector_idPKstringsector_nameFACT_LIVESTOCKstringdistrict_idFKintdate_idFKstringsource_idFKintcattle_populationintbuffalo_populationcontainsrecordsmeasuressourced_fromclassifiescontainsrecordssourced_from
+
+
+
+
+
+15.6 Data Pipeline Architecture
+The data pipeline will follow an organised process:
+1. Retrieve raw data.
+2. Store original files.
+3. Register dataset metadata.
+4. Perform preprocessing.
+5. Validate observations.
+6. Transform data into standard schemas.
+7. Load validated records into analytical storage.
+8. Synchronise relevant application data.
+9. Refresh analytical reports.
+10. Record ingestion status.
+The raw data layer will remain immutable wherever possible, while processed and curated datasets will be versioned.
+15.7 Database Indexing and Performance Optimisation
+Indexes will be created on frequently used fields such as:
+- district_id.
+- indicator_id.
+- reference_year.
+- sector_id.
+- dataset_id.
+- source_id.
+Compound indexes may be used for frequently queried combinations.
+
+Additional optimisation techniques:
+- Pagination.
+- Query projection.
+- Aggregation pipelines.
+- Database connection pooling.
+- Redis caching.
+- Materialised views.
+- Partitioning for large historical fact tables.
+- Background data processing.
+The final design will be based on actual query patterns and dataset sizes.
+15.8 Expected Outcomes
+The chapter will deliver:
+- MongoDB database architecture.
+- PostgreSQL analytical schema.
+- District master database.
+- Economic indicator repository.
+- Livestock fact tables.
+- Dataset provenance records.
+- Data warehouse documentation.
+- Power BI-compatible analytical tables.
+- Database indexing strategy.
+- Data pipeline integration.
+The result will be a scalable data foundation for the subsequent machine-learning, deep-learning and business intelligence modules.
+PART 3 – SUMMARY AND DELIVERABLES
+Chapters 11–15 completed
+Chapter	Main deliverable
+11	Data preprocessing and quality engine
+12	Exploratory data analysis framework
+13	Economic indicator engineering
+14	District Economic Development Index
+15	Hybrid database and data warehouse
+Technology and library requirements for Part 3
+Technology	Application
+Python	Data processing
+Pandas	Data cleaning
+NumPy	Numerical computation
+SciPy	Statistical analysis
+Statsmodels	Statistical modelling
+Scikit-learn	Preprocessing and PCA
+Matplotlib	Statistical plots
+Plotly	Interactive visualisation
+GeoPandas	Geographic data processing
+MongoDB	Application data
+PostgreSQL	Analytical warehouse
+SQLAlchemy	Database integration
+Great Expectations	Data quality validation
+Suggested development directory
+ai-engine/
+│
+├── ingestion/
+│   ├── csv_loader.py
+│   ├── excel_loader.py
+│   └── api_loader.py
+│
+├── preprocessing/
+│   ├── cleaning.py
+│   ├── missing_values.py
+│   ├── outlier_detection.py
+│   └── validation.py
+│
+├── eda/
+│   ├── descriptive_stats.py
+│   ├── correlation.py
+│   ├── hypothesis_testing.py
+│   └── visualisation.py
+│
+├── feature_engineering/
+│   ├── economic_indicators.py
+│   ├── livestock_features.py
+│   ├── sector_features.py
+│   └── normalisation.py
+│
+├── index_engine/
+│   ├── development_index.py
+│   ├── weighting.py
+│   └── sensitivity.py
+│
+├── database/
+│   ├── mongodb.py
+│   ├── postgresql.py
+│   ├── schemas/
+│   └── migrations/
+│
+└── tests/
+    ├── test_cleaning.py
+    ├── test_validation.py
+    ├── test_indicators.py
+    └── test_database.py
+
+
+Next part – Part 4

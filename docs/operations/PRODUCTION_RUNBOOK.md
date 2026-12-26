@@ -1,0 +1,89 @@
+# Production Operations, Observability & Backup Runbook
+
+**Application:** AP Economic Intelligence AI  
+**Runtime:** Node.js 22 (Express 4 + Vite Static Bundle)  
+**Cloud Persistence:** Firebase Firestore + Firebase Authentication (Zero PostgreSQL)  
+
+---
+
+## 1. Container & Cloud Run Deployment
+
+### Build & Run Locally with Docker
+```bash
+docker compose up --build -d
+curl -sf http://localhost:3000/api/v1/health
+```
+
+### Deploy to Google Cloud Run
+```bash
+gcloud run deploy ap-economic-intelligence \
+  --source . \
+  --region asia-east1 \
+  --port 3000 \
+  --set-env-vars NODE_ENV=production \
+  --set-secrets GEMINI_API_KEY=gemini-api-key:latest \
+  --allow-unauthenticated
+```
+
+---
+
+## 2. Environment & Secret Management
+
+| Variable | Scope | Storage |
+| :--- | :--- | :--- |
+| `GEMINI_API_KEY` | Server-only (`server.ts`) | Secret Manager / AI Studio Secrets |
+| `APP_URL` | Server CORS & Power BI `.m` template | Runtime environment variable |
+| `AI_TIMEOUT_MS` | Server Gemini request deadline (default `45000`) | Runtime environment variable |
+| `firebase-applet-config.json` | Public web Firebase config (protected by `firestore.rules`) | Repository config |
+
+**Never** place `GEMINI_API_KEY` in client `VITE_*` variables or commit `.env` files.
+
+---
+
+## 3. Observability & Prometheus Metrics
+
+Scrape `GET /api/v1/metrics` (`text/plain; version=0.0.4`) on a 30s interval:
+- `ap_econ_uptime_seconds`: Process uptime gauge
+- `ap_econ_http_requests_total`: Total `/api/v1` requests handled
+- `ap_econ_http_errors_5xx_total`: Total 5xx responses (alert if rate > 1% over 5m)
+- `ap_econ_sse_subscribers`: Active real-time event SSE connections
+- `ap_econ_jobs_active`, `ap_econ_jobs_completed_total`, `ap_econ_jobs_failed_total`: Async compute queue health
+- `ap_econ_memory_heap_used_bytes`, `ap_econ_memory_rss_bytes`: Memory headroom
+
+---
+
+## 4. Automated Firebase Firestore Backups & Restore
+
+Schedule a daily Cloud Scheduler / Cloud Build export of all Firestore collections (`/districtOverrides`, `/datasetUploads`, `/scenarios`, `/riskReviews`, `/userProfiles`, `/admins`):
+
+```bash
+gcloud firestore export gs://<YOUR_BACKUP_BUCKET>/firestore-backups/$(date +%Y-%m-%d) \
+  --database='(default)'
+```
+
+### Restore Verification Procedure
+```bash
+gcloud firestore import gs://<YOUR_BACKUP_BUCKET>/firestore-backups/<YYYY-MM-DD> \
+  --database='(default)'
+```
+
+Deploy updated Firestore security rules after any rule change:
+```bash
+firebase deploy --only firestore:rules
+```
+
+---
+
+## 5. Quality Gates & Rollback
+
+Before every production release, CI (`.github/workflows/ci.yml`) must pass:
+1. `npm run lint` (`tsc --noEmit`)
+2. `npm test` (Vitest + Supertest full suite)
+3. `npm run build` (`vite build`)
+
+To roll back a Cloud Run revision immediately:
+```bash
+gcloud run services update-traffic ap-economic-intelligence \
+  --region asia-east1 \
+  --to-revisions=<PREVIOUS_HEALTHY_REVISION>=100
+```

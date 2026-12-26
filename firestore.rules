@@ -1,0 +1,359 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1 / Global Safety Net: default deny everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Shared Hardened Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'chandrasekharuppu4438@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidDistrictSlug(id) {
+      return id is string && id.size() >= 2 && id.size() <= 64 && id.matches('^[a-z0-9\\-]+$');
+    }
+
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    // --- Validation Blueprints (Anti-Update-Gap) ---
+    function isValidUserProfile(data, uid) {
+      return data.keys().hasAll(['uid', 'displayName', 'organization', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'organization', 'role', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == uid
+        && isBoundedString(data.displayName, 1, 100)
+        && isBoundedString(data.organization, 0, 120)
+        && data.role in ['analyst', 'researcher', 'admin']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminRecord(data, uid) {
+      return data.keys().hasAll(['uid', 'grantedBy', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'grantedBy', 'createdAt'])
+        && isValidId(data.uid)
+        && data.uid == uid
+        && isBoundedString(data.grantedBy, 1, 128)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidScenario(data) {
+      return data.keys().hasAll([
+          'ownerId', 'label', 'districtId', 'districtName', 'scenarioPreset',
+          'industrialBoostPct', 'agriProductivityBoostPct', 'infraConnectivityBoost',
+          'populationGrowthPct', 'gddp2034Cr', 'gddp2047Cr', 'pci2047Rs',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'label', 'districtId', 'districtName', 'scenarioPreset',
+          'industrialBoostPct', 'agriProductivityBoostPct', 'infraConnectivityBoost',
+          'populationGrowthPct', 'gddp2034Cr', 'gddp2047Cr', 'pci2047Rs',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && isBoundedString(data.label, 2, 120)
+        && isValidDistrictSlug(data.districtId)
+        && isBoundedString(data.districtName, 2, 80)
+        && data.scenarioPreset in ['baseline', 'optimistic', 'constrained', 'custom']
+        && data.industrialBoostPct is number && data.industrialBoostPct >= -5 && data.industrialBoostPct <= 10
+        && data.agriProductivityBoostPct is number && data.agriProductivityBoostPct >= -5 && data.agriProductivityBoostPct <= 10
+        && data.infraConnectivityBoost is number && data.infraConnectivityBoost >= 0 && data.infraConnectivityBoost <= 50
+        && data.populationGrowthPct is number && data.populationGrowthPct >= 0 && data.populationGrowthPct <= 5
+        && data.gddp2034Cr is number && data.gddp2034Cr > 0 && data.gddp2034Cr < 100000000
+        && data.gddp2047Cr is number && data.gddp2047Cr > 0 && data.gddp2047Cr < 1000000000
+        && data.pci2047Rs is number && data.pci2047Rs > 0 && data.pci2047Rs < 100000000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRiskReview(data) {
+      return data.keys().hasAll([
+          'ownerId', 'districtId', 'districtName', 'status',
+          'analystNote', 'riskScoreAtReview', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'districtId', 'districtName', 'status',
+          'analystNote', 'riskScoreAtReview', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && isValidDistrictSlug(data.districtId)
+        && isBoundedString(data.districtName, 2, 80)
+        && data.status in ['acknowledged', 'escalated', 'resolved']
+        && isBoundedString(data.analystNote, 0, 500)
+        && data.riskScoreAtReview is number && data.riskScoreAtReview >= 0 && data.riskScoreAtReview <= 100
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDatasetManifest(data) {
+      return data.keys().hasAll([
+          'ownerId', 'datasetType', 'sourceName', 'publisher', 'referenceYear',
+          'sourceUrl', 'sha256', 'recordCount', 'validationStatus', 'notes',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'datasetType', 'sourceName', 'publisher', 'referenceYear',
+          'sourceUrl', 'sha256', 'recordCount', 'validationStatus', 'notes',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.datasetType in ['districts_26', 'livestock_13', 'crosswalk_13_26', 'geojson_26']
+        && isBoundedString(data.sourceName, 3, 140)
+        && isBoundedString(data.publisher, 2, 120)
+        && isBoundedString(data.referenceYear, 4, 30)
+        && isBoundedString(data.sourceUrl, 0, 300)
+        && data.sha256 is string && data.sha256.size() == 64 && data.sha256.matches('^[a-f0-9]{64}$')
+        && data.recordCount is number && data.recordCount >= 1 && data.recordCount <= 100000
+        && data.validationStatus in ['pending_review', 'verified_official', 'rejected']
+        && isBoundedString(data.notes, 0, 500)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDistrictOverride(data, districtId) {
+      return data.keys().hasAll([
+          'districtId', 'gddpCurrentCr', 'nddpCurrentCr', 'perCapitaIncomeRs',
+          'populationLakhs', 'mandals', 'agricultureSharePct', 'industrySharePct',
+          'servicesSharePct', 'sourceRef', 'referenceYear', 'isPublished',
+          'updatedBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'districtId', 'gddpCurrentCr', 'nddpCurrentCr', 'perCapitaIncomeRs',
+          'populationLakhs', 'mandals', 'agricultureSharePct', 'industrySharePct',
+          'servicesSharePct', 'sourceRef', 'referenceYear', 'isPublished',
+          'updatedBy', 'createdAt', 'updatedAt'
+        ])
+        && isValidDistrictSlug(data.districtId)
+        && data.districtId == districtId
+        && data.gddpCurrentCr is number && data.gddpCurrentCr > 0 && data.gddpCurrentCr < 10000000
+        && data.nddpCurrentCr is number && data.nddpCurrentCr > 0 && data.nddpCurrentCr <= data.gddpCurrentCr
+        && data.perCapitaIncomeRs is number && data.perCapitaIncomeRs > 0 && data.perCapitaIncomeRs < 10000000
+        && data.populationLakhs is number && data.populationLakhs > 0 && data.populationLakhs < 500
+        && data.mandals is number && data.mandals >= 1 && data.mandals <= 100
+        && data.agricultureSharePct is number && data.agricultureSharePct >= 0 && data.agricultureSharePct <= 100
+        && data.industrySharePct is number && data.industrySharePct >= 0 && data.industrySharePct <= 100
+        && data.servicesSharePct is number && data.servicesSharePct >= 0 && data.servicesSharePct <= 100
+        && isBoundedString(data.sourceRef, 3, 160)
+        && isBoundedString(data.referenceYear, 4, 30)
+        && data.isPublished is bool
+        && isValidId(data.updatedBy)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection: /userProfiles/{uid} ---
+    match /userProfiles/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isVerified()
+        && isValidId(uid)
+        && isValidUserProfile(incoming(), uid)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          (isOwner(uid) && incoming().role == 'analyst') ||
+          isAdmin()
+        );
+
+      allow update: if isVerified()
+        && isValidId(uid)
+        && isValidUserProfile(incoming(), uid)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Owner updates display metadata (cannot escalate role)
+          (isOwner(uid) && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'organization', 'updatedAt'])) ||
+          // Action: Admin updates role or metadata
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'organization', 'role', 'updatedAt']))
+        );
+
+      allow delete: if isValidId(uid) && isAdmin();
+    }
+
+    // --- Collection: /admins/{uid} ---
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerified()
+        && isValidId(uid)
+        && isValidAdminRecord(incoming(), uid)
+        && incoming().createdAt == request.time
+        && isAdmin();
+      allow update: if false;
+      allow delete: if isValidId(uid) && isAdmin();
+    }
+
+    // --- Collection: /scenarios/{scenarioId} ---
+    match /scenarios/{scenarioId} {
+      allow get: if isSignedIn() && isValidId(scenarioId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+
+      allow create: if isVerified()
+        && isValidId(scenarioId)
+        && isValidScenario(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerified()
+        && isValidId(scenarioId)
+        && isValidScenario(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Owner renames scenario
+          (existing().ownerId == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly(['label', 'updatedAt'])) ||
+          // Action: Admin updates label
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['label', 'updatedAt']))
+        );
+
+      allow delete: if isVerified() && isValidId(scenarioId) && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    // --- Collection: /riskReviews/{reviewId} ---
+    match /riskReviews/{reviewId} {
+      allow get: if isSignedIn() && isValidId(reviewId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+
+      allow create: if isVerified()
+        && isValidId(reviewId)
+        && isValidRiskReview(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().status in ['acknowledged', 'escalated']
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerified()
+        && isValidId(reviewId)
+        && isValidRiskReview(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().districtId == existing().districtId
+        && incoming().districtName == existing().districtName
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Owner updates active (non-terminal) review note/status
+          (
+            existing().ownerId == request.auth.uid
+            && existing().status != 'resolved'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'analystNote', 'riskScoreAtReview', 'updatedAt'])
+          ) ||
+          // Action: Admin resolves or overrides terminal status
+          (
+            isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'analystNote', 'riskScoreAtReview', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isVerified() && isValidId(reviewId) && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    // --- Collection: /datasetUploads/{uploadId} ---
+    match /datasetUploads/{uploadId} {
+      allow get: if isSignedIn() && isValidId(uploadId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+
+      allow create: if isVerified()
+        && isValidId(uploadId)
+        && isValidDatasetManifest(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          incoming().validationStatus == 'pending_review' ||
+          isAdmin()
+        );
+
+      allow update: if isVerified()
+        && isValidId(uploadId)
+        && isValidDatasetManifest(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().sha256 == existing().sha256
+        && incoming().datasetType == existing().datasetType
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Owner updates notes while still pending review
+          (
+            existing().ownerId == request.auth.uid
+            && existing().validationStatus == 'pending_review'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['notes', 'sourceUrl', 'updatedAt'])
+          ) ||
+          // Action: Admin approves or rejects uploaded official dataset
+          (
+            isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly(['validationStatus', 'notes', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isVerified() && isValidId(uploadId) && (
+        (existing().ownerId == request.auth.uid && existing().validationStatus == 'pending_review') ||
+        isAdmin()
+      );
+    }
+
+    // --- Collection: /districtOverrides/{districtId} ---
+    match /districtOverrides/{districtId} {
+      allow get: if isVerified() && isValidDistrictSlug(districtId) && (existing().isPublished == true || isAdmin());
+      allow list: if isVerified() && (existing().isPublished == true || isAdmin());
+
+      allow create: if isVerified()
+        && isValidDistrictSlug(districtId)
+        && isValidDistrictOverride(incoming(), districtId)
+        && incoming().updatedBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+
+      allow update: if isVerified()
+        && isValidDistrictSlug(districtId)
+        && isValidDistrictOverride(incoming(), districtId)
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedBy == request.auth.uid
+        && incoming().updatedAt == request.time
+        && isAdmin()
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'gddpCurrentCr', 'nddpCurrentCr', 'perCapitaIncomeRs', 'populationLakhs',
+          'mandals', 'agricultureSharePct', 'industrySharePct', 'servicesSharePct',
+          'sourceRef', 'referenceYear', 'isPublished', 'updatedBy', 'updatedAt'
+        ]);
+
+      allow delete: if isVerified() && isValidDistrictSlug(districtId) && isAdmin();
+    }
+  }
+}

@@ -45,6 +45,13 @@ import {
   OFFICIAL_DATA_SOURCE_REGISTRY,
 } from './src/ingestion/liveDataEngine.ts';
 import { defaultSpatialIntelligenceService } from './src/gis/spatialIntelligenceService.ts';
+import {
+  buildGroundedResearchPacket,
+  buildPhase6CommandCenter,
+  computePhase6EvaluationScorecard,
+  evaluatePhase6ForecastWithCoverage,
+  runVersionedPolicySimulation,
+} from './src/phase6/economicIntelligenceCore.ts';
 import { INVESTMENT_SECTORS } from './src/data/apSupplemental.ts';
 import { optimizeStateCapitalAllocation } from './src/utils/budgetOptimizer.ts';
 import { runMacroShockStressTest } from './src/utils/stressTestEngine.ts';
@@ -965,6 +972,79 @@ export function createApp(options: CreateAppOptions = {}): Express {
       sourceCount: OFFICIAL_DATA_SOURCE_REGISTRY.length,
       sources: OFFICIAL_DATA_SOURCE_REGISTRY,
       orchestrator: defaultLiveIngestionOrchestrator.getStatus(),
+    });
+  });
+
+  // Phase 6 — Advanced Economic Intelligence, Forecasting, Policy Simulation & Grounded AI
+  const phase6SimSchema = z.object({
+    districtId: z.string().min(1).max(80),
+    policyLever: z.string().min(2).max(120),
+    capexShockPct: z.number().min(-30).max(50),
+    horizonYears: z.number().int().min(1).max(25),
+    rationale: z.string().min(3).max(300).optional(),
+  });
+
+  const phase6ResearchSchema = z.object({
+    query: z.string().min(2).max(400),
+  });
+
+  app.get('/api/v1/phase6/command-center', (_req, res) => {
+    res.json({
+      success: true,
+      commandCenter: buildPhase6CommandCenter(cachedBaselineAnalytics),
+    });
+  });
+
+  app.get('/api/v1/phase6/forecast/:districtId', (req, res) => {
+    try {
+      const evaluation = evaluatePhase6ForecastWithCoverage(
+        req.params.districtId,
+        cachedBaselineAnalytics
+      );
+      res.json({ success: true, evaluation });
+    } catch (err) {
+      res.status(400).json({ error: err instanceof Error ? err.message : 'Invalid districtId.' });
+    }
+  });
+
+  app.post('/api/v1/phase6/simulate', requireFirebaseAuth, (req, res) => {
+    const parsed = phase6SimSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: parsed.error.issues[0]?.message ?? 'Invalid simulation input.' });
+      return;
+    }
+    try {
+      const scenario = runVersionedPolicySimulation(
+        {
+          districtId: parsed.data.districtId,
+          policyLever: parsed.data.policyLever,
+          capexShockPct: parsed.data.capexShockPct,
+          horizonYears: parsed.data.horizonYears,
+          author: (res.locals.user as { email?: string } | undefined)?.email ?? 'authenticated-user',
+          rationale: parsed.data.rationale ?? 'Conditional Phase 6 policy exploration',
+        },
+        cachedBaselineAnalytics
+      );
+      res.json({ success: true, scenario });
+    } catch (err) {
+      res.status(400).json({ error: err instanceof Error ? err.message : 'Simulation failed.' });
+    }
+  });
+
+  app.post('/api/v1/phase6/research-packet', requireFirebaseAuth, (req, res) => {
+    const parsed = phase6ResearchSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: parsed.error.issues[0]?.message ?? 'Invalid research query.' });
+      return;
+    }
+    const packet = buildGroundedResearchPacket(parsed.data.query, cachedBaselineAnalytics);
+    res.json({ success: true, packet });
+  });
+
+  app.get('/api/v1/phase6/scorecard', (_req, res) => {
+    res.json({
+      success: true,
+      scorecard: computePhase6EvaluationScorecard(),
     });
   });
 

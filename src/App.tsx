@@ -29,6 +29,7 @@ import {
 } from 'lucide-react';
 import { AP_DISTRICTS } from './data/apDistricts';
 import { useFirebase } from './contexts/FirebaseContext';
+import { GisProvider } from './contexts/GisContext';
 import { computeAllDistrictAnalytics, DEFAULT_DEI_WEIGHTS, formatInr, formatInrCrore } from './utils/analytics';
 import { CommandPalette } from './components/CommandPalette';
 import { useDataQualityScorecard } from './hooks/useDataQualityScorecard';
@@ -712,6 +713,7 @@ Methodological Note: Research analytical baseline calibrated to AP Socio-Economi
             )}
           </div>
 
+          <GisProvider selectedDistrictId={selectedDistrictId} onSelectDistrict={setSelectedDistrictId}>
           <Suspense
             fallback={
               <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-8 text-xs text-slate-500 dark:text-slate-400">
@@ -826,6 +828,7 @@ Methodological Note: Research analytical baseline calibrated to AP Socio-Economi
               />
             )}
           </Suspense>
+          </GisProvider>
         </main>
 
         {/* Quiet Institutional Footer */}

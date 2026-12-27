@@ -23,6 +23,8 @@ import {
   Target,
   Unlock,
 } from 'lucide-react';
+import { useDistrictSpatialContext } from '../hooks/useSpatialContext';
+import { SpatialContextStrip } from './gis/SpatialContextStrip';
 import type { ComputedDistrictAnalytics, RegionName } from '../types/economic';
 import { formatInr, formatInrCrore } from '../utils/analytics';
 import {
@@ -185,8 +187,11 @@ export const CapitalOptimizerModule: React.FC<CapitalOptimizerModuleProps> = ({
 
   const activeStrategyObj = STRATEGIES.find((s) => s.id === strategy) ?? STRATEGIES[0];
 
+  const { context: spatialContext } = useDistrictSpatialContext(selectedDistrictId, analytics);
+
   return (
     <div className="space-y-6">
+      <SpatialContextStrip context={spatialContext} workspaceFocus="investment" />
       {/* Workspace Header & Primary Actions */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between border-b border-slate-200 dark:border-slate-800 pb-5">
         <div>

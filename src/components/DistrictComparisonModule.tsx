@@ -16,14 +16,18 @@ import {
 } from 'recharts';
 import { Download, FileText, Plus, X } from 'lucide-react';
 import type { ActiveModule, ComputedDistrictAnalytics } from '../types/economic';
-import { AP_INFRASTRUCTURE_NODES } from '../data/apDistricts';
-import { AP_DISTRICT_GEO, AP_HUB_LATLNG, haversineKm } from '../data/apGeoJson';
+import { AP_DISTRICTS } from '../data/apDistricts';
 import {
   formatInr,
   formatInrCrore,
   simulateDistrictDigitalTwin,
 } from '../utils/analytics';
 import { runClassificationAndShap } from '../ml/index';
+import { useDistrictSpatialContext } from '../hooks/useSpatialContext';
+import { SpatialContextStrip } from './gis/SpatialContextStrip';
+import { DistrictComparatorWorkbench } from './comparator/DistrictComparatorWorkbench';
+import { defaultSpatialIntelligenceService } from '../gis/spatialIntelligenceService';
+import { MAX_COMPARED_DISTRICTS, MIN_COMPARED_DISTRICTS } from '../data/unified/districtComparator';
 
 interface DistrictComparisonModuleProps {
   analytics: ComputedDistrictAnalytics[];
@@ -32,7 +36,7 @@ interface DistrictComparisonModuleProps {
   onNavigate: (module: ActiveModule) => void;
 }
 
-const COMPARE_COLORS = ['#1d4ed8', '#059669', '#d97706', '#7c3aed'] as const;
+const COMPARE_COLORS = ['#1d4ed8', '#059669', '#d97706', '#7c3aed', '#db2777'] as const;
 
 const COMPARISON_PRESETS: Array<{ id: string; label: string; ids: string[] }> = [
   {
@@ -56,21 +60,6 @@ const COMPARISON_PRESETS: Array<{ id: string; label: string; ids: string[] }> = 
     ids: ['alluri-sitharama-raju', 'parvathipuram-manyam', 'srikakulam', 'vizianagaram'],
   },
 ];
-
-function findNearestHub(districtId: string): { name: string; distanceKm: number } | null {
-  const geo = AP_DISTRICT_GEO[districtId];
-  if (!geo) return null;
-  let best: { name: string; distanceKm: number } | null = null;
-  for (const node of AP_INFRASTRUCTURE_NODES) {
-    const coords = AP_HUB_LATLNG[node.id];
-    if (!coords) continue;
-    const d = haversineKm(geo.latLng[0], geo.latLng[1], coords[0], coords[1]);
-    if (!best || d < best.distanceKm) {
-      best = { name: node.name, distanceKm: Math.round(d) };
-    }
-  }
-  return best;
-}
 
 export const DistrictComparisonModule: React.FC<DistrictComparisonModuleProps> = ({
   analytics,
@@ -161,12 +150,26 @@ export const DistrictComparisonModule: React.FC<DistrictComparisonModuleProps> =
   }, [comparedItems]);
 
   const nearestHubByDistrict = useMemo(() => {
+    const bundle = defaultSpatialIntelligenceService.computeSpatialBundle(analytics);
     const map = new Map<string, { name: string; distanceKm: number } | null>();
     for (const item of comparedItems) {
-      map.set(item.district.id, findNearestHub(item.district.id));
+      const ctx = defaultSpatialIntelligenceService.getDistrictSpatialContext(
+        item.district.id,
+        analytics,
+        bundle
+      );
+      map.set(
+        item.district.id,
+        ctx.accessibility.nearestHubName && ctx.accessibility.nearestHubDistanceKm !== null
+          ? {
+              name: ctx.accessibility.nearestHubName,
+              distanceKm: Math.round(ctx.accessibility.nearestHubDistanceKm),
+            }
+          : null
+      );
     }
     return map;
-  }, [comparedItems]);
+  }, [analytics, comparedItems]);
 
   const availableToAdd = useMemo(
     () => analytics.filter((a) => !comparedIds.includes(a.district.id)),
@@ -174,7 +177,7 @@ export const DistrictComparisonModule: React.FC<DistrictComparisonModuleProps> =
   );
 
   const handleAddDistrict = () => {
-    if (comparedIds.length >= 4) return;
+    if (comparedIds.length >= MAX_COMPARED_DISTRICTS) return;
     const candidate = comparedIds.includes(addDistrictId)
       ? availableToAdd[0]?.district.id
       : addDistrictId;
@@ -187,7 +190,7 @@ export const DistrictComparisonModule: React.FC<DistrictComparisonModuleProps> =
   };
 
   const handleRemoveDistrict = (id: string) => {
-    if (comparedIds.length <= 2) return;
+    if (comparedIds.length <= MIN_COMPARED_DISTRICTS) return;
     setComparedIds((prev) => prev.filter((x) => x !== id));
   };
 
@@ -232,8 +235,19 @@ export const DistrictComparisonModule: React.FC<DistrictComparisonModuleProps> =
     URL.revokeObjectURL(url);
   };
 
+  const { context: spatialContext } = useDistrictSpatialContext(selectedDistrictId, analytics);
+
   return (
     <div className="space-y-6">
+      <SpatialContextStrip context={spatialContext} workspaceFocus="compare" />
+      <DistrictComparatorWorkbench
+        analytics={analytics}
+        comparedIds={comparedIds}
+        onChangeComparedIds={setComparedIds}
+        selectedDistrictId={selectedDistrictId}
+        onSelectDistrict={onSelectDistrict}
+        onNavigate={onNavigate}
+      />
       {/* Header & Presets */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between border-b border-slate-200 dark:border-slate-800 pb-5">
         <div>

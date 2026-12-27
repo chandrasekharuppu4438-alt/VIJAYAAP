@@ -2,7 +2,7 @@ name: CI — Lint, Test & Build
 
 on:
   push:
-    branches: [main]
+    branches: [main, phase-3/gis-intelligence]
   pull_request:
     branches: [main]
 
@@ -18,8 +18,14 @@ jobs:
         with:
           node-version: 22
 
+      - name: Setup Bun for lockfile audit
+        uses: oven-sh/setup-bun@v2
+
       - name: Install dependencies
         run: npm install
+
+      - name: Run Bun dependency audit
+        run: bun audit
 
       - name: TypeScript type-check
         run: npm run lint
@@ -29,3 +35,10 @@ jobs:
 
       - name: Build production frontend bundle
         run: npm run build
+
+      - name: Verify no server secrets leaked into client bundle
+        run: |
+          if grep -rnE "GEMINI_API_KEY|BEGIN PRIVATE KEY" dist/assets/; then
+            echo "ERROR: Server secret pattern detected in client bundle"
+            exit 1
+          fi

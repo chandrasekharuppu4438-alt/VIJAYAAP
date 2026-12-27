@@ -17,6 +17,8 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import type { ComputedDistrictAnalytics, RegionName } from '../types/economic';
+import { useDistrictSpatialContext } from '../hooks/useSpatialContext';
+import { SpatialContextStrip } from './gis/SpatialContextStrip';
 import { formatInr, formatInrCrore } from '../utils/analytics';
 import {
   buildStressTestCsv,
@@ -135,8 +137,11 @@ export const ShockStressLabModule: React.FC<ShockStressLabModuleProps> = ({
 
   const activePresetMeta = SHOCK_PRESETS.find((p) => p.id === preset);
 
+  const { context: spatialContext } = useDistrictSpatialContext(selectedDistrictId, analytics);
+
   return (
     <div className="space-y-6">
+      <SpatialContextStrip context={spatialContext} workspaceFocus="risk" />
       {/* Header & Mode Switch */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between border-b border-slate-200 dark:border-slate-800 pb-5">
         <div>

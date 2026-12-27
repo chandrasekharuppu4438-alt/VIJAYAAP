@@ -37,7 +37,10 @@ import {
   formatInrCrore,
 } from '../utils/analytics';
 import { POWER_BI_DAX_MEASURES } from '../data/apSupplemental';
-import { computeDataQualityScorecard } from '../ingestion/dataQualityEngine';
+import { useDataQualityScorecard } from '../hooks/useDataQualityScorecard';
+import { useDistrictSpatialContext } from '../hooks/useSpatialContext';
+import { SpatialContextStrip } from './gis/SpatialContextStrip';
+import { ExecutiveIntelligencePanel } from './executive/ExecutiveIntelligencePanel';
 
 interface ExecutiveDashboardProps {
   analytics: ComputedDistrictAnalytics[];
@@ -350,8 +353,12 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
     }
   };
 
+  const { context: spatialContext } = useDistrictSpatialContext(selectedDistrictId, analytics);
+  const { scorecard } = useDataQualityScorecard();
+
   return (
     <div className="space-y-6">
+      <SpatialContextStrip context={spatialContext} workspaceFocus="executive" />
       {/* Header & Slicer Toolbar */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between border-b border-slate-200 dark:border-slate-800 pb-5">
         <div>
@@ -366,7 +373,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
               Classification: ILLUSTRATIVE BASELINE
             </span>
             <span className="text-slate-500 dark:text-slate-400">
-              Data Quality Score: <strong className="text-slate-700 dark:text-slate-200">{computeDataQualityScorecard().overallScore}/100</strong> · PCI Mismatches: 25/26 · Mandals: 680 vs 679 official · 2019 Livestock: 14.07M vs 10.82M DAHD
+              Data Quality Score: <strong className="text-slate-700 dark:text-slate-200">{scorecard.overallScore}/100</strong> · PCI Mismatches: 25/26 · Mandals: 680 vs 679 official · 2019 Livestock: 14.07M vs 10.82M DAHD
             </span>
           </div>
         </div>
@@ -619,6 +626,12 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
           </div>
         </div>
       )}
+
+      <ExecutiveIntelligencePanel
+        analytics={analytics}
+        selectedDistrictId={selectedDistrictId}
+        onSelectDistrict={onSelectDistrict}
+      />
 
       {/* 4-Column Full-Width KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">

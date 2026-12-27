@@ -39,6 +39,7 @@ import {
   createDatasetManifest,
   publishDistrictOverride,
 } from '../services/firestoreService';
+import { EnterpriseBiWorkbench } from './bi/EnterpriseBiWorkbench';
 
 interface EnterpriseBiExportModuleProps {
   analytics: ComputedDistrictAnalytics[];
@@ -451,6 +452,7 @@ export const EnterpriseBiExportModule: React.FC<EnterpriseBiExportModuleProps> =
 
   return (
     <div className="space-y-6">
+      <EnterpriseBiWorkbench analytics={analytics} selectedDistrictId={selectedDistrictId} />
       {/* Header & Workspace Mode Switcher */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between border-b border-slate-200 dark:border-slate-800 pb-5">
         <div>

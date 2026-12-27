@@ -45,9 +45,14 @@ export default defineConfig(() => {
         output: {
           manualChunks(id) {
             if (!id.includes('node_modules')) return undefined;
-            if (id.includes('firebase')) return 'firebase-vendor';
+            if (id.includes('@firebase/auth') || id.includes('firebase/auth')) return 'firebase-auth';
+            if (id.includes('@firebase/firestore') || id.includes('firebase/firestore')) {
+              return 'firebase-firestore';
+            }
+            if (id.includes('firebase')) return 'firebase-core';
             if (id.includes('leaflet')) return 'gis-vendor';
-            if (id.includes('recharts') || id.includes('d3-')) return 'charts-vendor';
+            if (id.includes('d3-')) return 'd3-vendor';
+            if (id.includes('recharts')) return 'charts-vendor';
             if (id.includes('lucide-react')) return 'icons-vendor';
             if (id.includes('react-dom') || id.includes('react/')) return 'react-vendor';
             return undefined;

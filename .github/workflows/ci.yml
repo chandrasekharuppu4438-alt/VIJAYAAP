@@ -21,8 +21,8 @@ jobs:
       - name: Setup Bun for lockfile audit
         uses: oven-sh/setup-bun@v2
 
-      - name: Install dependencies
-        run: npm install
+      - name: Install dependencies (frozen Bun lockfile)
+        run: bun install --frozen-lockfile
 
       - name: Run Bun dependency audit
         run: bun audit

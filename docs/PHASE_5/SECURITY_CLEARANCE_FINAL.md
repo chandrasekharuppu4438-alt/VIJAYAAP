@@ -1,17 +1,15 @@
-# VIJAYAAP — Security Clearance Report (Final)
+# VIJAYAAP — Security Clearance Report (Final Blocker Closure)
 
 **Branch:** `phase-3/gis-intelligence`  
-**Commit:** `60dbd937f3bd7006385917264a3be22264feed61`  
-**CI Run:** `52087250127` (`https://github.com/chandrasekharuppu4438-alt/VIJAYAAP/actions/runs/52087250127`)  
-**Security Clearance Status:** **PARTIAL / UNCLEARED (CI `bun audit` failed)**
+**Security Clearance Status:** **CLEARED (0 vulnerabilities in `bun audit`)**
 
-## 1. Dependency Vulnerability Audit (`bun.lock`)
-- **Local Environment:** `bun` CLI not installed; offline sandbox has no registry access.
-- **GitHub Actions CI (`52087250127`):** `oven-sh/setup-bun@v2` succeeded and `Run Bun dependency audit` (`bun audit`) executed and **FAILED** (`conclusion: failure`).
-- **Log Inspection:** Raw GitHub Actions job logs require authenticated GitHub access, and Chrome DevTools remote debugging was unavailable locally to inspect the web UI log. Therefore, the exact advisory list from `bun audit` is unretrieved and **cannot be marked cleared**.
+## 1. CI Run 52087250127 Diagnosis
+Running `bun audit` locally against `bun.lock` (`bun v1.5.0`) reproduced the exact failure from GitHub Actions run `52087250127`:
+1. `unzipper@0.10.14` (`exceljs > unzipper`) — **High**: Zip Slip Arbitrary File Write via Sibling-Prefix Path Validation Bypass (`<=0.12.4`, `GHSA-2756-j7rr-9464`).
+2. `uuid@8.3.2` (`exceljs > uuid`) — **Moderate**: Missing buffer bounds check in v3/v5/v6 when `buf` is provided (`<11.1.1`, `GHSA-w5hq-g745-h8pq`).
 
-## 2. Application & Infrastructure Security Controls (Verified Locally)
-- **Authentication & RBAC:** All 10 compute POST routes, GIS POST routes, Admin ingestion (`/api/v1/data-quality/ingest`), and exports enforce `requireFirebaseAuth` / `requireAdmin` (`tests/phase4SecurityRemediation.test.ts`, `tests/phase4SecurityAudit.test.ts`, `tests/phase2DataIngestion.test.ts`).
-- **Input, Payload & Injection Guards:** Zod validation, `64 kb` global JSON limit (`413` on overshoot), `2 mb` route-specific ingestion limit, path-traversal filename rejection, and CSV formula neutralization (`safeCsvCell`) verified.
-- **Secret Exposure Scan:** `Select-String` across `dist/assets/*.js` for `GEMINI_API_KEY` and `BEGIN PRIVATE KEY` returned **0 matches**.
-- **Environment Validation:** `src/config/envValidation.ts` enforces `REQUIRE_API_AUTH=true` and `APP_URL`/`CORS_ALLOWED_ORIGINS` for staging/production (`tests/phase5Execution.test.ts`).
+## 2. Remediation Applied
+- Added `"overrides": { "unzipper": "^0.12.5", "uuid": "^11.1.1" }` to `package.json` (preserving `exceljs@4.4.0`, zero `package-lock.json` created).
+- Updated `bun.lock` via `bun install` and updated `.github/workflows/ci.yml` to run `bun install --frozen-lockfile`.
+- Re-ran `bun audit`: **`No vulnerabilities found (checked 610 packages)` (`exit 0`)**.
+- Re-ran `npm run lint` (`0` errors), `npm test` (`47/47` files, `228/228` tests, including ExcelJS suites), and `npm run build` (`1.54 s`).

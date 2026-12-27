@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { authFetch } from '../lib/authFetch';
+import { Phase6CommandScorecardPanel } from './phase6/Phase6CommandScorecardPanel';
 import {
   Bar,
   BarChart,
@@ -1204,6 +1205,8 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
           </table>
         </div>
       </div>
+
+      <Phase6CommandScorecardPanel />
     </div>
   );
 };

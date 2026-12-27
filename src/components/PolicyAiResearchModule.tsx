@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { authFetch } from '../lib/authFetch';
 import { useDistrictSpatialContext } from '../hooks/useSpatialContext';
 import { SpatialContextStrip } from './gis/SpatialContextStrip';
+import { Phase6ResearchPanel } from './phase6/Phase6ResearchPanel';
 import {
   CheckCircle2,
   ChevronDown,
@@ -1518,6 +1519,8 @@ export const PolicyAiResearchModule: React.FC<PolicyAiResearchModuleProps> = ({
           </div>
         )}
       </div>
+
+      <Phase6ResearchPanel />
     </div>
   );
 };

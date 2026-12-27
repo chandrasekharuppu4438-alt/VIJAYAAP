@@ -2,9 +2,9 @@ name: CI — Lint, Test & Build
 
 on:
   push:
-    branches: [main, phase-3/gis-intelligence]
+    branches: [main, phase-3/gis-intelligence, 'phase-6/**']
   pull_request:
-    branches: [main]
+    branches: [main, phase-3/gis-intelligence]
 
 jobs:
   verify:

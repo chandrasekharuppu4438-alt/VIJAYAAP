@@ -23,6 +23,7 @@ import {
   simulateDistrictDigitalTwin,
 } from '../utils/analytics';
 import { runClassificationAndShap } from '../ml/index';
+import { Phase6DomainExplorerPanel } from './phase6/Phase6DomainExplorerPanel';
 import { useDistrictSpatialContext } from '../hooks/useSpatialContext';
 import { SpatialContextStrip } from './gis/SpatialContextStrip';
 import { DistrictComparatorWorkbench } from './comparator/DistrictComparatorWorkbench';
@@ -594,6 +595,8 @@ export const DistrictComparisonModule: React.FC<DistrictComparisonModuleProps> =
           </table>
         </div>
       </div>
+
+      <Phase6DomainExplorerPanel />
     </div>
   );
 };

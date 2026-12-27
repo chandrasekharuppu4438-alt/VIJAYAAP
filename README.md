@@ -236,8 +236,8 @@ Restores the **exact original chapter titles and numbering (Parts 1–10, Chapte
 
 ## 9. Security, Firebase Auth & Outstanding Authorization Gap
 
-- **Implemented Controls (`server.ts` & `firestore.rules`):** `helmet` (CSP/frameguard disabled for Vite/iframe compatibility), CORS allowlist, `express-rate-limit` (15-min windows), `zod` validation, `64kb` JSON limit, server-only `GEMINI_API_KEY`, `<user_question>` prompt-injection delimiters, sanitized errors, Firebase Google Sign-In (`email_verified == true`), and schema-enforced Firestore RBAC (`Admin` / `Analyst`).
-- **Outstanding Security Issue:** **Express Firebase Admin `verifyIdToken` middleware is NOT implemented.** Backend `/api/v1/*` routes (including `/api/v1/ai/*`, `/api/v1/jobs`, `/api/v1/export/*`, and `/api/v1/metrics`) are protected by rate limiting and Zod validation, not by authenticated user/role verification. Firebase Auth + `firestore.rules` protect Firestore collections, not Express REST routes.
+- **Implemented Controls (`server.ts` & `firestore.rules`):** `helmet` (CSP/frameguard disabled for Vite/iframe compatibility), CORS allowlist, `express-rate-limit` (15-min windows), `zod` validation, `64kb` JSON limit, server-only `GEMINI_API_KEY`, `<user_question>` prompt-injection delimiters, sanitized errors, Firebase Google Sign-In (`email_verified == true`), schema-enforced Firestore RBAC (`Admin` / `Analyst`), and RS256 Firebase ID token verification middleware (`verifyFirebaseIdToken` in `server.ts`, enforced on `/api/v1/ai/*` and `POST /api/v1/jobs` when `REQUIRE_API_AUTH=true`).
+- **Deployment Note:** Set `REQUIRE_API_AUTH="true"` in production `.env` so Express `/api/v1/ai/*` and `POST /api/v1/jobs` require a valid Firebase `Authorization: Bearer <token>`. (Defaults to optional in local dev/CI when `REQUIRE_API_AUTH` is unset.)
 
 ---
 

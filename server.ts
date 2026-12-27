@@ -4,6 +4,8 @@ import cors from 'cors';
 import helmet from 'helmet';
 import { rateLimit } from 'express-rate-limit';
 import path from 'path';
+import fs from 'node:fs';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI } from '@google/genai';
 import { z } from 'zod';
@@ -380,6 +382,12 @@ export interface AiClientLike {
   };
 }
 
+export interface AuthenticatedUser {
+  uid: string;
+  email?: string;
+  emailVerified?: boolean;
+}
+
 export interface CreateAppOptions {
   aiClientFactory?: () => AiClientLike;
   aiTimeoutMs?: number;
@@ -389,6 +397,96 @@ export interface CreateAppOptions {
   exportRateLimitMax?: number;
   jobManager?: AsyncJobManager;
   disableStaticAndVite?: boolean;
+  requireAuth?: boolean;
+  verifyAuthToken?: (token: string) => Promise<AuthenticatedUser | null>;
+}
+
+const FIREBASE_CERTS_URL =
+  'https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com';
+let cachedCerts: { certs: Record<string, string>; expiresAt: number } | null = null;
+
+function resolveFirebaseProjectId(): string | null {
+  if (process.env.FIREBASE_PROJECT_ID) return process.env.FIREBASE_PROJECT_ID;
+  try {
+    const configPath = path.resolve(__dirname, 'firebase-applet-config.json');
+    const parsed = JSON.parse(fs.readFileSync(configPath, 'utf-8')) as { projectId?: string };
+    return typeof parsed.projectId === 'string' && parsed.projectId.length > 0 ? parsed.projectId : null;
+  } catch {
+    return null;
+  }
+}
+
+async function getFirebasePublicCerts(): Promise<Record<string, string>> {
+  const now = Date.now();
+  if (cachedCerts && now < cachedCerts.expiresAt) {
+    return cachedCerts.certs;
+  }
+  const resp = await fetch(FIREBASE_CERTS_URL);
+  if (!resp.ok) {
+    throw new Error(`FIREBASE_CERTS_FETCH_FAILED_${resp.status}`);
+  }
+  const certs = (await resp.json()) as Record<string, string>;
+  const cc = resp.headers.get('cache-control') || '';
+  const maxAgeMatch = /max-age=(\d+)/i.exec(cc);
+  const ttlMs = maxAgeMatch ? Number(maxAgeMatch[1]) * 1000 : 3600 * 1000;
+  cachedCerts = { certs, expiresAt: now + ttlMs };
+  return certs;
+}
+
+export async function verifyFirebaseIdToken(token: string): Promise<AuthenticatedUser | null> {
+  const parts = token.split('.');
+  if (parts.length !== 3) return null;
+  const [headerB64, payloadB64, sigB64] = parts;
+  const projectId = resolveFirebaseProjectId();
+  if (!projectId) return null;
+
+  try {
+    const header = JSON.parse(Buffer.from(headerB64, 'base64url').toString('utf8')) as {
+      alg?: string;
+      kid?: string;
+    };
+    if (header.alg !== 'RS256' || !header.kid) return null;
+
+    const certs = await getFirebasePublicCerts();
+    const pem = certs[header.kid];
+    if (!pem) return null;
+
+    const verifier = crypto.createVerify('RSA-SHA256');
+    verifier.update(`${headerB64}.${payloadB64}`);
+    verifier.end();
+    if (!verifier.verify(pem, Buffer.from(sigB64, 'base64url'))) return null;
+
+    const payload = JSON.parse(Buffer.from(payloadB64, 'base64url').toString('utf8')) as {
+      iss?: string;
+      aud?: string;
+      sub?: string;
+      exp?: number;
+      iat?: number;
+      email?: string;
+      email_verified?: boolean;
+    };
+    const nowSec = Math.floor(Date.now() / 1000);
+    if (
+      payload.iss !== `https://securetoken.google.com/${projectId}` ||
+      payload.aud !== projectId ||
+      typeof payload.sub !== 'string' ||
+      payload.sub.length === 0 ||
+      typeof payload.exp !== 'number' ||
+      payload.exp <= nowSec ||
+      typeof payload.iat !== 'number' ||
+      payload.iat > nowSec + 60
+    ) {
+      return null;
+    }
+
+    return {
+      uid: payload.sub,
+      email: payload.email,
+      emailVerified: payload.email_verified,
+    };
+  } catch {
+    return null;
+  }
 }
 
 class AiTimeoutError extends Error {
@@ -640,6 +738,34 @@ export function createApp(options: CreateAppOptions = {}): Express {
   app.use('/api/v1/ml', mlRouteLimiter);
   app.use('/api/v1/export', exportAndJobLimiter);
   app.use('/api/v1/jobs', exportAndJobLimiter);
+
+  const requireAuth = options.requireAuth ?? process.env.REQUIRE_API_AUTH === 'true';
+  const authVerifier = options.verifyAuthToken ?? verifyFirebaseIdToken;
+  const requireFirebaseAuth = async (req: Request, res: Response, next: NextFunction) => {
+    if (!requireAuth) {
+      next();
+      return;
+    }
+    const authHeader = req.headers.authorization;
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      res.status(401).json({ error: 'Authentication required. Provide a valid Bearer ID token.' });
+      return;
+    }
+    const token = authHeader.slice('Bearer '.length).trim();
+    if (!token) {
+      res.status(401).json({ error: 'Authentication required. Empty Bearer token.' });
+      return;
+    }
+    const user = await authVerifier(token);
+    if (!user) {
+      res.status(401).json({ error: 'Invalid or expired Firebase ID token.' });
+      return;
+    }
+    res.locals.user = user;
+    next();
+  };
+
+  app.use('/api/v1/ai', requireFirebaseAuth);
 
   app.get('/api/v1/health', (_req, res) => {
     res.json({
@@ -1241,7 +1367,7 @@ Include:
     });
   });
 
-  app.post('/api/v1/jobs', (req, res) => {
+  app.post('/api/v1/jobs', requireFirebaseAuth, (req, res) => {
     const parsed = createJobSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({ error: parsed.error.issues[0]?.message ?? 'Invalid compute job payload.' });

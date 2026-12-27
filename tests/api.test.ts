@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import request from 'supertest';
-import { ALLOWED_REPORT_TYPES, createApp, type AiClientLike } from '../server.ts';
+import { ALLOWED_REPORT_TYPES, createApp, verifyFirebaseIdToken, type AiClientLike } from '../server.ts';
 
 function makeMockAiClient(responseText: string, delayMs = 0): AiClientLike {
   return {
@@ -298,5 +298,53 @@ describe('Express REST API Security, Validation & Contract Tests', () => {
     expect(streamRes.text).toContain('event: verified');
     expect(streamRes.text).toContain('event: done');
     expect(streamRes.text).toContain('POL-IND-2024');
+  });
+
+  it('enforces Firebase ID token verification on /api/v1/ai/* and POST /api/v1/jobs when requireAuth is enabled', async () => {
+    const mockVerifier = vi.fn(async (token: string) =>
+      token === 'valid-firebase-jwt'
+        ? { uid: 'user-123', email: 'analyst@ap.gov.in', emailVerified: true }
+        : null
+    );
+    const app = createApp({
+      aiClientFactory: () => makeMockAiClient('Grounded under [POL-IND-2024].'),
+      requireAuth: true,
+      verifyAuthToken: mockVerifier,
+    });
+
+    // Missing Bearer token -> 401
+    const unauthAi = await request(app)
+      .post('/api/v1/ai/research')
+      .send({ query: 'Visakhapatnam outlook' });
+    expect(unauthAi.status).toBe(401);
+
+    const unauthJob = await request(app)
+      .post('/api/v1/jobs')
+      .send({ type: 'bi-refresh' });
+    expect(unauthJob.status).toBe(401);
+
+    // Invalid Bearer token -> 401
+    const badToken = await request(app)
+      .post('/api/v1/ai/research')
+      .set('Authorization', 'Bearer expired-or-tampered')
+      .send({ query: 'Visakhapatnam outlook' });
+    expect(badToken.status).toBe(401);
+
+    // Valid Bearer token -> 200 / 202
+    const validAi = await request(app)
+      .post('/api/v1/ai/research')
+      .set('Authorization', 'Bearer valid-firebase-jwt')
+      .send({ query: 'Visakhapatnam outlook' });
+    expect(validAi.status).toBe(200);
+
+    const validJob = await request(app)
+      .post('/api/v1/jobs')
+      .set('Authorization', 'Bearer valid-firebase-jwt')
+      .send({ type: 'bi-refresh' });
+    expect(validJob.status).toBe(202);
+
+    // Malformed JWT returns null safely without throwing
+    expect(await verifyFirebaseIdToken('not-a-jwt')).toBeNull();
+    expect(await verifyFirebaseIdToken('a.b.c')).toBeNull();
   });
 });

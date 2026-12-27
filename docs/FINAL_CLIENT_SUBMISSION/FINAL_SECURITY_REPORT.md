@@ -7,9 +7,10 @@
 
 ---
 
-## 1. Outstanding Critical Security Issue
+## 1. Backend Firebase ID Token Verification (`server.ts`)
 
-- **Missing Express Firebase Admin `verifyIdToken` Middleware:** Backend `/api/v1/*` routes in `server.ts` (including `/api/v1/ai/*`, `/api/v1/jobs`, `/api/v1/export/*`, and `/api/v1/metrics`) **do not** verify Firebase ID tokens. They are protected only by `express-rate-limit`, CORS allowlisting, and `zod` input validation. Firebase Authentication and `firestore.rules` protect Firestore collections, **not** Express backend API authorization.
+- **Implemented (`verifyFirebaseIdToken`, `requireFirebaseAuth`):** Express verifies RS256 Firebase ID tokens against Google's public x509 certificates (`securetoken@system.gserviceaccount.com`) checking `iss`, `aud` (`protean-cairn-24flp`), `exp`, `iat`, and `sub` on `/api/v1/ai/*` and `POST /api/v1/jobs` when `REQUIRE_API_AUTH=true` (verified in `tests/api.test.ts`).
+- **Remaining Operational Requirement:** Ensure `REQUIRE_API_AUTH="true"` is set in production `.env` and attach `Authorization: Bearer <idToken>` from Firebase Auth on client calls to `/api/v1/ai/*` and `POST /api/v1/jobs` in production.
 
 ---
 

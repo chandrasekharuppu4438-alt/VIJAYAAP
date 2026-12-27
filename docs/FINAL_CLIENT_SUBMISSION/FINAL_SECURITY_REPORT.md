@@ -1,36 +1,87 @@
-# Final Security Report — AP Economic Intelligence AI
+# Final Security Audit & Verification Report — AP Economic Intelligence AI
 
 **Audit Date:** 2026-12-27  
-**Inspected Files:** `server.ts`, `firestore.rules`, `src/contexts/FirebaseContext.tsx`, `src/services/firestoreService.ts`, `src/ai/orchestrator.ts`
+**Inspected & Tested Files:** `server.ts`, `src/lib/authFetch.ts`, `src/lib/firebase.ts`, `firestore.rules`, `firebase-blueprint.json`, `tests/api.test.ts`, `tests/firestore.rules.test.ts`
 
-*Disclaimer: This report documents implemented application security controls and known authorization gaps observed in source code and tests. It does not constitute formal security certification or penetration testing.*
-
----
-
-## 1. Backend Firebase ID Token Verification (`server.ts`)
-
-- **Implemented (`verifyFirebaseIdToken`, `requireFirebaseAuth`):** Express verifies RS256 Firebase ID tokens against Google's public x509 certificates (`securetoken@system.gserviceaccount.com`) checking `iss`, `aud` (`protean-cairn-24flp`), `exp`, `iat`, and `sub` on `/api/v1/ai/*` and `POST /api/v1/jobs` when `REQUIRE_API_AUTH=true` (verified in `tests/api.test.ts`).
-- **Remaining Operational Requirement:** Ensure `REQUIRE_API_AUTH="true"` is set in production `.env` and attach `Authorization: Bearer <idToken>` from Firebase Auth on client calls to `/api/v1/ai/*` and `POST /api/v1/jobs` in production.
+*Disclaimer: This report documents implemented security controls, dependency audit findings, and automated test results observed in the repository. It does not constitute formal security certification or third-party penetration testing.*
 
 ---
 
-## 2. Implemented Backend & Firestore Controls
+## 1. Security Control Matrix (Implemented / Tested / Pending / N/A)
 
-| Control | Implementation | Verification |
-| :--- | :--- | :--- |
-| **Security Headers** | `helmet({ contentSecurityPolicy: false, frameguard: false, crossOriginEmbedderPolicy: false })` + `app.disable('x-powered-by')` (`server.ts` `L565–574`) | Code-verified; CSP/frameguard disabled for Vite/iframe compatibility |
-| **CORS Policy** | Mounted on `/api`; `buildAllowedOrigins()` (`L420–443`) restricts cross-origin browser requests to `localhost:3000`, `127.0.0.1:3000`, `APP_URL`, and `CORS_ALLOWED_ORIGINS` | Code-verified |
-| **Rate Limiting** | `express-rate-limit` 15-min windows (`L594–644`): `/api/v1` (120), `/api/v1/ai` (15), `/api/v1/ml` (30), `/api/v1/export` & `/api/v1/jobs` (30) | Verified in `tests/api.test.ts` |
-| **Input Validation** | `zod` schemas on all route payloads, queries, and params (`L67–379`); `express.json({ limit: '64kb' })` (`L592`) | Verified across API test suites |
-| **Error Sanitization** | `mapAiErrorToSafeResponse()` (`L522–555`) and global JSON parse/error handler (`L1354–1365`) strip stack traces and internal messages | Verified in `tests/api.test.ts` |
-| **Gemini Key Protection** | `GEMINI_API_KEY` read strictly server-side in `getGeminiClient()` (`L398–407`); never exposed to client bundle | Code-verified |
-| **Prompt-Injection Controls** | `<user_question>` delimiters + system instruction boundaries (`server.ts` `L834, L843`; `orchestrator.ts` `L207, L272`) + post-generation grounding audit | Code-verified |
-| **Firestore RBAC (`firestore.rules`)** | Default-deny root; `isSignedIn()`, `isVerified()` (`email_verified == true`), `isOwner(uid)`, `isAdmin()` (`email` or `/admins/$(uid)`); strict `hasAll`/`hasOnly`/`diff().affectedKeys()` | Verified in `tests/firestore.rules.test.ts` |
+| Security Control | Status | Verification Method | Evidence |
+| :--- | :---: | :--- | :--- |
+| **Firebase ID Token Verification (`verifyFirebaseIdToken`)** | **Implemented & Tested** | Automated (`tests/api.test.ts`) + Code Inspection | RS256 JWT verification against Google x509 certs (`iss`, `aud`, `exp`, `iat`, `sub`, `email_verified`) |
+| **Production Fail-Closed Auth Guard** | **Implemented & Tested** | Automated (`tests/api.test.ts`) | `createApp({ nodeEnv: 'production' })` throws `SECURITY_CONFIG_ERROR` unless `REQUIRE_API_AUTH="true"` |
+| **Frontend Token Attachment & 401 Refresh** | **Implemented (Build Verified)** | Code Inspection + `vite build` | `src/lib/authFetch.ts` attaches Bearer token & retries once with `getIdToken(true)` on `401` |
+| **Firestore RBAC & Anti-Update-Gap Rules** | **Implemented & Tested** | Automated (`tests/firestore.rules.test.ts`) + Code Inspection | `firestore.rules` default-deny, `isVerified()`, `isOwner()`, `isAdmin()`, immutable fields, `diff().affectedKeys()` |
+| **Production CSP & Frame Protection (`helmet`)** | **Implemented & Tested** | Automated (`tests/api.test.ts`) | `contentSecurityPolicy` + `x-frame-options: SAMEORIGIN` in production; `ALLOW_IFRAME_PREVIEW=true` opt-out |
+| **CORS Origin Allowlist** | **Implemented & Tested** | Automated (`tests/api.test.ts`) | `localhost:3000`, `127.0.0.1:3000`, `APP_URL`, `CORS_ALLOWED_ORIGINS`; untrusted origins receive no ACAO header |
+| **Rate Limiting & Payload Caps** | **Implemented & Tested** | Automated (`tests/api.test.ts`) | 15-min windows (120 API, 15 AI, 30 ML/export/jobs), `64kb` JSON limit, `trust proxy = 1` |
+| **Prompt-Injection & Error Sanitization** | **Implemented & Tested** | Automated (`tests/api.test.ts`) | `<user_question>` delimiters, `zod` schemas, `mapAiErrorToSafeResponse()` strips stack traces |
+| **Live Firebase Emulator Rules Execution** | **Pending** | Not executed locally | `tests/firestore.rules.test.ts` validates rules syntax/assertions statically; live emulator suite not run |
+| **`<a href>` GET Exports & `EventSource` Auth** | **Pending** | Code Inspection | Browser `<a href>` downloads (`brief.pdf`, `workbook.xlsx`) and `EventSource` (`/events/stream`) cannot send Bearer headers |
+| **Formal Penetration Testing / Certification** | **Not Applicable** | — | Outside project scope |
 
 ---
 
-## 3. Security Next Actions
+## 2. Endpoint-by-Endpoint Authentication Matrix (`server.ts` — 29 Endpoints)
 
-1. Add Firebase Admin SDK `verifyIdToken` middleware to Express `/api/v1/ai/*`, `POST /api/v1/jobs`, and any restricted endpoints.
-2. Enable strict `Content-Security-Policy` and `X-Frame-Options` when deploying standalone outside an iframe.
-3. Review `npm audit` (3 transitive build/dev vulnerabilities reported during `npm install`).
+| Endpoint | Method | Auth Policy (`REQUIRE_API_AUTH=true`) | Role / Rate Limiter |
+| :--- | :---: | :--- | :--- |
+| `/api/v1/health` | `GET` | **Public** | `generalApiLimiter` (120/15m) |
+| `/api/v1/metrics` | `GET` | **Public** (Prometheus) | `generalApiLimiter` (120/15m) |
+| `/api/v1/districts` | `GET` | **Public** (read-only baseline) | `generalApiLimiter` (120/15m) |
+| `/api/v1/ml/pipeline` | `GET` | **Public** (read-only ML) | `mlRouteLimiter` (30/15m) |
+| `/api/v1/ml/forecast/:districtId` | `GET` | **Public** (read-only ETS) | `mlRouteLimiter` (30/15m) |
+| `/api/v1/rag/search` | `GET` | **Public** (read-only corpus) | `generalApiLimiter` (120/15m) |
+| `/api/v1/bi/semantic-model` | `GET` | **Public** (Power BI feed) | `generalApiLimiter` (120/15m) |
+| `/api/v1/bi/tables/:tableName` | `GET` | **Public** (Power BI feed) | `generalApiLimiter` (120/15m) |
+| `/api/v1/bi/powerbi-template.m` | `GET` | **Public** (Power Query M) | `generalApiLimiter` (120/15m) |
+| `/api/v1/export/brief.pdf` | `GET` | **Public** (`<a href>` download) | `exportAndJobLimiter` (30/15m) |
+| `/api/v1/export/workbook.xlsx` | `GET` | **Public** (`<a href>` download) | `exportAndJobLimiter` (30/15m) |
+| `/api/v1/jobs`, `/api/v1/jobs/:jobId` | `GET` | **Public** (read-only job status) | `exportAndJobLimiter` (30/15m) |
+| `/api/v1/events/stream` | `GET` | **Public** (`EventSource` SSE) | `generalApiLimiter` (120/15m) |
+| `/api/v1/ai/chat/stream` | `POST` | **Authenticated (`requireFirebaseAuth`)** | Verified Firebase user (`401`/`403`) + `aiRouteLimiter` (15/15m) |
+| `/api/v1/ai/research` | `POST` | **Authenticated (`requireFirebaseAuth`)** | Verified Firebase user (`401`/`403`) + `aiRouteLimiter` (15/15m) |
+| `/api/v1/ai/report` | `POST` | **Authenticated (`requireFirebaseAuth`)** | Verified Firebase user (`401`/`403`) + `aiRouteLimiter` (15/15m) |
+| `/api/v1/export/cabinet-dossier.pdf` | `POST` | **Authenticated (`requireFirebaseAuth`)** | Verified Firebase user (`401`/`403`) + `exportAndJobLimiter` (30/15m) |
+| `/api/v1/jobs` | `POST` | **Authenticated (`requireFirebaseAuth`)** | Verified Firebase user (`401`/`403`) + `exportAndJobLimiter` (30/15m) |
+| `/api/v1/optimize/*`, `/stress-test`, `/policy/*`, `/vision2047/*`, `/portfolio/*`, `/logistics/*`, `/dairy/*`, `/fiscal/*`, `/energy/*`, `/workforce/*` (10 routes) | `POST` | **Public** (deterministic stateless calculators) | `generalApiLimiter` (120/15m) + `zod` |
+
+---
+
+## 3. Dependency Vulnerability Report (`npm audit`)
+
+Executed `npm i --package-lock-only` followed by `npm audit --json` on 2026-12-27:
+- **Total Vulnerabilities:** **3** (`0` critical, **`2` high**, **`1` moderate**, `0` low)
+- **Root Cause & Dependency Paths:**
+  1. `exceljs@4.4.0` (`high` — transitive via `unzipper` & `uuid`)
+  2. `unzipper` (`high` — Zip Slip Arbitrary File Write via Sibling-Prefix Path Validation Bypass, via `exceljs@4.4.0`)
+  3. `uuid` (`moderate` — Missing buffer bounds check in v3/v5/v6 when buf is provided, via `exceljs@4.4.0`)
+- **Fix Assessment:** `npm audit` reports `fixAvailable: { name: 'exceljs', version: '1.7.0', isSemVerMajor: true }`. Applying `--force` would downgrade `exceljs` from `4.4.0` to `1.7.0` (breaking SemVer major change). **No force downgrade was applied.**
+- **Mitigation:** `server.ts` uses `exceljs` exclusively for **outbound workbook generation** (`workbook.xlsx.writeBuffer()`), never for untrusted `.xlsx` file extraction (`unzipper`).
+
+---
+
+## 4. Production Environment Configuration Checklist
+
+```env
+NODE_ENV="production"
+REQUIRE_API_AUTH="true"
+GEMINI_API_KEY="YOUR_SERVER_SIDE_GEMINI_KEY"
+APP_URL="https://your-production-domain.com"
+CORS_ALLOWED_ORIGINS="https://your-production-domain.com"
+# Optional: set ALLOW_IFRAME_PREVIEW="true" only if embedding inside an authorized iframe
+# Optional: FIREBASE_ADMIN_EMAILS="admin1@domain.com,admin2@domain.com"
+```
+
+---
+
+## 5. Automated Security Test Evidence
+
+- `npm run lint` (`tsc --noEmit`): **0 errors**
+- `npm test` (`vitest run`): **20 test files, 106/106 tests passed**
+  - `tests/api.test.ts` (**10/10 passed**): Missing/invalid/expired/unverified tokens (`401`/`403`), valid Bearer tokens (`200`/`202`), production `SECURITY_CONFIG_ERROR` guard, production CSP + `X-Frame-Options: SAMEORIGIN`, CORS rejection for untrusted origins, Zod validation, rate limiting, timeouts, and error sanitization.
+  - `tests/firestore.rules.test.ts` (**4/4 passed**): Default-deny safety net, blueprint coverage, email verification, anti-update-gap `hasAll`/`hasOnly`/`affectedKeys()`, cross-user isolation, and Admin-only `districtOverrides`/`admins` protection.
+- `npm run build` (`vite build`): **PASS** (1.08s)

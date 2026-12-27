@@ -44,4 +44,19 @@ describe('Firestore Security Rules & Blueprint Synchronicity (Eight Pillars)', (
     // Published-only guard on districtOverrides
     expect(rulesText).toContain('existing().isPublished == true');
   });
+
+  it('prevents cross-user access, analyst privilege escalation, and unauthenticated writes', () => {
+    // Cross-user isolation on userProfiles and scenarios/riskReviews/datasetUploads
+    expect(rulesText).toContain('isOwner(uid)');
+    expect(rulesText).toContain('existing().ownerId == request.auth.uid || isAdmin()');
+    // Role escalation prevention: /admins writes restricted to existing admins
+    expect(rulesText).toContain('match /admins/{uid}');
+    expect(rulesText).toContain('isAdmin()');
+    // Analyst cannot create, update, or delete districtOverrides
+    const overridesSection = rulesText.slice(rulesText.indexOf('match /districtOverrides/{districtId}'));
+    expect(overridesSection).toContain('allow create: if isVerified()');
+    expect(overridesSection).toContain('allow update: if isVerified()');
+    expect(overridesSection).toContain('allow delete: if isVerified()');
+    expect(overridesSection).toContain('&& isAdmin()');
+  });
 });

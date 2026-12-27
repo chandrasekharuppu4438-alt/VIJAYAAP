@@ -301,11 +301,15 @@ describe('Express REST API Security, Validation & Contract Tests', () => {
   });
 
   it('enforces Firebase ID token verification on /api/v1/ai/* and POST /api/v1/jobs when requireAuth is enabled', async () => {
-    const mockVerifier = vi.fn(async (token: string) =>
-      token === 'valid-firebase-jwt'
-        ? { uid: 'user-123', email: 'analyst@ap.gov.in', emailVerified: true }
-        : null
-    );
+    const mockVerifier = vi.fn(async (token: string) => {
+      if (token === 'valid-firebase-jwt') {
+        return { uid: 'user-123', email: 'analyst@ap.gov.in', emailVerified: true, role: 'Analyst' as const };
+      }
+      if (token === 'unverified-firebase-jwt') {
+        return { uid: 'user-456', email: 'unverified@ap.gov.in', emailVerified: false, role: 'Analyst' as const };
+      }
+      return null;
+    });
     const app = createApp({
       aiClientFactory: () => makeMockAiClient('Grounded under [POL-IND-2024].'),
       requireAuth: true,
@@ -323,12 +327,24 @@ describe('Express REST API Security, Validation & Contract Tests', () => {
       .send({ type: 'bi-refresh' });
     expect(unauthJob.status).toBe(401);
 
-    // Invalid Bearer token -> 401
+    const unauthDossier = await request(app)
+      .post('/api/v1/export/cabinet-dossier.pdf')
+      .send({ totalBudgetCr: 10000 });
+    expect(unauthDossier.status).toBe(401);
+
+    // Invalid / expired Bearer token -> 401
     const badToken = await request(app)
       .post('/api/v1/ai/research')
       .set('Authorization', 'Bearer expired-or-tampered')
       .send({ query: 'Visakhapatnam outlook' });
     expect(badToken.status).toBe(401);
+
+    // Unverified email -> 403
+    const unverifiedToken = await request(app)
+      .post('/api/v1/ai/research')
+      .set('Authorization', 'Bearer unverified-firebase-jwt')
+      .send({ query: 'Visakhapatnam outlook' });
+    expect(unverifiedToken.status).toBe(403);
 
     // Valid Bearer token -> 200 / 202
     const validAi = await request(app)
@@ -346,5 +362,36 @@ describe('Express REST API Security, Validation & Contract Tests', () => {
     // Malformed JWT returns null safely without throwing
     expect(await verifyFirebaseIdToken('not-a-jwt')).toBeNull();
     expect(await verifyFirebaseIdToken('a.b.c')).toBeNull();
+  });
+
+  it('enforces production auth config guard, production CSP headers, and CORS origin rejection', async () => {
+    const prevRequireAuth = process.env.REQUIRE_API_AUTH;
+    delete process.env.REQUIRE_API_AUTH;
+    try {
+      expect(() => createApp({ nodeEnv: 'production' })).toThrow(/SECURITY_CONFIG_ERROR/);
+    } finally {
+      if (prevRequireAuth !== undefined) process.env.REQUIRE_API_AUTH = prevRequireAuth;
+    }
+
+    const prodApp = createApp({
+      nodeEnv: 'production',
+      requireAuth: true,
+      aiClientFactory: () => makeMockAiClient('ok'),
+      verifyAuthToken: async () => null,
+    });
+
+    const allowedCors = await request(prodApp)
+      .get('/api/v1/health')
+      .set('Origin', 'http://localhost:3000');
+    expect(allowedCors.status).toBe(200);
+    expect(allowedCors.headers['access-control-allow-origin']).toBe('http://localhost:3000');
+    expect(allowedCors.headers['content-security-policy']).toContain("default-src 'self'");
+    expect(allowedCors.headers['x-frame-options']).toBe('SAMEORIGIN');
+
+    const rejectedCors = await request(prodApp)
+      .get('/api/v1/health')
+      .set('Origin', 'https://untrusted.attacker.example');
+    expect(rejectedCors.status).toBe(200);
+    expect(rejectedCors.headers['access-control-allow-origin']).toBeUndefined();
   });
 });

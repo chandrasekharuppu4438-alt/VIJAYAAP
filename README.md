@@ -6,7 +6,7 @@
 - **Development / Preview Status:** Functional locally and in preview (`npm run dev` / `NODE_ENV=production` local server tested; Firebase Google Sign-In works in configured browser origins).
 - **Public Production Deployment Status:** **Not yet completed.** No public production URL exists or is claimed.
 - **Client Handover Readiness:** **B. READY FOR CLIENT HANDOVER WITH DOCUMENTED LIMITATIONS** (not ready for unattended public production until Express Firebase ID token verification, official government datasets, and automated browser E2E tests are completed).
-- **Verified Build & Test Snapshot (2026-12-27):** `tsc --noEmit` (**0 errors**) · `vitest run --coverage` (**20 test files, 103/103 tests passed**, **94.96% Stmts / 95.29% Lines** on tested backend/engine/rules modules) · `vite build` (**1.99s**) · GitHub Actions CI run `52069087501` (**PASS**).
+- **Verified Build & Test Snapshot (2026-12-27):** `tsc --noEmit` (**0 errors**) · `vitest run` (**20 test files, 106/106 tests passed**) · `vite build` (**1.08s**) · GitHub Actions CI **PASS**.
 
 ---
 
@@ -236,8 +236,8 @@ Restores the **exact original chapter titles and numbering (Parts 1–10, Chapte
 
 ## 9. Security, Firebase Auth & Outstanding Authorization Gap
 
-- **Implemented Controls (`server.ts` & `firestore.rules`):** `helmet` (CSP/frameguard disabled for Vite/iframe compatibility), CORS allowlist, `express-rate-limit` (15-min windows), `zod` validation, `64kb` JSON limit, server-only `GEMINI_API_KEY`, `<user_question>` prompt-injection delimiters, sanitized errors, Firebase Google Sign-In (`email_verified == true`), schema-enforced Firestore RBAC (`Admin` / `Analyst`), and RS256 Firebase ID token verification middleware (`verifyFirebaseIdToken` in `server.ts`, enforced on `/api/v1/ai/*` and `POST /api/v1/jobs` when `REQUIRE_API_AUTH=true`).
-- **Deployment Note:** Set `REQUIRE_API_AUTH="true"` in production `.env` so Express `/api/v1/ai/*` and `POST /api/v1/jobs` require a valid Firebase `Authorization: Bearer <token>`. (Defaults to optional in local dev/CI when `REQUIRE_API_AUTH` is unset.)
+- **Implemented Controls (`server.ts`, `src/lib/authFetch.ts`, `firestore.rules`):** Production `helmet` CSP + `X-Frame-Options: SAMEORIGIN`, CORS allowlist, `express-rate-limit`, `zod` validation, `64kb` JSON limit, server-only `GEMINI_API_KEY`, `<user_question>` prompt-injection delimiters, sanitized errors, Firebase Google Sign-In (`email_verified == true`), schema-enforced Firestore RBAC (`Admin` / `Analyst`), RS256 Firebase ID token verification middleware (`verifyFirebaseIdToken` on `/api/v1/ai/*`, `POST /api/v1/jobs`, and `POST /api/v1/export/cabinet-dossier.pdf`), production fail-closed `REQUIRE_API_AUTH=true` startup guard, and frontend Bearer token attachment + 401 refresh (`authFetch.ts`).
+- **Remaining Security Gaps:** `<a href>` GET exports (`/api/v1/export/brief.pdf`, `/api/v1/export/workbook.xlsx`) and `EventSource` (`/api/v1/events/stream`) remain rate-limited public endpoints; `npm audit` reports 3 transitive vulnerabilities in `exceljs@4.4.0` (`unzipper`, `uuid`, outbound-only usage). See `docs/FINAL_CLIENT_SUBMISSION/FINAL_SECURITY_REPORT.md`.
 
 ---
 

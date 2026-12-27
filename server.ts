@@ -386,6 +386,7 @@ export interface AuthenticatedUser {
   uid: string;
   email?: string;
   emailVerified?: boolean;
+  role: 'Admin' | 'Analyst';
 }
 
 export interface CreateAppOptions {
@@ -398,7 +399,26 @@ export interface CreateAppOptions {
   jobManager?: AsyncJobManager;
   disableStaticAndVite?: boolean;
   requireAuth?: boolean;
+  allowUnauthenticatedProd?: boolean;
+  nodeEnv?: string;
   verifyAuthToken?: (token: string) => Promise<AuthenticatedUser | null>;
+}
+
+const BOOTSTRAPPED_ADMIN_EMAILS = new Set(
+  [
+    'chandrasekharuppu4438@gmail.com',
+    ...(process.env.FIREBASE_ADMIN_EMAILS || '')
+      .split(',')
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean),
+  ]
+);
+
+function resolveUserRole(email?: string): 'Admin' | 'Analyst' {
+  if (email && BOOTSTRAPPED_ADMIN_EMAILS.has(email.toLowerCase())) {
+    return 'Admin';
+  }
+  return 'Analyst';
 }
 
 const FIREBASE_CERTS_URL =
@@ -483,6 +503,7 @@ export async function verifyFirebaseIdToken(token: string): Promise<Authenticate
       uid: payload.sub,
       email: payload.email,
       emailVerified: payload.email_verified,
+      role: resolveUserRole(payload.email),
     };
   } catch {
     return null;
@@ -653,19 +674,52 @@ function mapAiErrorToSafeResponse(err: unknown): { status: number; message: stri
 }
 
 export function createApp(options: CreateAppOptions = {}): Express {
+  const effectiveNodeEnv = options.nodeEnv ?? process.env.NODE_ENV;
+  const isProdEnv = effectiveNodeEnv === 'production';
+  if (isProdEnv && process.env.REQUIRE_API_AUTH !== 'true' && !options.allowUnauthenticatedProd && options.requireAuth !== true) {
+    throw new Error('SECURITY_CONFIG_ERROR: REQUIRE_API_AUTH must be set to "true" in production.');
+  }
+
   const app = express();
   const aiClientFactory = options.aiClientFactory ?? getGeminiClient;
   const aiTimeoutMs = options.aiTimeoutMs ?? DEFAULT_AI_TIMEOUT_MS;
   const allowedOrigins = buildAllowedOrigins();
+  const allowIframePreview = process.env.ALLOW_IFRAME_PREVIEW === 'true';
 
   app.set('trust proxy', 1);
   app.disable('x-powered-by');
 
-  // Security headers compatible with iframe preview and Vite dev server
   app.use(
     helmet({
-      contentSecurityPolicy: false,
-      frameguard: false,
+      contentSecurityPolicy: isProdEnv
+        ? {
+            directives: {
+              defaultSrc: ["'self'"],
+              scriptSrc: ["'self'", 'https://apis.google.com'],
+              styleSrc: ["'self'", "'unsafe-inline'"],
+              imgSrc: [
+                "'self'",
+                'data:',
+                'blob:',
+                'https://*.tile.openstreetmap.org',
+                'https://*.googleusercontent.com',
+              ],
+              connectSrc: [
+                "'self'",
+                'https://*.googleapis.com',
+                'https://*.firebaseio.com',
+                'https://identitytoolkit.googleapis.com',
+                'https://securetoken.googleapis.com',
+                'https://firestore.googleapis.com',
+              ],
+              frameSrc: ["'self'", 'https://*.firebaseapp.com', 'https://accounts.google.com'],
+              objectSrc: ["'none'"],
+              baseUri: ["'self'"],
+              frameAncestors: allowIframePreview ? ["'self'", 'https://*'] : ["'self'"],
+            },
+          }
+        : false,
+      frameguard: allowIframePreview ? false : { action: 'sameorigin' },
       crossOriginEmbedderPolicy: false,
     })
   );
@@ -739,7 +793,7 @@ export function createApp(options: CreateAppOptions = {}): Express {
   app.use('/api/v1/export', exportAndJobLimiter);
   app.use('/api/v1/jobs', exportAndJobLimiter);
 
-  const requireAuth = options.requireAuth ?? process.env.REQUIRE_API_AUTH === 'true';
+  const requireAuth = options.requireAuth ?? (isProdEnv || process.env.REQUIRE_API_AUTH === 'true');
   const authVerifier = options.verifyAuthToken ?? verifyFirebaseIdToken;
   const requireFirebaseAuth = async (req: Request, res: Response, next: NextFunction) => {
     if (!requireAuth) {
@@ -759,6 +813,10 @@ export function createApp(options: CreateAppOptions = {}): Express {
     const user = await authVerifier(token);
     if (!user) {
       res.status(401).json({ error: 'Invalid or expired Firebase ID token.' });
+      return;
+    }
+    if (user.emailVerified === false) {
+      res.status(403).json({ error: 'Verified email required for authenticated API access.' });
       return;
     }
     res.locals.user = user;
@@ -1132,7 +1190,7 @@ Include:
     }
   });
 
-  app.post('/api/v1/export/cabinet-dossier.pdf', async (req, res) => {
+  app.post('/api/v1/export/cabinet-dossier.pdf', requireFirebaseAuth, async (req, res) => {
     const parsed = cabinetDossierRequestSchema.safeParse(req.body ?? {});
     if (!parsed.success) {
       res.status(400).json({

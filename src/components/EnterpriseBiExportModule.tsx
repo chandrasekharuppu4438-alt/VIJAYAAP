@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { authFetch } from '../lib/authFetch';
 import {
   AlertTriangle,
   BarChart3,
@@ -273,7 +274,7 @@ export const EnterpriseBiExportModule: React.FC<EnterpriseBiExportModuleProps> =
     setExportBusy('dossier');
     setExportError(null);
     try {
-      const resp = await fetch('/api/v1/export/cabinet-dossier.pdf', {
+      const resp = await authFetch('/api/v1/export/cabinet-dossier.pdf', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -333,7 +334,7 @@ export const EnterpriseBiExportModule: React.FC<EnterpriseBiExportModuleProps> =
           ? { type, kClusters: mlClusters, cvFolds: mlFolds, seed: 2026 }
           : { type };
 
-      const resp = await fetch('/api/v1/jobs', {
+      const resp = await authFetch('/api/v1/jobs', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),

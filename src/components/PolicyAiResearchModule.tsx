@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { authFetch } from '../lib/authFetch';
 import {
   CheckCircle2,
   ChevronDown,
@@ -392,7 +393,7 @@ export const PolicyAiResearchModule: React.FC<PolicyAiResearchModuleProps> = ({
     };
 
     try {
-      const response = await fetch('/api/v1/ai/chat/stream', {
+      const response = await authFetch('/api/v1/ai/chat/stream', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -518,7 +519,7 @@ export const PolicyAiResearchModule: React.FC<PolicyAiResearchModuleProps> = ({
     setIsGeneratingReport(true);
     setReportError(null);
     try {
-      const response = await fetch('/api/v1/ai/report', {
+      const response = await authFetch('/api/v1/ai/report', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

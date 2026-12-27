@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { authFetch } from '../lib/authFetch';
 import {
   Bar,
   BarChart,
@@ -328,7 +329,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
           : type === 'ml-retrain'
           ? { type, kClusters: 4, cvFolds: 4, seed: 2026 }
           : { type };
-      const resp = await fetch('/api/v1/jobs', {
+      const resp = await authFetch('/api/v1/jobs', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),

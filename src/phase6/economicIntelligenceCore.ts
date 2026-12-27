@@ -7,6 +7,7 @@ import type { ComputedDistrictAnalytics } from '../types/economic';
 import { resolveCanonicalDistrictId } from '../data/unified/administrativeStandard';
 import type {
   Phase6CommandCenterSummary,
+  Phase6DomainIntelligence,
   Phase6EvaluationScorecard,
   Phase6ForecastEvaluation,
   Phase6ForecastHoldoutPoint,
@@ -647,7 +648,107 @@ export function computePhase6EvaluationScorecard(
     limitations: [
       'Official SOI/APSAC 26-district and 679-mandal boundary files remain MISSING.',
       '26-district livestock disaggregation and district-level fiscal actuals remain MISSING.',
-      'Live staging Google OAuth and RBAC remain BLOCKED pending staging URL and Chrome DevTools access.',
+      'Live staging Google OAuth and RBAC remain DEFERRED — OWNER VALIDATION PENDING.',
+    ],
+  };
+}
+
+export function getPhase6DomainIntelligence(
+  rawDistrictId: string,
+  analytics: ComputedDistrictAnalytics[] = DEFAULT_ANALYTICS
+): Phase6DomainIntelligence {
+  const canonicalId = resolveCanonicalDistrictId(rawDistrictId);
+  if (!canonicalId) {
+    throw new Error(`Unknown district identifier "${rawDistrictId}".`);
+  }
+  const row = analytics.find((a) => a.district.id === canonicalId);
+  if (!row) {
+    throw new Error(`District "${canonicalId}" not found.`);
+  }
+  const d = row.district;
+
+  return {
+    districtId: d.id,
+    districtName: d.name,
+    region: d.region,
+    predecessor13: d.predecessor13,
+    domains: [
+      {
+        workstreamId: '6C',
+        title: 'District Development Intelligence',
+        availability: 'partial',
+        metrics: [
+          { label: 'GDDP (Current)', value: `₹${d.gddpCurrentCr.toLocaleString('en-IN')} Cr`, nature: 'estimated' },
+          { label: 'Per-Capita Income', value: `₹${d.perCapitaIncomeRs.toLocaleString('en-IN')}`, nature: 'estimated' },
+          { label: 'DEI Composite', value: `${row.deiScore.toFixed(1)} / 100 (Rank #${row.rank})`, nature: 'derived' },
+        ],
+        disclosure: '2024-25 analytical baseline; official SOI/APSAC district boundaries remain MISSING.',
+      },
+      {
+        workstreamId: '6D',
+        title: 'Sectoral Economic Intelligence',
+        availability: 'partial',
+        metrics: [
+          { label: 'Agriculture Share', value: `${d.agricultureSharePct.toFixed(1)}%`, nature: 'estimated' },
+          { label: 'Industry Share', value: `${d.industrySharePct.toFixed(1)}%`, nature: 'estimated' },
+          { label: 'Services Share', value: `${d.servicesSharePct.toFixed(1)}%`, nature: 'estimated' },
+        ],
+        disclosure: 'Descriptive sectoral GVA shares; co-movement does not imply input-output causality.',
+      },
+      {
+        workstreamId: '6E',
+        title: 'Fiscal & Government Budget Intelligence',
+        availability: 'missing',
+        metrics: [
+          { label: 'District Fiscal Deficit', value: 'UNAVAILABLE (State-level only)', nature: 'missing' },
+          { label: 'District Capex Actuals', value: 'UNAVAILABLE (State-level only)', nature: 'missing' },
+        ],
+        disclosure: 'District-level fiscal actuals are MISSING in AP Budget disclosures; never converted to zero.',
+      },
+      {
+        workstreamId: '6F',
+        title: 'Employment & Human Capital Intelligence',
+        availability: 'partial',
+        metrics: [
+          { label: 'Workforce Participation', value: `${d.workforceParticipationPct.toFixed(1)}%`, nature: 'estimated' },
+          { label: 'Literacy Rate', value: `${d.literacyPct.toFixed(1)}%`, nature: 'estimated' },
+          { label: 'Health & Education Index', value: `${d.healthcareEducationIndex.toFixed(1)} / 100`, nature: 'derived' },
+        ],
+        disclosure: 'District baseline human-capital proxies; annual small-area labour surveys not yet ingested.',
+      },
+      {
+        workstreamId: '6G',
+        title: 'Infrastructure & Connectivity Intelligence',
+        availability: 'partial',
+        metrics: [
+          { label: 'Road Density Index', value: `${d.roadDensityIndex.toFixed(1)} / 100`, nature: 'derived' },
+          { label: 'Port/Rail Access Score', value: `${d.portRailAccessScore.toFixed(1)} / 100`, nature: 'derived' },
+          { label: 'Power & Water Readiness', value: `${d.powerWaterReadiness.toFixed(1)} / 100`, nature: 'derived' },
+        ],
+        disclosure: 'Straight-line Haversine proximity is used; road-network travel time requires external graph ingestion.',
+      },
+      {
+        workstreamId: '6H',
+        title: 'Agriculture & Rural Economy Intelligence',
+        availability: 'partial',
+        metrics: [
+          { label: 'Crop Productivity Index', value: `${d.cropProductivityScore.toFixed(1)} / 100`, nature: 'derived' },
+          { label: 'Irrigation Coverage', value: `${d.irrigationCoveragePct.toFixed(1)}%`, nature: 'estimated' },
+          { label: '26-Dist Livestock Disagg', value: `MISSING (13-dist: ${d.predecessor13})`, nature: 'missing' },
+        ],
+        disclosure: '2019 DAHD Livestock Census verified only for 13 predecessor districts and state totals.',
+      },
+      {
+        workstreamId: '6I',
+        title: 'Investment & Industrial Opportunity Intelligence',
+        availability: 'partial',
+        metrics: [
+          { label: 'Corridor Tag', value: d.corridorTag, nature: 'observed' },
+          { label: 'Manufacturing Index', value: `${d.manufacturingIndex.toFixed(1)} / 100`, nature: 'derived' },
+          { label: 'MSME Density Score', value: `${d.msmeDensityScore.toFixed(1)} / 100`, nature: 'derived' },
+        ],
+        disclosure: 'Screening aid only; not an automated investment recommendation or confirmed project census.',
+      },
     ],
   };
 }

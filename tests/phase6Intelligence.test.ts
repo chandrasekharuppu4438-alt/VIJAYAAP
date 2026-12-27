@@ -228,5 +228,14 @@ describe('Phase 6 — Final Sprint Statistical, Citation, Simulation & API Regre
         leverElasticity: 9.9,
       });
     expect(badElasticity.status).toBe(400);
+
+    const domainsOk = await request(app).get('/api/v1/phase6/domains/guntur');
+    expect(domainsOk.status).toBe(200);
+    expect(domainsOk.body.intelligence.domains).toHaveLength(7);
+    const fiscal = domainsOk.body.intelligence.domains.find((d: { workstreamId: string }) => d.workstreamId === '6E');
+    expect(fiscal.availability).toBe('missing');
+
+    const domainsBad = await request(app).get('/api/v1/phase6/domains/not-a-district');
+    expect(domainsBad.status).toBe(400);
   });
 });

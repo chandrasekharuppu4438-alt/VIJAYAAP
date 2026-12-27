@@ -5,7 +5,8 @@
 ## 1. Verified Security Controls
 - **`bun audit`:** Exit `0` — `No vulnerabilities found (checked 610 packages)`.
 - **Client Bundle Secret Scan:** `SECRET_MATCHES:0` for `GEMINI_API_KEY` and `BEGIN PRIVATE KEY` across `dist/assets/*.js`.
-- **API Auth & Zod:** `POST /api/v1/phase6/simulate` and `POST /api/v1/phase6/research-packet` enforce `requireFirebaseAuth` (`401` unauthenticated) and Zod bounds (`400` invalid inputs).
+- **API Auth & Zod:** All protected compute, GIS, ingestion, export, and Phase 6 POST routes enforce `requireFirebaseAuth` / `requireAdmin` and Zod validation.
 
-## 2. Outstanding Blocker (`P6-F03` — **BLOCKED**)
-Live staging Google Sign-In, Firebase ID-token issuance/refresh, reload session persistence, logout rejection, and staging Analyst/Admin RBAC remain **BLOCKED** pending `STAGING_URL`, Chrome remote debugging (`DevToolsActivePort`), and staging Google OAuth test credentials.
+## 2. Firebase Google Authentication — **DEFERRED — OWNER VALIDATION PENDING**
+- Existing Firebase Authentication, Firestore rules, token verification (`verifyFirebaseIdToken`), session handling, and logout logic remain intact and unweakened.
+- Live Google OAuth Sign-In and staging Admin/Analyst RBAC in Chrome are **DEFERRED — OWNER VALIDATION PENDING** (the project owner will personally verify live Firebase Google OAuth on staging).

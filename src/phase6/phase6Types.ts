@@ -148,3 +148,17 @@ export interface Phase6EvaluationScorecard {
   evidenceReferences: string[];
   limitations: string[];
 }
+
+export interface Phase6DomainIntelligence {
+  districtId: string;
+  districtName: string;
+  region: string;
+  predecessor13: string;
+  domains: Array<{
+    workstreamId: '6C' | '6D' | '6E' | '6F' | '6G' | '6H' | '6I';
+    title: string;
+    availability: 'available' | 'partial' | 'missing';
+    metrics: Array<{ label: string; value: string; nature: Phase6ValueNature }>;
+    disclosure: string;
+  }>;
+}

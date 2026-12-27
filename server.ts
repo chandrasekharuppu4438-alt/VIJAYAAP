@@ -50,6 +50,7 @@ import {
   buildPhase6CommandCenter,
   computePhase6EvaluationScorecard,
   evaluatePhase6ForecastWithCoverage,
+  getPhase6DomainIntelligence,
   runVersionedPolicySimulation,
   validateGeminiSynthesisCitations,
 } from './src/phase6/economicIntelligenceCore.ts';
@@ -1101,6 +1102,18 @@ export function createApp(options: CreateAppOptions = {}): Express {
       success: true,
       scorecard: computePhase6EvaluationScorecard(),
     });
+  });
+
+  app.get('/api/v1/phase6/domains/:districtId', (req, res) => {
+    try {
+      const intelligence = getPhase6DomainIntelligence(
+        req.params.districtId,
+        cachedBaselineAnalytics
+      );
+      res.json({ success: true, intelligence });
+    } catch (err) {
+      res.status(400).json({ error: err instanceof Error ? err.message : 'Invalid districtId.' });
+    }
   });
 
   app.post('/api/v1/data-quality/ingest', requireFirebaseAuth, requireAdmin, async (req, res) => {

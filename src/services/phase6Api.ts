@@ -1,11 +1,26 @@
 import { authFetch } from '../lib/authFetch';
 import type {
   Phase6CommandCenterSummary,
+  Phase6DomainIntelligence,
   Phase6EvaluationScorecard,
   Phase6ForecastEvaluation,
   Phase6GroundedResearchPacket,
   Phase6VersionedScenario,
 } from '../phase6/phase6Types';
+
+export async function fetchPhase6DomainIntelligence(
+  districtId: string
+): Promise<Phase6DomainIntelligence> {
+  const res = await fetch(`/api/v1/phase6/domains/${encodeURIComponent(districtId)}`);
+  const body = (await res.json().catch(() => ({}))) as {
+    intelligence?: Phase6DomainIntelligence;
+    error?: string;
+  };
+  if (!res.ok || !body.intelligence) {
+    throw new Error(body.error ?? `Domain intelligence failed (HTTP ${res.status})`);
+  }
+  return body.intelligence;
+}
 
 export async function fetchPhase6CommandCenter(): Promise<Phase6CommandCenterSummary> {
   const res = await fetch('/api/v1/phase6/command-center');

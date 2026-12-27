@@ -18,6 +18,7 @@ import { useFirebase } from '../contexts/FirebaseContext';
 import { useDistrictSpatialContext } from '../hooks/useSpatialContext';
 import { SpatialContextStrip } from './gis/SpatialContextStrip';
 import { DigitalTwinGovernancePanel } from './twin/DigitalTwinGovernancePanel';
+import { Phase6PolicySimPanel } from './phase6/Phase6PolicySimPanel';
 import {
   deleteScenarioFromCloud,
   listUserScenarios,
@@ -996,6 +997,8 @@ export const DigitalTwinModule: React.FC<DigitalTwinModuleProps> = ({
       </div>
       </>
       )}
+
+      <Phase6PolicySimPanel districtId={selectedDistrictId} />
     </div>
   );
 };

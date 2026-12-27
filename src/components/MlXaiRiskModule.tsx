@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { Phase6ForecastPanel } from './phase6/Phase6ForecastPanel';
 import {
   Bar,
   BarChart,
@@ -1245,6 +1246,8 @@ export const MlXaiRiskModule: React.FC<MlXaiRiskModuleProps> = ({
           </div>
         </div>
       )}
+
+      <Phase6ForecastPanel districtId={selectedDistrictId} />
     </div>
   );
 };

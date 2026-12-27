@@ -73,6 +73,10 @@ export const Phase6ResearchPanel: React.FC = () => {
             <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300">
               AI Mode: {packet.aiStatus}
             </span>
+            <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+              Citations: {packet.citationValidationStatus}
+              {packet.rejectedCitationCount > 0 ? ` (${packet.rejectedCitationCount} filtered)` : ''}
+            </span>
           </div>
 
           {packet.missingDataWarning && (

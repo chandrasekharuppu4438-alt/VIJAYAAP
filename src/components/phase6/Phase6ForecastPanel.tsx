@@ -53,7 +53,7 @@ export const Phase6ForecastPanel: React.FC<Phase6ForecastPanelProps> = ({ distri
         </div>
         {data && (
           <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-            {data.districtName} · {data.holdoutCount} holdout folds
+            {data.districtName} · {data.foldsCount} folds · {data.calibrationSampleCount} cal · {data.holdoutCount} holdout
           </span>
         )}
       </div>
@@ -127,7 +127,8 @@ export const Phase6ForecastPanel: React.FC<Phase6ForecastPanelProps> = ({ distri
             )}
 
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              Methodology: {data.methodology}. {data.metadata.limitations[0]}
+              Methodology: {data.methodology} ({data.intervalCalibrationMethod}). {data.confidenceGuaranteeNote}{' '}
+              {data.metadata.limitations[0]}
             </p>
           </>
         )

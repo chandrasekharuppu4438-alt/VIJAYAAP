@@ -122,7 +122,8 @@ export const Phase6PolicySimPanel: React.FC<Phase6PolicySimPanelProps> = ({ dist
               {scenario.scenarioId}
             </span>
             <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">
-              {scenario.assumptionsStatus} · {scenario.isSensitive ? 'HIGH SENSITIVITY' : 'MODERATE'}
+              {scenario.scenarioClassification} · {scenario.elasticitySource} ({scenario.leverElasticity}) ·{' '}
+              {scenario.isSensitive ? 'HIGH SENSITIVITY' : 'MODERATE'}
             </span>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">

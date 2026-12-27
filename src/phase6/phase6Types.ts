@@ -54,8 +54,14 @@ export interface Phase6ForecastEvaluation {
   indicatorId: string;
   horizonYears: number;
   foldsCount: number;
+  calibrationSampleCount: number;
   holdoutCount: number;
   confidenceLevelPct: number;
+  intervalCalibrationMethod:
+    | 'rolling_origin_oos_conformal'
+    | 'training_residual_uncalibrated'
+    | 'unavailable';
+  confidenceGuaranteeNote: string;
   coverageStatus: 'computed' | 'unavailable';
   unavailableReason: string | null;
   naiveRmse: number | null;
@@ -73,6 +79,7 @@ export interface Phase6ForecastEvaluation {
 export interface Phase6VersionedScenario {
   scenarioId: string;
   scenarioHash: string;
+  scenarioClassification: 'Scenario Projection (Not a Causal Forecast)';
   modelVersion: string;
   author: string;
   createdAtUtc: string;
@@ -82,6 +89,7 @@ export interface Phase6VersionedScenario {
   baselineGrowthPct: number;
   baselineGrowthSource: 'district_cagr_5yr' | 'illustrative_fallback';
   leverElasticity: number;
+  elasticitySource: 'default_illustrative_assumption' | 'user_configured_illustrative';
   assumptionsStatus: 'illustrative_uncalibrated';
   baselineGddpCr: number;
   projectedGddpCr: number;
@@ -91,11 +99,21 @@ export interface Phase6VersionedScenario {
   metadata: Phase6OutputMetadata;
 }
 
+export interface Phase6SynthesisPayload {
+  verifiedFacts: string[];
+  derivedCalculations: string[];
+  interpretations: string[];
+  recommendations: string[];
+  missingInformation: string[];
+}
+
 export interface Phase6GroundedResearchPacket {
   query: string;
   sanitizedQuery: string;
   evidenceStatus: 'grounded' | 'no_evidence';
   aiStatus: 'gemini_synthesized' | 'evidence_only_fallback' | 'no_evidence';
+  citationValidationStatus: 'verified' | 'filtered_unsupported' | 'not_applicable';
+  rejectedCitationCount: number;
   retrievedFacts: Array<{
     recordId: string;
     fact: string;
@@ -104,13 +122,7 @@ export interface Phase6GroundedResearchPacket {
     geography: string;
     version: string;
   }>;
-  synthesis: {
-    verifiedFacts: string[];
-    derivedCalculations: string[];
-    interpretations: string[];
-    recommendations: string[];
-    missingInformation: string[];
-  } | null;
+  synthesis: Phase6SynthesisPayload | null;
   missingDataWarning: string | null;
   untrustedInputNotice: string;
   interpretationBoundary: string;

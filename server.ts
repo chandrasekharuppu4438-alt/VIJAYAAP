@@ -51,6 +51,7 @@ import {
   computePhase6EvaluationScorecard,
   evaluatePhase6ForecastWithCoverage,
   runVersionedPolicySimulation,
+  validateGeminiSynthesisCitations,
 } from './src/phase6/economicIntelligenceCore.ts';
 import { INVESTMENT_SECTORS } from './src/data/apSupplemental.ts';
 import { optimizeStateCapitalAllocation } from './src/utils/budgetOptimizer.ts';
@@ -1077,8 +1078,14 @@ export function createApp(options: CreateAppOptions = {}): Express {
       const jsonCandidate = rawText ? JSON.parse(rawText) : null;
       const validated = phase6GeminiSynthesisSchema.safeParse(jsonCandidate);
       if (validated.success) {
+        const citationCheck = validateGeminiSynthesisCitations(
+          validated.data,
+          packet.retrievedFacts
+        );
         packet.aiStatus = 'gemini_synthesized';
-        packet.synthesis = validated.data;
+        packet.synthesis = citationCheck.sanitizedSynthesis;
+        packet.citationValidationStatus = citationCheck.citationValidationStatus;
+        packet.rejectedCitationCount = citationCheck.rejectedCitationCount;
       }
     } catch {
       // Graceful evidence-only fallback when GEMINI_API_KEY is missing, times out, or returns invalid JSON

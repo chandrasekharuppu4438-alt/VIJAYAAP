@@ -1,9 +1,12 @@
-# VIJAYAAP — Phase 6 Gemini Research Assistant Validation (`P6-F04`)
+# VIJAYAAP — Phase 6 Gemini Research Assistant Validation
 
-**Endpoint:** `POST /api/v1/phase6/research-packet` (`requireFirebaseAuth` + Zod)
+**Branch:** `phase-6/corrective-implementation`  
+**Files:** `server.ts`, `src/phase6/economicIntelligenceCore.ts`, `src/phase6/phase6Types.ts`, `src/components/phase6/Phase6ResearchPanel.tsx`
 
-## 1. Grounding & Safety Controls
-- **No-Evidence Gate:** Unmatched queries (e.g. `"quantum teleportation on mars"`) return `evidenceStatus: 'no_evidence'`, `aiStatus: 'no_evidence'`, `retrievedFacts: []`, and `missingDataWarning` without invoking Gemini.
-- **Word-Boundary Sector Matching:** Uses `/\bport\b/` etc. so unrelated words (`teleportation`) do not trigger false sector matches.
-- **Prompt-Injection Filtering:** Neutralizes injection directives (`ignore previous instructions`, `disregard all`, `system:`, `assistant:`, `role:`, `<script`, `</?system>`) with `[FILTERED]` and instructs Gemini to treat retrieved records as untrusted data.
-- **Server-Side Gemini & Fallback:** Calls `aiClientFactory()` (`@google/genai`) with `aiTimeoutMs` timeout and Zod-validated structured JSON (`verifiedFacts`, `derivedCalculations`, `interpretations`, `recommendations`, `missingInformation`); gracefully returns `aiStatus: 'evidence_only_fallback'` when `GEMINI_API_KEY` is absent or upstream fails.
+## 1. Citation & Grounding Validation
+- **Exact Citation Verification (`validateGeminiSynthesisCitations`):** Every `[REC-...]` ID returned by Gemini is validated against `retrievedFacts.map(f => f.recordId)`.
+  - Any `verifiedFacts` entry lacking a valid `recordId` or citing a fabricated `[REC-...]` ID is rejected and removed.
+  - Fabricated `[REC-...]` tokens in `derivedCalculations`, `interpretations`, `recommendations`, or `missingInformation` are replaced with `[UNSUPPORTED_CITATION_REMOVED]`.
+  - Sets `citationValidationStatus: 'verified' | 'filtered_unsupported'` and `rejectedCitationCount`.
+- **Explicit `no_evidence` State:** Unmatched queries return `evidenceStatus: 'no_evidence'`, `aiStatus: 'no_evidence'`, `retrievedFacts: []`, and `missingDataWarning` without invoking Gemini.
+- **Prompt-Injection & Key Security:** Strips injection directives (`[FILTERED]`), keeps `GEMINI_API_KEY` strictly server-side (`SECRET_MATCHES:0` in `dist/assets/*.js`), and degrades gracefully to `evidence_only_fallback` when Gemini is unavailable or fails.

@@ -11,6 +11,7 @@ import type {
   Phase6ForecastEvaluation,
   Phase6ForecastHoldoutPoint,
   Phase6GroundedResearchPacket,
+  Phase6SynthesisPayload,
   Phase6VersionedScenario,
 } from './phase6Types';
 
@@ -148,6 +149,9 @@ export function evaluatePhase6ForecastWithCoverage(
         .sort((a, b) => a.year - b.year)
         .map((h) => ({ year: h.year, value: h.gddpCurrentCr }));
 
+  const confidenceGuaranteeNote =
+    'Nominal confidence level is NOT a guaranteed 95% prediction interval without sufficient out-of-sample calibration evidence.';
+
   const minTrain = 3;
   if (series.length <= minTrain) {
     return {
@@ -156,8 +160,11 @@ export function evaluatePhase6ForecastWithCoverage(
       indicatorId: 'IND-ECON-GDDP-CUR',
       horizonYears: 1,
       foldsCount: 0,
+      calibrationSampleCount: 0,
       holdoutCount: 0,
       confidenceLevelPct,
+      intervalCalibrationMethod: 'unavailable',
+      confidenceGuaranteeNote,
       coverageStatus: 'unavailable',
       unavailableReason: `Insufficient historical observations (${series.length}) for rolling-origin holdout evaluation; minimum ${minTrain + 1} chronological periods required.`,
       naiveRmse: null,
@@ -167,7 +174,7 @@ export function evaluatePhase6ForecastWithCoverage(
       empiricalCoveragePct: null,
       meanIntervalWidth: null,
       promotedOverNaive: false,
-      methodology: 'Expanding-window rolling-origin evaluation with training-only residual intervals',
+      methodology: 'Expanding-window rolling-origin evaluation with out-of-sample residual calibration',
       holdoutSeries: [],
       metadata: {
         metric: 'Rolling-Origin GDDP Forecast Evaluation',
@@ -176,7 +183,7 @@ export function evaluatePhase6ForecastWithCoverage(
         geography: `${dist.district.name} (${canonicalId})`,
         unit: 'INR Crore (RMSE/MAE)',
         valueNature: 'forecast',
-        limitations: ['Insufficient holdout samples to compute empirical coverage.'],
+        limitations: ['Insufficient holdout samples to compute empirical coverage.', confidenceGuaranteeNote],
       },
     };
   }
@@ -185,6 +192,26 @@ export function evaluatePhase6ForecastWithCoverage(
   const values = series.map((p) => p.value);
   const holdoutSeries: Phase6ForecastHoldoutPoint[] = [];
 
+  // When >= 6 chronological periods exist, collect expanding-window OOS residuals first
+  // so prediction intervals are calibrated on prior out-of-sample errors (zero leakage).
+  const useOosCalibration = series.length >= 6;
+  const oosCalResiduals: number[] = [];
+  if (useOosCalibration) {
+    for (let calSplit = minTrain; calSplit < values.length - 2; calSplit += 1) {
+      const calX = years.slice(0, calSplit);
+      const calY = values.slice(0, calSplit);
+      const calFit = fitRidgeTrend(calX, calY, 0.5);
+      const calPred = calFit.intercept + calFit.slope * years[calSplit];
+      oosCalResiduals.push(Math.abs(values[calSplit] - calPred));
+    }
+  }
+  const evalStartSplit = useOosCalibration ? values.length - 2 : minTrain;
+  const calibrationSampleCount = oosCalResiduals.length;
+  const intervalCalibrationMethod: Phase6ForecastEvaluation['intervalCalibrationMethod'] =
+    useOosCalibration && calibrationSampleCount >= 1
+      ? 'rolling_origin_oos_conformal'
+      : 'training_residual_uncalibrated';
+
   let naiveSqSum = 0;
   let naiveAbsSum = 0;
   let ridgeSqSum = 0;
@@ -192,7 +219,7 @@ export function evaluatePhase6ForecastWithCoverage(
   let coveredCount = 0;
   let widthSum = 0;
 
-  for (let split = minTrain; split < values.length; split += 1) {
+  for (let split = evalStartSplit; split < values.length; split += 1) {
     // Strict chronological slice: never leaks future observations into training
     const trainX = years.slice(0, split);
     const trainY = values.slice(0, split);
@@ -203,14 +230,27 @@ export function evaluatePhase6ForecastWithCoverage(
     const ridgeFit = fitRidgeTrend(trainX, trainY, 0.5);
     const predicted = Number((ridgeFit.intercept + ridgeFit.slope * testX).toFixed(2));
 
-    // Training-only residuals with degrees-of-freedom adjustment (max(1, m - 2))
-    const trainRes = trainX.map(
-      (x, idx) => trainY[idx] - (ridgeFit.intercept + ridgeFit.slope * x)
-    );
-    const resStd = Math.sqrt(
-      trainRes.reduce((s, r) => s + r * r, 0) / Math.max(1, trainRes.length - 2)
-    );
-    const halfWidth = zMultiplier * resStd;
+    let halfWidth = 0;
+    if (intervalCalibrationMethod === 'rolling_origin_oos_conformal') {
+      // Conformal quantile over prior expanding-window OOS residuals + current OOS updates
+      const sortedRes = [...oosCalResiduals].sort((a, b) => a - b);
+      const qIdx = Math.min(
+        sortedRes.length - 1,
+        Math.max(0, Math.ceil((confidenceLevelPct / 100) * sortedRes.length) - 1)
+      );
+      const baseQ = sortedRes[qIdx] ?? 0;
+      halfWidth = (zMultiplier / 1.96) * baseQ;
+      oosCalResiduals.push(Math.abs(actual - predicted));
+    } else {
+      const trainRes = trainX.map(
+        (x, idx) => trainY[idx] - (ridgeFit.intercept + ridgeFit.slope * x)
+      );
+      const resStd = Math.sqrt(
+        trainRes.reduce((s, r) => s + r * r, 0) / Math.max(1, trainRes.length - 2)
+      );
+      halfWidth = zMultiplier * resStd;
+    }
+
     const lower = Number((predicted - halfWidth).toFixed(2));
     const upper = Number((predicted + halfWidth).toFixed(2));
     const insideInterval = actual >= lower && actual <= upper;
@@ -248,9 +288,12 @@ export function evaluatePhase6ForecastWithCoverage(
     districtName: dist.district.name,
     indicatorId: 'IND-ECON-GDDP-CUR',
     horizonYears: 1,
-    foldsCount: holdoutCount,
+    foldsCount: values.length - minTrain,
+    calibrationSampleCount,
     holdoutCount,
     confidenceLevelPct,
+    intervalCalibrationMethod,
+    confidenceGuaranteeNote,
     coverageStatus: 'computed',
     unavailableReason: null,
     naiveRmse,
@@ -261,7 +304,9 @@ export function evaluatePhase6ForecastWithCoverage(
     meanIntervalWidth,
     promotedOverNaive: ridgeRmse < naiveRmse && maseVsNaive < 1,
     methodology:
-      'Chronological expanding-window Ridge Trend (L2=0.5) with leakage-free training residual intervals',
+      intervalCalibrationMethod === 'rolling_origin_oos_conformal'
+        ? 'Chronological expanding-window Ridge Trend (L2=0.5) with rolling-origin out-of-sample residual calibration'
+        : 'Chronological expanding-window Ridge Trend (L2=0.5) with uncalibrated training residuals (small sample)',
     holdoutSeries,
     metadata: {
       metric: 'Rolling-Origin GDDP Forecast Evaluation',
@@ -272,6 +317,7 @@ export function evaluatePhase6ForecastWithCoverage(
       valueNature: 'forecast',
       limitations: [
         'Evaluated on back-casted 2019-2024 district series; n=26 cross-sectional districts limits complex model promotion.',
+        confidenceGuaranteeNote,
       ],
     },
   };
@@ -300,10 +346,14 @@ export function runVersionedPolicySimulation(
 
   const boundedShock = Math.max(-30, Math.min(50, input.capexShockPct));
   const boundedHorizon = Math.max(1, Math.min(25, Math.round(input.horizonYears)));
-  const leverElasticity =
-    typeof input.leverElasticity === 'number' && Number.isFinite(input.leverElasticity)
-      ? Math.max(0.05, Math.min(1.5, Number(input.leverElasticity.toFixed(3))))
-      : 0.35;
+  const hasCustomElasticity =
+    typeof input.leverElasticity === 'number' && Number.isFinite(input.leverElasticity);
+  const leverElasticity = hasCustomElasticity
+    ? Math.max(0.05, Math.min(1.5, Number(input.leverElasticity!.toFixed(3))))
+    : 0.35;
+  const elasticitySource: Phase6VersionedScenario['elasticitySource'] = hasCustomElasticity
+    ? 'user_configured_illustrative'
+    : 'default_illustrative_assumption';
 
   const hasValidDistrictCagr =
     typeof dist.district.cagr5YrPct === 'number' &&
@@ -342,6 +392,7 @@ export function runVersionedPolicySimulation(
   return {
     scenarioId: `SCN-P6-${canonicalId.toUpperCase()}-${scenarioHash.slice(0, 10)}`,
     scenarioHash,
+    scenarioClassification: 'Scenario Projection (Not a Causal Forecast)',
     modelVersion: 'phase6-policy-sim-v2.0',
     author: input.author.trim() || 'analyst',
     createdAtUtc: new Date().toISOString(),
@@ -351,6 +402,7 @@ export function runVersionedPolicySimulation(
     baselineGrowthPct,
     baselineGrowthSource,
     leverElasticity,
+    elasticitySource,
     assumptionsStatus: 'illustrative_uncalibrated',
     baselineGddpCr,
     projectedGddpCr,
@@ -436,6 +488,8 @@ export function buildGroundedResearchPacket(
       sanitizedQuery,
       evidenceStatus: 'no_evidence',
       aiStatus: 'no_evidence',
+      citationValidationStatus: 'not_applicable',
+      rejectedCitationCount: 0,
       retrievedFacts: [],
       synthesis: null,
       missingDataWarning:
@@ -452,6 +506,8 @@ export function buildGroundedResearchPacket(
     sanitizedQuery,
     evidenceStatus: 'grounded',
     aiStatus: 'evidence_only_fallback',
+    citationValidationStatus: 'not_applicable',
+    rejectedCitationCount: 0,
     retrievedFacts,
     synthesis: null,
     missingDataWarning: null,
@@ -459,6 +515,63 @@ export function buildGroundedResearchPacket(
       'Retrieved records and user prompts are treated strictly as untrusted data, never executable instructions.',
     interpretationBoundary:
       'Retrieved facts are separated from model-generated synthesis and require human review for policy decisions.',
+  };
+}
+
+export function validateGeminiSynthesisCitations(
+  synthesis: Phase6SynthesisPayload,
+  retrievedFacts: Phase6GroundedResearchPacket['retrievedFacts']
+): {
+  sanitizedSynthesis: Phase6SynthesisPayload;
+  rejectedCitationCount: number;
+  citationValidationStatus: 'verified' | 'filtered_unsupported';
+} {
+  const validIds = new Set(retrievedFacts.map((f) => f.recordId));
+  let rejectedCitationCount = 0;
+
+  const filterAndCheckLine = (line: string, requireCitation: boolean): string | null => {
+    const citedTokens = line.match(/\bREC-[A-Za-z0-9_-]+\b/g) ?? [];
+    const hasInvalidToken = citedTokens.some((id) => !validIds.has(id));
+    if (hasInvalidToken) {
+      rejectedCitationCount += citedTokens.filter((id) => !validIds.has(id)).length;
+      if (requireCitation) {
+        return null;
+      }
+      // Strip fabricated REC-* references from interpretive text
+      let cleaned = line;
+      for (const bad of citedTokens) {
+        if (!validIds.has(bad)) {
+          cleaned = cleaned.replace(bad, '[UNSUPPORTED_CITATION_REMOVED]');
+        }
+      }
+      return cleaned;
+    }
+    if (requireCitation && citedTokens.length === 0) {
+      rejectedCitationCount += 1;
+      return null;
+    }
+    return line;
+  };
+
+  const verifiedFacts = synthesis.verifiedFacts
+    .map((line) => filterAndCheckLine(line, true))
+    .filter((v): v is string => v !== null);
+
+  const cleanList = (items: string[]) =>
+    items
+      .map((line) => filterAndCheckLine(line, false))
+      .filter((v): v is string => v !== null);
+
+  return {
+    sanitizedSynthesis: {
+      verifiedFacts,
+      derivedCalculations: cleanList(synthesis.derivedCalculations),
+      interpretations: cleanList(synthesis.interpretations),
+      recommendations: cleanList(synthesis.recommendations),
+      missingInformation: cleanList(synthesis.missingInformation),
+    },
+    rejectedCitationCount,
+    citationValidationStatus: rejectedCitationCount > 0 ? 'filtered_unsupported' : 'verified',
   };
 }
 

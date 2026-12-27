@@ -37,6 +37,7 @@ import {
   formatInrCrore,
 } from '../utils/analytics';
 import { POWER_BI_DAX_MEASURES } from '../data/apSupplemental';
+import { computeDataQualityScorecard } from '../ingestion/dataQualityEngine';
 
 interface ExecutiveDashboardProps {
   analytics: ComputedDistrictAnalytics[];
@@ -360,6 +361,14 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
             Andhra Pradesh District Economic Executive Dashboard
           </h1>
+          <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 font-semibold border border-amber-200 dark:border-amber-800">
+              Classification: ILLUSTRATIVE BASELINE
+            </span>
+            <span className="text-slate-500 dark:text-slate-400">
+              Data Quality Score: <strong className="text-slate-700 dark:text-slate-200">{computeDataQualityScorecard().overallScore}/100</strong> · PCI Mismatches: 25/26 · Mandals: 680 vs 679 official · 2019 Livestock: 14.07M vs 10.82M DAHD
+            </span>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">

@@ -31,6 +31,7 @@ import { AP_DISTRICTS } from './data/apDistricts';
 import { useFirebase } from './contexts/FirebaseContext';
 import { computeAllDistrictAnalytics, DEFAULT_DEI_WEIGHTS, formatInr, formatInrCrore } from './utils/analytics';
 import { CommandPalette } from './components/CommandPalette';
+import { useDataQualityScorecard } from './hooks/useDataQualityScorecard';
 import type { ActiveModule, DeiWeights } from './types/economic';
 
 const ExecutiveDashboard = lazy(() =>
@@ -154,6 +155,8 @@ export default function App() {
   const [exportMenuOpen, setExportMenuOpen] = useState(false);
   const [exportBusyLabel, setExportBusyLabel] = useState<string | null>(null);
   const [exportError, setExportError] = useState<string | null>(null);
+  const [showQualityDetails, setShowQualityDetails] = useState(false);
+  const { scorecard, isLive: isScorecardLive } = useDataQualityScorecard();
   const [shareCopied, setShareCopied] = useState(false);
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     try {
@@ -659,7 +662,56 @@ Methodological Note: Research analytical baseline calibrated to AP Socio-Economi
         )}
 
         {/* Main Analytical Viewport */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto space-y-4">
+          {/* Global Live Data-Quality & Provenance Strip across all 12 workspaces */}
+          <div className="bg-amber-50/80 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-800/70 rounded-xl px-4 py-2.5 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200 font-semibold text-[11px]">
+                  ILLUSTRATIVE BASELINE · Ref: 2024–25
+                </span>
+                <span className="text-slate-700 dark:text-slate-300">
+                  Data Quality Score: <strong>{scorecard.overallScore}/100</strong>
+                  {isScorecardLive ? ' (Live API)' : ' (Local)'} · Missing Official Datasets:{' '}
+                  <strong>{scorecard.missingOfficialDatasetsCount}</strong> · PCI Mismatches:{' '}
+                  <strong>{scorecard.pciMismatchedCount}/26</strong> · Mandals:{' '}
+                  <strong>{scorecard.totalMandalsReported} vs {scorecard.officialMandalsCount}</strong>
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowQualityDetails((v) => !v)}
+                className="inline-flex items-center gap-1 text-[11px] font-medium text-amber-800 dark:text-amber-300 hover:underline"
+              >
+                {showQualityDetails ? 'Hide Domain Scores' : 'View Domain Scores & Limitations'}
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showQualityDetails ? 'rotate-180' : ''}`} />
+              </button>
+            </div>
+            {showQualityDetails && (
+              <div className="mt-2.5 pt-2.5 border-t border-amber-200/80 dark:border-amber-800/60 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+                {scorecard.domainProvenance.map((dom) => (
+                  <div
+                    key={dom.domain}
+                    className="rounded-lg bg-white/80 dark:bg-slate-900/70 border border-amber-200/70 dark:border-slate-800 p-2.5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-slate-800 dark:text-slate-100 text-[11px]">
+                        {dom.domain}
+                      </span>
+                      <span className="font-mono font-semibold text-amber-800 dark:text-amber-300 text-[11px]">
+                        {dom.qualityScore}/100
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">
+                      {dom.classification} · {dom.geographyLevel} · {dom.referenceYear}
+                    </p>
+                    <p className="mt-1 text-[10px] text-slate-600 dark:text-slate-300">{dom.notes}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
           <Suspense
             fallback={
               <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-8 text-xs text-slate-500 dark:text-slate-400">

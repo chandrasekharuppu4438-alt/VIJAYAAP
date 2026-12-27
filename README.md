@@ -6,7 +6,7 @@
 - **Development / Preview Status:** Functional locally and in preview (`npm run dev` / `NODE_ENV=production` local server tested; Firebase Google Sign-In works in configured browser origins).
 - **Public Production Deployment Status:** **Not yet completed.** No public production URL exists or is claimed.
 - **Client Handover Readiness:** **B. READY FOR CLIENT HANDOVER WITH DOCUMENTED LIMITATIONS** (not ready for unattended public production until Express Firebase ID token verification, official government datasets, and automated browser E2E tests are completed).
-- **Verified Build & Test Snapshot (2026-12-27):** `tsc --noEmit` (**0 errors**) · `vitest run` (**20 test files, 106/106 tests passed**) · `vite build` (**1.08s**) · GitHub Actions CI **PASS**.
+- **Verified Build & Test Snapshot (2026-12-27):** `tsc --noEmit` (**0 errors**) · `vitest run` (**21 test files, 110/110 tests passed**) · `vite build` (**1.61s**) · GitHub Actions CI **PASS**.
 
 ---
 

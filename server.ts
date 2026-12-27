@@ -34,6 +34,12 @@ import {
   defaultJobManager,
   type LiveJobEvent,
 } from './src/jobs/jobManager.ts';
+import { computeDataQualityScorecard } from './src/ingestion/dataQualityEngine.ts';
+import {
+  defaultIngestionPipeline,
+  ModularDataIngestionPipeline,
+  validateOriginalFilename,
+} from './src/ingestion/ingestionPipeline.ts';
 import { INVESTMENT_SECTORS } from './src/data/apSupplemental.ts';
 import { optimizeStateCapitalAllocation } from './src/utils/budgetOptimizer.ts';
 import { runMacroShockStressTest } from './src/utils/stressTestEngine.ts';
@@ -397,6 +403,7 @@ export interface CreateAppOptions {
   apiRateLimitMax?: number;
   exportRateLimitMax?: number;
   jobManager?: AsyncJobManager;
+  ingestionPipeline?: ModularDataIngestionPipeline;
   disableStaticAndVite?: boolean;
   requireAuth?: boolean;
   allowUnauthenticatedProd?: boolean;
@@ -612,8 +619,8 @@ function buildGroundedContext(selectedDistrictId?: string): string {
     )
     .join('\n');
 
-  return `ANDHRA PRADESH ECONOMIC INTELLIGENCE AI — GROUNDED ANALYTICAL CONTEXT (2024–25 Analytical Baseline)
-Note: Distinguish clearly between calibrated research baseline indicators, historical 13-district livestock baseline data, and conditional 2034/2047 scenario projections. Never invent unsupported statistics.
+  return `ANDHRA PRADESH ECONOMIC INTELLIGENCE AI — GROUNDED ANALYTICAL CONTEXT (2024–25 Illustrative Baseline)
+PROVENANCE DISCLOSURE: Bundled 26-district GDDP/NDDP/PCI figures, 2019–2024 back-casted series, 13-district historical livestock counts (14.07M vs official DAHD state total 10.82M), and 680-mandal crosswalk (vs 679 official) are ILLUSTRATIVE / ESTIMATED analytical baselines pending official AP DES & DAHD raw ingestion. Always disclose illustrative inputs when citing baseline figures. Never invent unsupported statistics.
 ${focusedBlock}
 TOP 5 DISTRICTS BY DEI:
 ${top5}
@@ -767,6 +774,7 @@ export function createApp(options: CreateAppOptions = {}): Express {
   });
 
   const jobManager = options.jobManager ?? defaultJobManager;
+  const ingestionPipeline = options.ingestionPipeline ?? defaultIngestionPipeline;
   let httpRequestsTotal = 0;
   let httpErrors5xxTotal = 0;
   let activeSseSubscribers = 0;
@@ -823,6 +831,19 @@ export function createApp(options: CreateAppOptions = {}): Express {
     next();
   };
 
+  const requireAdmin = (req: Request, res: Response, next: NextFunction) => {
+    if (!requireAuth) {
+      next();
+      return;
+    }
+    const user = res.locals.user as AuthenticatedUser | undefined;
+    if (!user || user.role !== 'Admin') {
+      res.status(403).json({ error: 'Admin role required for official dataset ingestion.' });
+      return;
+    }
+    next();
+  };
+
   app.use('/api/v1/ai', requireFirebaseAuth);
 
   app.get('/api/v1/health', (_req, res) => {
@@ -839,9 +860,75 @@ export function createApp(options: CreateAppOptions = {}): Express {
     res.json({
       success: true,
       referencePeriod: '2024–25 Analytical Baseline',
+      classification: 'ILLUSTRATIVE',
       count: analytics.length,
       data: analytics,
     });
+  });
+
+  const dataIngestSchema = z.object({
+    format: z.enum(['csv', 'json', 'xlsx']),
+    payload: z.string().min(1, 'Dataset payload is required.'),
+    metadata: z.object({
+      sourceName: z.string().trim().min(2).max(160),
+      sourceUrl: z.string().trim().min(1).max(300),
+      publishingDepartment: z.string().trim().min(2).max(140),
+      referenceYear: z.string().trim().min(4).max(30),
+      dataCollectionDate: z.string().trim().min(4).max(40),
+      geographyLevel: z.string().trim().min(2).max(80),
+      units: z.string().trim().min(1).max(80),
+      originalFileName: z.string().trim().min(1).max(160),
+      classification: z.enum([
+        'OFFICIAL_VERIFIED',
+        'OFFICIAL_PENDING_VALIDATION',
+        'DERIVED_FROM_OFFICIAL',
+        'ESTIMATED',
+        'ILLUSTRATIVE',
+        'MISSING',
+      ]),
+      limitations: z.string().trim().max(400).optional(),
+    }),
+  });
+
+  app.get('/api/v1/data-quality/scorecard', (_req, res) => {
+    const scorecard = computeDataQualityScorecard();
+    res.json({
+      success: true,
+      scorecard,
+      recentIngestions: ingestionPipeline.listHistory().slice(0, 10),
+    });
+  });
+
+  app.post('/api/v1/data-quality/ingest', requireFirebaseAuth, requireAdmin, async (req, res) => {
+    const parsed = dataIngestSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: parsed.error.issues[0]?.message ?? 'Invalid ingestion payload.' });
+      return;
+    }
+
+    const fileCheck = validateOriginalFilename(
+      parsed.data.metadata.originalFileName,
+      parsed.data.format
+    );
+    if (!fileCheck.valid) {
+      res.status(400).json({ error: fileCheck.error ?? 'Invalid originalFileName.' });
+      return;
+    }
+
+    const result = await ingestionPipeline.ingest(
+      parsed.data.format,
+      parsed.data.payload,
+      parsed.data.metadata
+    );
+    if (result.duplicateChecksum) {
+      res.status(409).json({ error: 'Duplicate dataset checksum.', result });
+      return;
+    }
+    if (!result.accepted) {
+      res.status(422).json({ error: 'Dataset failed validation checks.', result });
+      return;
+    }
+    res.status(200).json({ success: true, result });
   });
 
   app.get('/api/v1/ml/pipeline', (req, res) => {

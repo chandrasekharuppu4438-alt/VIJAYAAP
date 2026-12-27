@@ -230,6 +230,14 @@ export interface PolicyDocument {
   sourceReference: string;
 }
 
+export type IndicatorClassification =
+  | 'OFFICIAL_VERIFIED'
+  | 'OFFICIAL_PENDING_VALIDATION'
+  | 'DERIVED_FROM_OFFICIAL'
+  | 'ESTIMATED'
+  | 'ILLUSTRATIVE'
+  | 'MISSING';
+
 export interface DataSourceEntry {
   id: string;
   name: string;
@@ -247,6 +255,14 @@ export interface DataSourceEntry {
     | 'PENDING_INGESTION';
   intendedUse: string;
   qualityScore: number;
+  classification?: IndicatorClassification;
+  sourceUrl?: string;
+  frequency?: string;
+  accessMethod?: string;
+  units?: string;
+  limitations?: string;
+  sha256?: string;
+  importedAtUtc?: string;
 }
 
 export interface DaxMeasureSpec {

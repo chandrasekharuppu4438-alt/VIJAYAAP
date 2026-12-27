@@ -47,6 +47,8 @@
 | `/api/v1/ai/report` | `POST` | **Authenticated (`requireFirebaseAuth`)** | Verified Firebase user (`401`/`403`) + `aiRouteLimiter` (15/15m) |
 | `/api/v1/export/cabinet-dossier.pdf` | `POST` | **Authenticated (`requireFirebaseAuth`)** | Verified Firebase user (`401`/`403`) + `exportAndJobLimiter` (30/15m) |
 | `/api/v1/jobs` | `POST` | **Authenticated (`requireFirebaseAuth`)** | Verified Firebase user (`401`/`403`) + `exportAndJobLimiter` (30/15m) |
+| `/api/v1/data-quality/scorecard` | `GET` | **Public** (read-only scorecard) | `generalApiLimiter` (120/15m) |
+| `/api/v1/data-quality/ingest` | `POST` | **Authenticated Admin Only (`requireFirebaseAuth` + `requireAdmin`)** | Admin (`401`/`403`) + filename/XLSX-formula/checksum validation |
 | `/api/v1/optimize/*`, `/stress-test`, `/policy/*`, `/vision2047/*`, `/portfolio/*`, `/logistics/*`, `/dairy/*`, `/fiscal/*`, `/energy/*`, `/workforce/*` (10 routes) | `POST` | **Public** (deterministic stateless calculators) | `generalApiLimiter` (120/15m) + `zod` |
 
 ---

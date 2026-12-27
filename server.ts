@@ -1164,7 +1164,7 @@ Include:
     res.send(script);
   });
 
-  app.get('/api/v1/export/brief.pdf', async (req, res) => {
+  app.get('/api/v1/export/brief.pdf', requireFirebaseAuth, async (req, res) => {
     const parsed = exportPdfQuerySchema.safeParse(req.query);
     if (!parsed.success) {
       res.status(400).json({ error: parsed.error.issues[0]?.message ?? 'Invalid districtId.' });
@@ -1214,7 +1214,7 @@ Include:
     }
   });
 
-  app.get('/api/v1/export/workbook.xlsx', async (req, res) => {
+  app.get('/api/v1/export/workbook.xlsx', requireFirebaseAuth, async (req, res) => {
     const parsed = exportXlsxQuerySchema.safeParse(req.query);
     if (!parsed.success) {
       res.status(400).json({ error: 'Invalid region filter for Excel workbook export.' });

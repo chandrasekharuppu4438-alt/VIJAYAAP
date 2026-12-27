@@ -332,6 +332,12 @@ describe('Express REST API Security, Validation & Contract Tests', () => {
       .send({ totalBudgetCr: 10000 });
     expect(unauthDossier.status).toBe(401);
 
+    const unauthBrief = await request(app).get('/api/v1/export/brief.pdf?districtId=visakhapatnam');
+    expect(unauthBrief.status).toBe(401);
+
+    const unauthWorkbook = await request(app).get('/api/v1/export/workbook.xlsx?region=All');
+    expect(unauthWorkbook.status).toBe(401);
+
     // Invalid / expired Bearer token -> 401
     const badToken = await request(app)
       .post('/api/v1/ai/research')

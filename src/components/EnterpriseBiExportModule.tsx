@@ -242,7 +242,7 @@ export const EnterpriseBiExportModule: React.FC<EnterpriseBiExportModuleProps> =
     setExportBusy(key);
     setExportError(null);
     try {
-      const resp = await fetch(endpoint);
+      const resp = await authFetch(endpoint);
       if (!resp.ok) {
         const errBody = (await resp.json().catch(() => null)) as { error?: string } | null;
         throw new Error(errBody?.error || `Export failed (HTTP ${resp.status})`);

@@ -295,7 +295,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
   const triggerDownload = async (endpoint: string, filename: string, key: string) => {
     setExportingKey(key);
     try {
-      const resp = await fetch(endpoint);
+      const resp = await authFetch(endpoint);
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const blob = await resp.blob();
       const url = URL.createObjectURL(blob);

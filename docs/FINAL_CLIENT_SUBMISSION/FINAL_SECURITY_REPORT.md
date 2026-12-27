@@ -20,7 +20,7 @@
 | **Rate Limiting & Payload Caps** | **Implemented & Tested** | Automated (`tests/api.test.ts`) | 15-min windows (120 API, 15 AI, 30 ML/export/jobs), `64kb` JSON limit, `trust proxy = 1` |
 | **Prompt-Injection & Error Sanitization** | **Implemented & Tested** | Automated (`tests/api.test.ts`) | `<user_question>` delimiters, `zod` schemas, `mapAiErrorToSafeResponse()` strips stack traces |
 | **Live Firebase Emulator Rules Execution** | **Pending** | Not executed locally | `tests/firestore.rules.test.ts` validates rules syntax/assertions statically; live emulator suite not run |
-| **`<a href>` GET Exports & `EventSource` Auth** | **Pending** | Code Inspection | Browser `<a href>` downloads (`brief.pdf`, `workbook.xlsx`) and `EventSource` (`/events/stream`) cannot send Bearer headers |
+| **`EventSource` `/api/v1/events/stream` Auth** | **Pending** | Code Inspection | `EventSource` cannot send Bearer headers; `brief.pdf` & `workbook.xlsx` now use `authFetch` + `requireFirebaseAuth` |
 | **Formal Penetration Testing / Certification** | **Not Applicable** | — | Outside project scope |
 
 ---
@@ -38,8 +38,8 @@
 | `/api/v1/bi/semantic-model` | `GET` | **Public** (Power BI feed) | `generalApiLimiter` (120/15m) |
 | `/api/v1/bi/tables/:tableName` | `GET` | **Public** (Power BI feed) | `generalApiLimiter` (120/15m) |
 | `/api/v1/bi/powerbi-template.m` | `GET` | **Public** (Power Query M) | `generalApiLimiter` (120/15m) |
-| `/api/v1/export/brief.pdf` | `GET` | **Public** (`<a href>` download) | `exportAndJobLimiter` (30/15m) |
-| `/api/v1/export/workbook.xlsx` | `GET` | **Public** (`<a href>` download) | `exportAndJobLimiter` (30/15m) |
+| `/api/v1/export/brief.pdf` | `GET` | **Authenticated (`requireFirebaseAuth`)** | Verified Firebase user (`401`/`403`) + `exportAndJobLimiter` (30/15m) |
+| `/api/v1/export/workbook.xlsx` | `GET` | **Authenticated (`requireFirebaseAuth`)** | Verified Firebase user (`401`/`403`) + `exportAndJobLimiter` (30/15m) |
 | `/api/v1/jobs`, `/api/v1/jobs/:jobId` | `GET` | **Public** (read-only job status) | `exportAndJobLimiter` (30/15m) |
 | `/api/v1/events/stream` | `GET` | **Public** (`EventSource` SSE) | `generalApiLimiter` (120/15m) |
 | `/api/v1/ai/chat/stream` | `POST` | **Authenticated (`requireFirebaseAuth`)** | Verified Firebase user (`401`/`403`) + `aiRouteLimiter` (15/15m) |

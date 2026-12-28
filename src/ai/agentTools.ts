@@ -56,6 +56,10 @@ import {
   simulateWorkforceDividend,
   type WorkforcePresetId,
 } from '../utils/workforceDividendEngine';
+import {
+  simulateWaterIrrigationBasin,
+  type WaterIrrigationPresetId,
+} from '../utils/waterIrrigationEngine';
 import { hybridSearchRag, type RagSourceType } from './ragEngine';
 
 export interface AgentToolDeclaration {
@@ -539,6 +543,47 @@ export const AGENT_TOOL_DECLARATIONS: AgentToolDeclaration[] = [
       },
     },
   },
+  {
+    type: 'function',
+    name: 'simulate_water_irrigation_basin',
+    description:
+      'Run the deterministic Andhra Pradesh River-Basin Water, Polavaram–Godavari–Krishna–Penna Interlinking, Micro-Irrigation & Crop Diversification Optimizer (2025–2035) across all 26 districts and 4 river basins to evaluate TMCft water secured, groundwater extraction safety, drought-safe cropped area, farm income per hectare, and Agri-Horti GVA uplift.',
+    parameters: {
+      type: 'object',
+      properties: {
+        preset: {
+          type: 'string',
+          enum: [
+            'baseline_canal',
+            'polavaram_interlinking',
+            'rayalaseema_micro_horticulture',
+            'climate_resilient_basin_2035',
+          ],
+          description: 'River-basin water and irrigation policy preset.',
+        },
+        polavaramCompletionPct: {
+          type: 'number',
+          description: 'Optional Polavaram project completion % (40 to 100).',
+        },
+        godavariPennaDiversionTmc: {
+          type: 'number',
+          description: 'Optional Godavari–Krishna–Penna southward transfer in TMCft (20 to 220).',
+        },
+        microIrrigationCoveragePct: {
+          type: 'number',
+          description: 'Optional micro-irrigation drip/sprinkler adoption % (25 to 82).',
+        },
+        monsoonAnomalyPct: {
+          type: 'number',
+          description: 'Optional monsoon rainfall anomaly % (-30 drought to +15 surplus).',
+        },
+        focusDistrictId: {
+          type: 'string',
+          description: 'Optional spotlight AP district ID (e.g. "ananthapuramu", "ysr-kadapa", "west-godavari", "guntur").',
+        },
+      },
+    },
+  },
 ];
 
 const searchArgsSchema = z.object({
@@ -703,6 +748,26 @@ const workforceDividendArgsSchema = z.object({
   targetFemaleLfprPct: z.coerce.number().min(32).max(56).optional(),
   annualUpskillingLakh: z.coerce.number().min(2.0).max(14.0).optional(),
   stemRetentionBoostPct: z.coerce.number().min(0).max(65).optional(),
+  focusDistrictId: z
+    .string()
+    .trim()
+    .refine((id) => VALID_DISTRICT_IDS.has(id), 'Unknown focusDistrictId')
+    .optional(),
+});
+
+const waterIrrigationArgsSchema = z.object({
+  preset: z
+    .enum([
+      'baseline_canal',
+      'polavaram_interlinking',
+      'rayalaseema_micro_horticulture',
+      'climate_resilient_basin_2035',
+    ])
+    .default('polavaram_interlinking'),
+  polavaramCompletionPct: z.coerce.number().min(40).max(100).optional(),
+  godavariPennaDiversionTmc: z.coerce.number().min(20).max(220).optional(),
+  microIrrigationCoveragePct: z.coerce.number().min(25).max(82).optional(),
+  monsoonAnomalyPct: z.coerce.number().min(-30).max(15).optional(),
   focusDistrictId: z
     .string()
     .trim()
@@ -1541,6 +1606,67 @@ export function executeDeterministicAgentTool(
           'POL-IT-2024: AP IT, Global Capability Centres & Electronics Policy',
           'POL-MSME-2024: AP MSME & Entrepreneur Development Policy (One Family–One Entrepreneur)',
           'DS-001: AP Socio-Economic Analytical Baseline (2024–25)',
+        ],
+      };
+    }
+
+    case 'simulate_water_irrigation_basin': {
+      const normalized = {
+        ...args,
+        focusDistrictId:
+          typeof args.focusDistrictId === 'string'
+            ? resolveDistrictIdFuzzy(args.focusDistrictId)
+            : args.focusDistrictId,
+      };
+      const parsed = waterIrrigationArgsSchema.safeParse(normalized);
+      if (!parsed.success) {
+        return {
+          name: toolName,
+          summary: 'Invalid river-basin water and irrigation simulation parameters.',
+          data: { error: parsed.error.issues[0]?.message ?? 'Invalid arguments' },
+          citations: [],
+        };
+      }
+
+      const wat = simulateWaterIrrigationBasin(analytics, {
+        preset: parsed.data.preset as WaterIrrigationPresetId,
+        polavaramCompletionPct: parsed.data.polavaramCompletionPct,
+        godavariPennaDiversionTmc: parsed.data.godavariPennaDiversionTmc,
+        microIrrigationCoveragePct: parsed.data.microIrrigationCoveragePct,
+        monsoonAnomalyPct: parsed.data.monsoonAnomalyPct,
+        focusDistrictId: parsed.data.focusDistrictId,
+      });
+
+      return {
+        name: toolName,
+        summary: `AP Water & Basin (${wat.presetLabel}): ${wat.totalWaterSecuredTmc} TMCft secured · GW Stage ${wat.groundwaterStage2035Pct}% · Drought-Safe ${wat.droughtSafeCroppedAreaPct}% · Farm Income ₹${wat.avgFarmIncome2035LakhHa}L/ha · Agri GVA +₹${wat.agriGvaUplift2035Cr.toLocaleString('en-IN')} Cr/yr`,
+        data: {
+          preset: wat.preset,
+          presetLabel: wat.presetLabel,
+          basinSecurityStatus: wat.basinSecurityStatus,
+          totalWaterSecuredTmc: wat.totalWaterSecuredTmc,
+          microWaterSavedTmc: wat.microWaterSavedTmc,
+          groundwaterStage2025Pct: wat.groundwaterStage2025Pct,
+          groundwaterStage2035Pct: wat.groundwaterStage2035Pct,
+          droughtSafeCroppedAreaPct: wat.droughtSafeCroppedAreaPct,
+          avgFarmIncome2035LakhHa: wat.avgFarmIncome2035LakhHa,
+          farmIncomeGainPct: wat.farmIncomeGainPct,
+          agriGvaUplift2035Cr: wat.agriGvaUplift2035Cr,
+          basinSummary: wat.basinSummary,
+          focusDistrict: wat.focusDistrict,
+          top6BasinDistricts: wat.districts.slice(0, 6).map((d) => ({
+            districtName: d.districtName,
+            basin: d.basin,
+            waterSecuredTmc: d.waterSecuredTmc,
+            projected2035IrrigatedPct: d.projected2035IrrigatedPct,
+            groundwaterStagePct: d.groundwaterStagePct,
+            agriGvaUpliftCr: d.agriGvaUpliftCr,
+            flagshipCropCluster: d.flagshipCropCluster,
+          })),
+        },
+        citations: [
+          'DS-002: AP Directorate of Economics & Statistics (DES)',
+          'POL-FP-2024: AP Food Processing Policy 4.0 (2024–2029)',
         ],
       };
     }

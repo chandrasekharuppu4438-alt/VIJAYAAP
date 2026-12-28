@@ -1,0 +1,281 @@
+{
+  "snapshotVersion": "v6.0.0",
+  "generatedAt": "2026-12-27T15:34:26.276Z",
+  "platformVersion": "VIJAYAAP-Ch6-Enhancement-1.0",
+  "frozenReleasePreserved": true,
+  "datasets": [
+    {
+      "datasetId": "raw_ch6_gis_01",
+      "layer": "raw",
+      "relativePath": "ch6/data/raw/ap_districts_official.geojson",
+      "bytes": 29503742,
+      "sha256": "3de307cbd05a21a4ef0b0410a22eed6ba6ef2c31cc82b8ecfb22df0a18104b01",
+      "recordCount": 1,
+      "evidenceTier": "VERIFIED_LGD_ADMINISTRATIVE"
+    },
+    {
+      "datasetId": "raw_ch6_gis_02",
+      "layer": "raw",
+      "relativePath": "ch6/data/raw/datta07_ap_13_districts.geojson",
+      "bytes": 4983290,
+      "sha256": "58b85398f7ff994e36a30e10a2d02dde5366621f61e6c0041755a2251616afce",
+      "recordCount": 1,
+      "evidenceTier": "VERIFIED_LGD_ADMINISTRATIVE"
+    },
+    {
+      "datasetId": "raw_ch6_gis_03",
+      "layer": "raw",
+      "relativePath": "ch6/data/raw/datta07_ap_subdistricts_mandals.geojson",
+      "bytes": 22973339,
+      "sha256": "ae6f140a790582a1b0dbc28c566a81b1634d14ddd1e677949f809f5c7166528b",
+      "recordCount": 1,
+      "evidenceTier": "VERIFIED_LGD_ADMINISTRATIVE"
+    },
+    {
+      "datasetId": "raw_ch6_gis_04",
+      "layer": "raw",
+      "relativePath": "ch6/data/raw/datta07_ap_26_districts.geojson",
+      "bytes": 6890549,
+      "sha256": "28bbacc80d42607ad7d231554e6f35bf7586b28679cb7ce0e5be25ddf43f5cd4",
+      "recordCount": 1,
+      "evidenceTier": "VERIFIED_LGD_ADMINISTRATIVE"
+    },
+    {
+      "datasetId": "raw_ch6_lgd_01",
+      "layer": "raw",
+      "relativePath": "ch6/data/raw/lgd_districts_india.csv",
+      "bytes": 26161,
+      "sha256": "3adf79c6ad6037eb90ccb1f02c7a39d32e21d5f1368c913fdd975db2d53fc2d7",
+      "recordCount": 1,
+      "evidenceTier": "VERIFIED_LGD_ADMINISTRATIVE"
+    },
+    {
+      "datasetId": "raw_ch6_lgd_02",
+      "layer": "raw",
+      "relativePath": "ch6/data/raw/lgd_subdistricts_india.csv",
+      "bytes": 393946,
+      "sha256": "feb8e4ff481dc33edb1fae3830a63eb4a78c52106f25f69a3f0cc435ac822989",
+      "recordCount": 1,
+      "evidenceTier": "VERIFIED_LGD_ADMINISTRATIVE"
+    },
+    {
+      "datasetId": "raw_ch6_lgd_03",
+      "layer": "raw",
+      "relativePath": "ch6/data/raw/lgd_ap_26dist_villages.csv",
+      "bytes": 2209915,
+      "sha256": "085337699d6d29234d89ae96a522f11decea36998f1b5cba8899d0e8288e5163",
+      "recordCount": 1,
+      "evidenceTier": "VERIFIED_LGD_ADMINISTRATIVE"
+    },
+    {
+      "datasetId": "raw_ch6_hist_01",
+      "layer": "raw",
+      "relativePath": "ch6/data/raw/india_district_splits_1951_2024.csv",
+      "bytes": 44153,
+      "sha256": "802060a1ee5e8df40d99102eb3677262ef000520ac73d35e52b3245ffd8498fd",
+      "recordCount": 1,
+      "evidenceTier": "VERIFIED_LGD_ADMINISTRATIVE"
+    },
+    {
+      "datasetId": "raw_ch6_liv_01",
+      "layer": "raw",
+      "relativePath": "ch6/data/raw/dahd_ap_livestock_census_verified.json",
+      "bytes": 6302,
+      "sha256": "55c55f7de64cee4729fef68bf4316d31a7b4bcc82417350daf88194e344ac3b0",
+      "recordCount": 1,
+      "evidenceTier": "VERIFIED_OFFICIAL_13_DISTRICT"
+    },
+    {
+      "datasetId": "raw_ch6_fis_01",
+      "layer": "raw",
+      "relativePath": "ch6/data/raw/prs_ap_budget_2024_25.html",
+      "bytes": 332047,
+      "sha256": "9aaed49562819b7007987d82ee96beb2f6e8b83fdf27fba45bb917a308a5139c",
+      "recordCount": 1,
+      "evidenceTier": "VERIFIED_OFFICIAL_STATE"
+    },
+    {
+      "datasetId": "raw_ch6_fis_02",
+      "layer": "raw",
+      "relativePath": "ch6/data/raw/prs_ap_budget_2025_26.html",
+      "bytes": 80661,
+      "sha256": "c419ee73bd4a43abd6558ba86c34341ec90f91d5fd01046d181fa228369a802b",
+      "recordCount": 1,
+      "evidenceTier": "VERIFIED_OFFICIAL_STATE"
+    },
+    {
+      "datasetId": "raw_ch6_econ_01",
+      "layer": "raw",
+      "relativePath": "ch6/data/raw/wiki_ap_district_income_estimates.json",
+      "bytes": 3979,
+      "sha256": "20571126c2c1edc4ef4a1ea205ff67e6a274407acc50a4574675eff9365935ed",
+      "recordCount": 1,
+      "evidenceTier": "VERIFIED_OFFICIAL_DISTRICT"
+    },
+    {
+      "datasetId": "raw_ch6_econ_02",
+      "layer": "raw",
+      "relativePath": "ch6/data/raw/prs_ap_budget_2025_26.html",
+      "bytes": 80661,
+      "sha256": "c419ee73bd4a43abd6558ba86c34341ec90f91d5fd01046d181fa228369a802b",
+      "recordCount": 1,
+      "evidenceTier": "VERIFIED_LGD_ADMINISTRATIVE"
+    },
+    {
+      "datasetId": "ch6_ap_26_districts_dissolved",
+      "layer": "cleaned",
+      "relativePath": "ch6/data/cleaned/ap_26_districts_dissolved_epsg4326.geojson",
+      "bytes": 18366472,
+      "sha256": "7e809332f3dcde8c0315e3f4a968c6220b29cdb46ecc30075591255a5fb25e7c",
+      "recordCount": 26,
+      "evidenceTier": "VERIFIED_LGD_ADMINISTRATIVE"
+    },
+    {
+      "datasetId": "ch6_districts_26_master",
+      "layer": "cleaned",
+      "relativePath": "ch6/data/cleaned/districts_26_lgd_master.json",
+      "bytes": 14274,
+      "sha256": "066bec405123465d7551f2b95609ad13f7ccfe2156fd96c195fb2a824b0f4308",
+      "recordCount": 26,
+      "evidenceTier": "VERIFIED_LGD_ADMINISTRATIVE"
+    },
+    {
+      "datasetId": "ch6_historical_splits_ap",
+      "layer": "cleaned",
+      "relativePath": "ch6/data/cleaned/historical_ap_district_splits.json",
+      "bytes": 6446,
+      "sha256": "bc042dcb62ebc1b9bcfdc380943b3f6d5af24181831a74879fd5fe0672b2d55f",
+      "recordCount": 40,
+      "evidenceTier": "VERIFIED_LGD_ADMINISTRATIVE"
+    },
+    {
+      "datasetId": "ch6_livestock_13_census_2019",
+      "layer": "cleaned",
+      "relativePath": "ch6/data/cleaned/livestock_13_districts_2019.json",
+      "bytes": 5864,
+      "sha256": "daf03e28db167fe1a82dc460245cddcd4a58ea3d6792f20a398ee16cd1ed7f15",
+      "recordCount": 13,
+      "evidenceTier": "VERIFIED_OFFICIAL_13_DISTRICT"
+    },
+    {
+      "datasetId": "ch6_livestock_state_series_2007_2019",
+      "layer": "cleaned",
+      "relativePath": "ch6/data/cleaned/livestock_state_series_2007_2019.json",
+      "bytes": 1455,
+      "sha256": "c31f4452dd563e605932530540484bcac7f1379dde01ade4bce8e6d25578148e",
+      "recordCount": 3,
+      "evidenceTier": "VERIFIED_OFFICIAL_STATE"
+    },
+    {
+      "datasetId": "ch6_state_fiscal_headline",
+      "layer": "cleaned",
+      "relativePath": "ch6/data/cleaned/ap_state_fiscal_headline_2022_2026.json",
+      "bytes": 3818,
+      "sha256": "5bf1e52c9e3417313780f9034a92446092f4677c2504bd73c1beaccacb4a74f0",
+      "recordCount": 5,
+      "evidenceTier": "VERIFIED_OFFICIAL_STATE"
+    },
+    {
+      "datasetId": "ch6_state_revenue_heads",
+      "layer": "cleaned",
+      "relativePath": "ch6/data/cleaned/ap_state_revenue_heads_2022_2025.json",
+      "bytes": 3458,
+      "sha256": "16f15b0d4fe5d8e141fcd853446d073e748b5782e07f82fa37158224d3a33320",
+      "recordCount": 14,
+      "evidenceTier": "VERIFIED_OFFICIAL_STATE"
+    },
+    {
+      "datasetId": "ch6_state_sectoral_allocations",
+      "layer": "cleaned",
+      "relativePath": "ch6/data/cleaned/ap_state_sectoral_allocations_2022_2025.json",
+      "bytes": 3598,
+      "sha256": "98d2655748f2957433d955b9a86e58b6f6c93f7ce9b0ed15466d7d8af9efd0fb",
+      "recordCount": 10,
+      "evidenceTier": "VERIFIED_OFFICIAL_STATE"
+    },
+    {
+      "datasetId": "ch6_districts_26_gddp_2023_24",
+      "layer": "cleaned",
+      "relativePath": "ch6/data/cleaned/ap_26_districts_gddp_2023_24.json",
+      "bytes": 14402,
+      "sha256": "60d362032bbee20a6ea71edb641e4f2ff51e4f8e72c75ee8c282e40d3d7ab131",
+      "recordCount": 26,
+      "evidenceTier": "VERIFIED_OFFICIAL_DISTRICT"
+    },
+    {
+      "datasetId": "ch6_sectoral_domains_10_registry",
+      "layer": "cleaned",
+      "relativePath": "ch6/data/cleaned/sectoral_domains_10_coverage.json",
+      "bytes": 10559,
+      "sha256": "38324387e03782d22d2bc899c8f98c1017a1e8addc2a8a2b2a436a70cbd94d5e",
+      "recordCount": 10,
+      "evidenceTier": "VERIFIED_OFFICIAL_STATE"
+    },
+    {
+      "datasetId": "ch6_gis_validation_reports",
+      "layer": "derived",
+      "relativePath": "ch6/data/derived/gis_validation_reports.json",
+      "bytes": 20393,
+      "sha256": "6db9e4ae3f762c2ab287bf0bc14aaf734858b66696500bd0b24cf9e996e463f5",
+      "recordCount": 4,
+      "evidenceTier": "VERIFIED_LGD_ADMINISTRATIVE"
+    },
+    {
+      "datasetId": "ch6_mandal_crosswalk_lgd",
+      "layer": "derived",
+      "relativePath": "ch6/data/derived/mandal_crosswalk_lgd.json",
+      "bytes": 286628,
+      "sha256": "dd7816e42d5f01ea02fd99a2f251b3a86858ff792d5b8a5b65302474065018f6",
+      "recordCount": 688,
+      "evidenceTier": "VERIFIED_LGD_ADMINISTRATIVE"
+    },
+    {
+      "datasetId": "ch6_district_crosswalk_13_to_26",
+      "layer": "derived",
+      "relativePath": "ch6/data/derived/district_crosswalk_13_to_26.json",
+      "bytes": 13904,
+      "sha256": "278b7f7e0a6322afc35cfea1ad5c1e255543f679f380df7cf34497dbe620dedf",
+      "recordCount": 13,
+      "evidenceTier": "VERIFIED_LGD_ADMINISTRATIVE"
+    },
+    {
+      "datasetId": "ch6_livestock_26_harmonization",
+      "layer": "derived",
+      "relativePath": "ch6/data/derived/livestock_26_district_harmonization.json",
+      "bytes": 22076,
+      "sha256": "910e17ec7a3349a083cdd5e964e78be50840c7fba237efdc0302ca0735a9e94f",
+      "recordCount": 26,
+      "evidenceTier": "UNAVAILABLE_OFFICIAL_DATA"
+    },
+    {
+      "datasetId": "ch6_district_fiscal_availability",
+      "layer": "derived",
+      "relativePath": "ch6/data/derived/district_fiscal_availability.json",
+      "bytes": 11512,
+      "sha256": "22d4faab87c339c26f53e5665120c4321c42eaed1749c4cddd52b8019570fec5",
+      "recordCount": 26,
+      "evidenceTier": "UNAVAILABLE_OFFICIAL_DATA"
+    },
+    {
+      "datasetId": "ch6_advanced_economic_intelligence",
+      "layer": "model-ready",
+      "relativePath": "ch6/data/model-ready/advanced_economic_intelligence.json",
+      "bytes": 104718,
+      "sha256": "a70561b5644f0efb56c9eecf0c4af1f51e57aaab455dfeb6c70ad69002627f65",
+      "recordCount": 26,
+      "evidenceTier": "VERIFIED_OFFICIAL_DISTRICT"
+    },
+    {
+      "datasetId": "ch6_quality_scorecards",
+      "layer": "derived",
+      "relativePath": "ch6/data/derived/quality_scorecards.json",
+      "bytes": 6433,
+      "sha256": "cc43a7c2e341e440fa9bc170c10fe4006fa11efd1d7b0683a4ed545deb11f07c",
+      "recordCount": 7,
+      "evidenceTier": "VERIFIED_LGD_ADMINISTRATIVE"
+    }
+  ],
+  "overallQualityScore": 97.7,
+  "totalOfficialRecordsIngested": 173,
+  "externalDataGapsCount": 3
+}

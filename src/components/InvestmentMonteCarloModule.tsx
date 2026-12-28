@@ -23,6 +23,9 @@ import {
   runMonteCarloSimulation,
 } from '../utils/analytics';
 import { PortfolioFrontierPanel } from './PortfolioFrontierPanel';
+import { useDistrictSpatialContext } from '../hooks/useSpatialContext';
+import { SpatialContextStrip } from './gis/SpatialContextStrip';
+import { InvestmentGovernancePanel } from './investment/InvestmentGovernancePanel';
 
 interface InvestmentMonteCarloModuleProps {
   analytics: ComputedDistrictAnalytics[];
@@ -91,8 +94,16 @@ export const InvestmentMonteCarloModule: React.FC<InvestmentMonteCarloModuleProp
   const activeDistrictName =
     analytics.find((a) => a.district.id === projectInput.districtId)?.district.name ?? 'Andhra Pradesh';
 
+  const { context: spatialContext } = useDistrictSpatialContext(selectedDistrictId, analytics);
+
   return (
     <div className="space-y-6">
+      <SpatialContextStrip context={spatialContext} workspaceFocus="investment" />
+      <InvestmentGovernancePanel
+        analytics={analytics}
+        selectedDistrictId={selectedDistrictId}
+        projectInput={projectInput}
+      />
       {/* Header */}
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between border-b border-slate-200 dark:border-slate-800 pb-5">
         <div>

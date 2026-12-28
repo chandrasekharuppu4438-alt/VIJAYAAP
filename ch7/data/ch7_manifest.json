@@ -1,0 +1,13 @@
+{
+  "release": "VIJAYAAP-Chapter-7-Enhancement-1.0",
+  "generatedAt": "2026-12-27T16:03:09.151Z",
+  "sourceCh6Snapshot": "v6.0.0",
+  "allCh6RawChecksumsValid": true,
+  "bundleRelativePath": "ch7/data/ch7_prebuilt_bundle.json",
+  "bundleBytes": 662102,
+  "bundleSha256": "366d8e60da961db9de9b95934f66d20e9028db381e5d7b2c87bf43a981432ff8",
+  "districtsCovered": 26,
+  "districtSectorMatrixCells": 182,
+  "priorityCorridorsCount": 5,
+  "moduleBindingsCount": 11
+}

@@ -65,8 +65,8 @@ export const FirebaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           console.error('Profile hydration warning:', err);
           setProfile({
             uid: nextUser.uid,
-            displayName: nextUser.displayName || 'AP Analyst',
-            organization: 'AP Economic Intelligence Workspace',
+            displayName: nextUser.displayName || 'VIJAYAAP Analyst',
+            organization: 'VIJAYAAP — Andhra Pradesh Economic Intelligence Platform',
             role: isBootAdmin ? 'admin' : 'analyst',
           });
         }

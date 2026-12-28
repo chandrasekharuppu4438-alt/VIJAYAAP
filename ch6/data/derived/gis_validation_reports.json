@@ -1,0 +1,767 @@
+{
+  "ap26Dissolved": {
+    "datasetName": "Andhra Pradesh 26-District Official Boundaries (Dissolved EPSG:4326)",
+    "rawFilePath": "/app/applet/ch6/data/raw/ap_districts_official.geojson",
+    "sha256": "3de307cbd05a21a4ef0b0410a22eed6ba6ef2c31cc82b8ecfb22df0a18104b01",
+    "crsStatus": "RFC7946_WGS84_EPSG4326",
+    "rawFeatureCount": 39,
+    "dissolvedDistrictCount": 26,
+    "expectedDistrictCount": 26,
+    "coverageComplete": true,
+    "allRingsClosed": true,
+    "allCoordsWithinApBounds": true,
+    "allMinimumVerticesValid": true,
+    "zeroAreaFeatures": 0,
+    "totalVertices": 227136,
+    "totalComputedAreaSqKm": 163888.46,
+    "boundingBox": [
+      76.760012,
+      12.624011,
+      84.765077,
+      19.166914
+    ],
+    "topologyNotes": [
+      "Dissolved 2 raw polygon features into 1 MultiPolygon for Alluri Sitharama Raju (LGD 745).",
+      "Dissolved 2 raw polygon features into 1 MultiPolygon for Chittoor (LGD 503).",
+      "Dissolved 7 raw polygon features into 1 MultiPolygon for Eluru (LGD 748).",
+      "Dissolved 3 raw polygon features into 1 MultiPolygon for Krishna (LGD 510).",
+      "Dissolved 2 raw polygon features into 1 MultiPolygon for Parvathipuram Manyam (LGD 743).",
+      "Dissolved 3 raw polygon features into 1 MultiPolygon for Prakasam (LGD 517)."
+    ],
+    "districts": [
+      {
+        "districtId": "alluri-sitharama-raju",
+        "districtName": "Alluri Sitharama Raju",
+        "lgdDistrictCode": 745,
+        "sourceFeatureCount": 2,
+        "geometryType": "MultiPolygon",
+        "vertexCount": 12776,
+        "computedAreaSqKm": 12731.08,
+        "reportedAreaSqKm": 12685.43,
+        "centroidLngLat": [
+          82.27223,
+          17.8226
+        ],
+        "bbox": [
+          80.875813,
+          17.221944,
+          83.266194,
+          18.549798
+        ],
+        "ringClosed": true,
+        "coordsInApBounds": true,
+        "validMinimumVertices": true
+      },
+      {
+        "districtId": "anakapalli",
+        "districtName": "Anakapalli",
+        "lgdDistrictCode": 744,
+        "sourceFeatureCount": 1,
+        "geometryType": "Polygon",
+        "vertexCount": 6239,
+        "computedAreaSqKm": 4040.56,
+        "reportedAreaSqKm": 4027.91,
+        "centroidLngLat": [
+          82.74764,
+          17.67716
+        ],
+        "bbox": [
+          82.329074,
+          17.248511,
+          83.164587,
+          18.151334
+        ],
+        "ringClosed": true,
+        "coordsInApBounds": true,
+        "validMinimumVertices": true
+      },
+      {
+        "districtId": "ananthapuramu",
+        "districtName": "Ananthapuramu",
+        "lgdDistrictCode": 502,
+        "sourceFeatureCount": 1,
+        "geometryType": "Polygon",
+        "vertexCount": 7257,
+        "computedAreaSqKm": 10239.42,
+        "reportedAreaSqKm": 10232.55,
+        "centroidLngLat": [
+          77.52726,
+          14.74642
+        ],
+        "bbox": [
+          76.760012,
+          14.214153,
+          78.137788,
+          15.235302
+        ],
+        "ringClosed": true,
+        "coordsInApBounds": true,
+        "validMinimumVertices": true
+      },
+      {
+        "districtId": "annamayya",
+        "districtName": "Annamayya",
+        "lgdDistrictCode": 753,
+        "sourceFeatureCount": 1,
+        "geometryType": "Polygon",
+        "vertexCount": 10688,
+        "computedAreaSqKm": 8970.65,
+        "reportedAreaSqKm": 8942.79,
+        "centroidLngLat": [
+          78.84576,
+          13.96448
+        ],
+        "bbox": [
+          78.066063,
+          13.308108,
+          79.470986,
+          14.485993
+        ],
+        "ringClosed": true,
+        "coordsInApBounds": true,
+        "validMinimumVertices": true
+      },
+      {
+        "districtId": "bapatla",
+        "districtName": "Bapatla",
+        "lgdDistrictCode": 750,
+        "sourceFeatureCount": 1,
+        "geometryType": "Polygon",
+        "vertexCount": 5970,
+        "computedAreaSqKm": 3902.52,
+        "reportedAreaSqKm": 3886.43,
+        "centroidLngLat": [
+          80.3535,
+          15.89704
+        ],
+        "bbox": [
+          79.862706,
+          15.611207,
+          80.902731,
+          16.256589
+        ],
+        "ringClosed": true,
+        "coordsInApBounds": true,
+        "validMinimumVertices": true
+      },
+      {
+        "districtId": "chittoor",
+        "districtName": "Chittoor",
+        "lgdDistrictCode": 503,
+        "sourceFeatureCount": 2,
+        "geometryType": "MultiPolygon",
+        "vertexCount": 36332,
+        "computedAreaSqKm": 6755.73,
+        "reportedAreaSqKm": 6733.73,
+        "centroidLngLat": [
+          78.71851,
+          12.95252
+        ],
+        "bbox": [
+          78.199311,
+          12.624011,
+          79.794086,
+          13.782633
+        ],
+        "ringClosed": true,
+        "coordsInApBounds": true,
+        "validMinimumVertices": true
+      },
+      {
+        "districtId": "east-godavari",
+        "districtName": "East Godavari",
+        "lgdDistrictCode": 505,
+        "sourceFeatureCount": 1,
+        "geometryType": "Polygon",
+        "vertexCount": 8882,
+        "computedAreaSqKm": 2628.6,
+        "reportedAreaSqKm": 2618.18,
+        "centroidLngLat": [
+          81.73024,
+          17.02158
+        ],
+        "bbox": [
+          81.291303,
+          16.674184,
+          82.0933,
+          17.31794
+        ],
+        "ringClosed": true,
+        "coordsInApBounds": true,
+        "validMinimumVertices": true
+      },
+      {
+        "districtId": "eluru",
+        "districtName": "Eluru",
+        "lgdDistrictCode": 748,
+        "sourceFeatureCount": 7,
+        "geometryType": "MultiPolygon",
+        "vertexCount": 11437,
+        "computedAreaSqKm": 6733.23,
+        "reportedAreaSqKm": 6705.57,
+        "centroidLngLat": [
+          81.27644,
+          16.91122
+        ],
+        "bbox": [
+          80.685887,
+          16.37652,
+          81.679366,
+          17.730913
+        ],
+        "ringClosed": true,
+        "coordsInApBounds": true,
+        "validMinimumVertices": true
+      },
+      {
+        "districtId": "guntur",
+        "districtName": "Guntur",
+        "lgdDistrictCode": 506,
+        "sourceFeatureCount": 1,
+        "geometryType": "Polygon",
+        "vertexCount": 3192,
+        "computedAreaSqKm": 2426.08,
+        "reportedAreaSqKm": 2416.06,
+        "centroidLngLat": [
+          80.42704,
+          16.2473
+        ],
+        "bbox": [
+          80.121333,
+          15.980861,
+          80.803925,
+          16.591007
+        ],
+        "ringClosed": true,
+        "coordsInApBounds": true,
+        "validMinimumVertices": true
+      },
+      {
+        "districtId": "kakinada",
+        "districtName": "Kakinada",
+        "lgdDistrictCode": 746,
+        "sourceFeatureCount": 1,
+        "geometryType": "Polygon",
+        "vertexCount": 6927,
+        "computedAreaSqKm": 3423.19,
+        "reportedAreaSqKm": 3410.63,
+        "centroidLngLat": [
+          82.20144,
+          17.12885
+        ],
+        "bbox": [
+          81.903123,
+          16.672423,
+          82.604773,
+          17.534855
+        ],
+        "ringClosed": true,
+        "coordsInApBounds": true,
+        "validMinimumVertices": true
+      },
+      {
+        "districtId": "konaseema",
+        "districtName": "Dr. B.R. Ambedkar Konaseema",
+        "lgdDistrictCode": 747,
+        "sourceFeatureCount": 1,
+        "geometryType": "Polygon",
+        "vertexCount": 6337,
+        "computedAreaSqKm": 2254.65,
+        "reportedAreaSqKm": 2245.87,
+        "centroidLngLat": [
+          81.99899,
+          16.67408
+        ],
+        "bbox": [
+          81.696525,
+          16.311862,
+          82.354806,
+          16.981036
+        ],
+        "ringClosed": true,
+        "coordsInApBounds": true,
+        "validMinimumVertices": true
+      },
+      {
+        "districtId": "krishna",
+        "districtName": "Krishna",
+        "lgdDistrictCode": 510,
+        "sourceFeatureCount": 3,
+        "geometryType": "MultiPolygon",
+        "vertexCount": 5968,
+        "computedAreaSqKm": 3825.24,
+        "reportedAreaSqKm": 3809.12,
+        "centroidLngLat": [
+          81.03339,
+          16.3381
+        ],
+        "bbox": [
+          80.65259,
+          15.706593,
+          81.55878,
+          16.762286
+        ],
+        "ringClosed": true,
+        "coordsInApBounds": true,
+        "validMinimumVertices": true
+      },
+      {
+        "districtId": "kurnool",
+        "districtName": "Kurnool",
+        "lgdDistrictCode": 511,
+        "sourceFeatureCount": 1,
+        "geometryType": "Polygon",
+        "vertexCount": 5191,
+        "computedAreaSqKm": 7924.12,
+        "reportedAreaSqKm": 7917.21,
+        "centroidLngLat": [
+          77.69759,
+          15.54477
+        ],
+        "bbox": [
+          76.972096,
+          15.131535,
+          78.268382,
+          15.965033
+        ],
+        "ringClosed": true,
+        "coordsInApBounds": true,
+        "validMinimumVertices": true
+      },
+      {
+        "districtId": "nandyal",
+        "districtName": "Nandyal",
+        "lgdDistrictCode": 755,
+        "sourceFeatureCount": 1,
+        "geometryType": "Polygon",
+        "vertexCount": 5887,
+        "computedAreaSqKm": 9785.86,
+        "reportedAreaSqKm": 9762.99,
+        "centroidLngLat": [
+          78.21212,
+          15.41431
+        ],
+        "bbox": [
+          77.648477,
+          14.902187,
+          78.929144,
+          16.149218
+        ],
+        "ringClosed": true,
+        "coordsInApBounds": true,
+        "validMinimumVertices": true
+      },
+      {
+        "districtId": "nellore",
+        "districtName": "Sri Potti Sriramulu Nellore",
+        "lgdDistrictCode": 515,
+        "sourceFeatureCount": 1,
+        "geometryType": "Polygon",
+        "vertexCount": 10988,
+        "computedAreaSqKm": 10445.42,
+        "reportedAreaSqKm": 10404.73,
+        "centroidLngLat": [
+          79.58593,
+          14.73536
+        ],
+        "bbox": [
+          79.080993,
+          14.107121,
+          80.194889,
+          15.331644
+        ],
+        "ringClosed": true,
+        "coordsInApBounds": true,
+        "validMinimumVertices": true
+      },
+      {
+        "districtId": "ntr",
+        "districtName": "NTR",
+        "lgdDistrictCode": 749,
+        "sourceFeatureCount": 1,
+        "geometryType": "Polygon",
+        "vertexCount": 3903,
+        "computedAreaSqKm": 3306.02,
+        "reportedAreaSqKm": 3292.6,
+        "centroidLngLat": [
+          80.4767,
+          16.83119
+        ],
+        "bbox": [
+          80.002229,
+          16.479995,
+          80.853496,
+          17.153244
+        ],
+        "ringClosed": true,
+        "coordsInApBounds": true,
+        "validMinimumVertices": true
+      },
+      {
+        "districtId": "palnadu",
+        "districtName": "Palnadu",
+        "lgdDistrictCode": 751,
+        "sourceFeatureCount": 1,
+        "geometryType": "Polygon",
+        "vertexCount": 4974,
+        "computedAreaSqKm": 7319.97,
+        "reportedAreaSqKm": 7292.24,
+        "centroidLngLat": [
+          79.94044,
+          16.30003
+        ],
+        "bbox": [
+          79.207689,
+          15.823351,
+          80.429297,
+          16.824094
+        ],
+        "ringClosed": true,
+        "coordsInApBounds": true,
+        "validMinimumVertices": true
+      },
+      {
+        "districtId": "parvathipuram-manyam",
+        "districtName": "Parvathipuram Manyam",
+        "lgdDistrictCode": 743,
+        "sourceFeatureCount": 2,
+        "geometryType": "MultiPolygon",
+        "vertexCount": 10359,
+        "computedAreaSqKm": 3645,
+        "reportedAreaSqKm": 3637.04,
+        "centroidLngLat": [
+          83.51996,
+          18.71768
+        ],
+        "bbox": [
+          82.999572,
+          18.3402,
+          83.915009,
+          19.162674
+        ],
+        "ringClosed": true,
+        "coordsInApBounds": true,
+        "validMinimumVertices": true
+      },
+      {
+        "districtId": "prakasam",
+        "districtName": "Prakasam",
+        "lgdDistrictCode": 517,
+        "sourceFeatureCount": 3,
+        "geometryType": "MultiPolygon",
+        "vertexCount": 9081,
+        "computedAreaSqKm": 14301.77,
+        "reportedAreaSqKm": 14251.26,
+        "centroidLngLat": [
+          79.63276,
+          15.42672
+        ],
+        "bbox": [
+          78.736342,
+          15.022236,
+          80.273395,
+          16.30703
+        ],
+        "ringClosed": true,
+        "coordsInApBounds": true,
+        "validMinimumVertices": true
+      },
+      {
+        "districtId": "sri-sathya-sai",
+        "districtName": "Sri Sathya Sai",
+        "lgdDistrictCode": 754,
+        "sourceFeatureCount": 1,
+        "geometryType": "Polygon",
+        "vertexCount": 9539,
+        "computedAreaSqKm": 8980.73,
+        "reportedAreaSqKm": 8967.96,
+        "centroidLngLat": [
+          77.70263,
+          14.11853
+        ],
+        "bbox": [
+          76.888594,
+          13.682641,
+          78.470067,
+          14.654384
+        ],
+        "ringClosed": true,
+        "coordsInApBounds": true,
+        "validMinimumVertices": true
+      },
+      {
+        "districtId": "srikakulam",
+        "districtName": "Srikakulam",
+        "lgdDistrictCode": 519,
+        "sourceFeatureCount": 1,
+        "geometryType": "Polygon",
+        "vertexCount": 9560,
+        "computedAreaSqKm": 4477.69,
+        "reportedAreaSqKm": 4472.19,
+        "centroidLngLat": [
+          84.00971,
+          18.58538
+        ],
+        "bbox": [
+          83.585017,
+          18.078291,
+          84.765077,
+          19.166914
+        ],
+        "ringClosed": true,
+        "coordsInApBounds": true,
+        "validMinimumVertices": true
+      },
+      {
+        "districtId": "tirupati",
+        "districtName": "Tirupati",
+        "lgdDistrictCode": 752,
+        "sourceFeatureCount": 1,
+        "geometryType": "Polygon",
+        "vertexCount": 9465,
+        "computedAreaSqKm": 8478.67,
+        "reportedAreaSqKm": 8444.67,
+        "centroidLngLat": [
+          79.57212,
+          13.80582
+        ],
+        "bbox": [
+          78.95125,
+          13.293523,
+          80.26868,
+          14.266682
+        ],
+        "ringClosed": true,
+        "coordsInApBounds": true,
+        "validMinimumVertices": true
+      },
+      {
+        "districtId": "visakhapatnam",
+        "districtName": "Visakhapatnam",
+        "lgdDistrictCode": 520,
+        "sourceFeatureCount": 1,
+        "geometryType": "Polygon",
+        "vertexCount": 2858,
+        "computedAreaSqKm": 994.83,
+        "reportedAreaSqKm": 992.27,
+        "centroidLngLat": [
+          83.30285,
+          17.8152
+        ],
+        "bbox": [
+          83.112097,
+          17.546685,
+          83.524992,
+          18.065785
+        ],
+        "ringClosed": true,
+        "coordsInApBounds": true,
+        "validMinimumVertices": true
+      },
+      {
+        "districtId": "vizianagaram",
+        "districtName": "Vizianagaram",
+        "lgdDistrictCode": 521,
+        "sourceFeatureCount": 1,
+        "geometryType": "Polygon",
+        "vertexCount": 9155,
+        "computedAreaSqKm": 3885.16,
+        "reportedAreaSqKm": 3876.07,
+        "centroidLngLat": [
+          83.47087,
+          18.33435
+        ],
+        "bbox": [
+          83.007544,
+          17.838481,
+          83.834295,
+          18.711801
+        ],
+        "ringClosed": true,
+        "coordsInApBounds": true,
+        "validMinimumVertices": true
+      },
+      {
+        "districtId": "west-godavari",
+        "districtName": "West Godavari",
+        "lgdDistrictCode": 523,
+        "sourceFeatureCount": 1,
+        "geometryType": "Polygon",
+        "vertexCount": 5207,
+        "computedAreaSqKm": 2150.25,
+        "reportedAreaSqKm": 2141.48,
+        "centroidLngLat": [
+          81.54683,
+          16.68495
+        ],
+        "bbox": [
+          81.326405,
+          16.316884,
+          81.858801,
+          16.972373
+        ],
+        "ringClosed": true,
+        "coordsInApBounds": true,
+        "validMinimumVertices": true
+      },
+      {
+        "districtId": "ysr-kadapa",
+        "districtName": "YSR Kadapa",
+        "lgdDistrictCode": 504,
+        "sourceFeatureCount": 1,
+        "geometryType": "Polygon",
+        "vertexCount": 8964,
+        "computedAreaSqKm": 10262.02,
+        "reportedAreaSqKm": 10233.13,
+        "centroidLngLat": [
+          78.75631,
+          14.61143
+        ],
+        "bbox": [
+          77.944081,
+          14.114714,
+          79.314083,
+          15.229537
+        ],
+        "ringClosed": true,
+        "coordsInApBounds": true,
+        "validMinimumVertices": true
+      }
+    ]
+  },
+  "ap13Historical": {
+    "datasetName": "Andhra Pradesh Historical 13-District Boundaries (EPSG:4326)",
+    "rawFilePath": "/app/applet/ch6/data/raw/datta07_ap_13_districts.geojson",
+    "sha256": "58b85398f7ff994e36a30e10a2d02dde5366621f61e6c0041755a2251616afce",
+    "crsStatus": "EXPLICIT_EPSG4326",
+    "rawFeatureCount": 13,
+    "dissolvedDistrictCount": 13,
+    "expectedDistrictCount": 13,
+    "coverageComplete": true,
+    "allRingsClosed": true,
+    "allCoordsWithinApBounds": true,
+    "allMinimumVerticesValid": true,
+    "zeroAreaFeatures": 0,
+    "totalVertices": 125169,
+    "totalComputedAreaSqKm": 163724.95,
+    "boundingBox": [
+      76.760595,
+      12.624058,
+      84.764742,
+      19.167817
+    ],
+    "topologyNotes": [
+      "Feature count matches expected 13 administrative units."
+    ],
+    "sampleNames": [
+      "Srikakulam",
+      "Vizianagaram",
+      "Visakhapatnam",
+      "Krishna",
+      "Guntur",
+      "East Godavari",
+      "Prakasam",
+      "Kurnool",
+      "Anantapur",
+      "Sri Potti Sriramulu Nell*",
+      "West Godavari",
+      "Y.S.R.",
+      "Chittoor"
+    ]
+  },
+  "ap670Subdistricts": {
+    "datasetName": "Andhra Pradesh Historical Sub-District / Mandal Polygons (670 Open Polygons)",
+    "rawFilePath": "/app/applet/ch6/data/raw/datta07_ap_subdistricts_mandals.geojson",
+    "sha256": "ae6f140a790582a1b0dbc28c566a81b1634d14ddd1e677949f809f5c7166528b",
+    "crsStatus": "EXPLICIT_EPSG4326",
+    "rawFeatureCount": 670,
+    "dissolvedDistrictCount": 670,
+    "expectedDistrictCount": 679,
+    "coverageComplete": false,
+    "allRingsClosed": true,
+    "allCoordsWithinApBounds": true,
+    "allMinimumVerticesValid": true,
+    "zeroAreaFeatures": 0,
+    "totalVertices": 571703,
+    "totalComputedAreaSqKm": 163725.88,
+    "boundingBox": [
+      76.7606,
+      12.624058,
+      84.764742,
+      19.167817
+    ],
+    "topologyNotes": [
+      "Feature count (670) differs from reference count (679); difference preserved transparently without geometry fabrication."
+    ],
+    "sampleNames": [
+      "Veeraghattam",
+      "Seethampeta",
+      "Bhamini",
+      "Kothuru",
+      "Pathapatnam",
+      "Meliaputti",
+      "Palasa",
+      "Mandasa",
+      "Kanchili",
+      "Ichchapuram",
+      "Kaviti",
+      "Sompeta",
+      "Vajrapukothuru",
+      "Nandigam",
+      "Hiramandalam"
+    ]
+  },
+  "ap28Post2025Evolution": {
+    "datasetName": "Andhra Pradesh Post-2025 28-District Evolution Layer (EPSG:4326)",
+    "rawFilePath": "/app/applet/ch6/data/raw/datta07_ap_26_districts.geojson",
+    "sha256": "28bbacc80d42607ad7d231554e6f35bf7586b28679cb7ce0e5be25ddf43f5cd4",
+    "crsStatus": "EXPLICIT_EPSG4326",
+    "rawFeatureCount": 28,
+    "dissolvedDistrictCount": 28,
+    "expectedDistrictCount": 28,
+    "coverageComplete": true,
+    "allRingsClosed": true,
+    "allCoordsWithinApBounds": true,
+    "allMinimumVerticesValid": true,
+    "zeroAreaFeatures": 0,
+    "totalVertices": 173019,
+    "totalComputedAreaSqKm": 163776.77,
+    "boundingBox": [
+      76.760604,
+      12.623726,
+      84.764646,
+      19.165658
+    ],
+    "topologyNotes": [
+      "Feature count matches expected 28 administrative units."
+    ],
+    "sampleNames": [
+      "Alluri Sitharama Raju",
+      "Anakapalli",
+      "Ananthapuramu",
+      "Annamayya",
+      "Bapatla",
+      "Chittoor",
+      "Dr.B.R. Ambedkar Konaseema",
+      "East Godavari",
+      "Eluru",
+      "Guntur",
+      "Kakinada",
+      "Krishna",
+      "Kurnool",
+      "Markapuram",
+      "Nandyal"
+    ]
+  },
+  "post2025EvolutionSummary": {
+    "markapuramLgd790Mandals": 21,
+    "polavaramLgd791Mandals": 12,
+    "totalPost2025Mandals": 688,
+    "totalPost2025Villages": 17954,
+    "totalPre2022LgdMandals": 678,
+    "totalHistoricalMandalPolygons": 670,
+    "exactLgdCodeMatches": 677,
+    "normalizedNameMatches": 0,
+    "unmatchedNewOrUrbanMandals": 11
+  }
+}

@@ -1,0 +1,368 @@
+[
+  {
+    "oldDistrict13LgdCode": 519,
+    "oldDistrict13Name": "Srikakulam",
+    "pre2022LgdMandalCount": 38,
+    "matchedTo26Count": 38,
+    "unmatchedCount": 0,
+    "splitCardinality": "1:3",
+    "successorDistribution": [
+      {
+        "newDistrict26Name": "Srikakulam",
+        "newDistrict26LgdCode": 519,
+        "mandalsMapped": 30,
+        "mandalSharePct": 78.95
+      },
+      {
+        "newDistrict26Name": "Parvathipuram Manyam",
+        "newDistrict26LgdCode": 743,
+        "mandalsMapped": 4,
+        "mandalSharePct": 10.53
+      },
+      {
+        "newDistrict26Name": "Vizianagaram",
+        "newDistrict26LgdCode": 521,
+        "mandalsMapped": 4,
+        "mandalSharePct": 10.53
+      }
+    ],
+    "safeForProportionalDisaggregation": false,
+    "crosswalkRationale": "Mapped via exact LGD sub-district code join (38/38 pre-2022 mandals). Because economic output, population, and livestock density vary sharply across urban, deltaic, coastal, and agency/tribal mandals, mandal count shares MUST NOT be used to proportionally disaggregate historical 13-district totals into 26-district observations."
+  },
+  {
+    "oldDistrict13LgdCode": 521,
+    "oldDistrict13Name": "Vizianagaram",
+    "pre2022LgdMandalCount": 34,
+    "matchedTo26Count": 34,
+    "unmatchedCount": 0,
+    "splitCardinality": "1:2",
+    "successorDistribution": [
+      {
+        "newDistrict26Name": "Vizianagaram",
+        "newDistrict26LgdCode": 521,
+        "mandalsMapped": 23,
+        "mandalSharePct": 67.65
+      },
+      {
+        "newDistrict26Name": "Parvathipuram Manyam",
+        "newDistrict26LgdCode": 743,
+        "mandalsMapped": 11,
+        "mandalSharePct": 32.35
+      }
+    ],
+    "safeForProportionalDisaggregation": false,
+    "crosswalkRationale": "Mapped via exact LGD sub-district code join (34/34 pre-2022 mandals). Because economic output, population, and livestock density vary sharply across urban, deltaic, coastal, and agency/tribal mandals, mandal count shares MUST NOT be used to proportionally disaggregate historical 13-district totals into 26-district observations."
+  },
+  {
+    "oldDistrict13LgdCode": 520,
+    "oldDistrict13Name": "Visakhapatnam",
+    "pre2022LgdMandalCount": 47,
+    "matchedTo26Count": 46,
+    "unmatchedCount": 1,
+    "splitCardinality": "1:3",
+    "successorDistribution": [
+      {
+        "newDistrict26Name": "Anakapalli",
+        "newDistrict26LgdCode": 744,
+        "mandalsMapped": 24,
+        "mandalSharePct": 52.17
+      },
+      {
+        "newDistrict26Name": "Alluri Sitharama Raju",
+        "newDistrict26LgdCode": 745,
+        "mandalsMapped": 11,
+        "mandalSharePct": 23.91
+      },
+      {
+        "newDistrict26Name": "Visakhapatnam",
+        "newDistrict26LgdCode": 520,
+        "mandalsMapped": 11,
+        "mandalSharePct": 23.91
+      }
+    ],
+    "safeForProportionalDisaggregation": false,
+    "crosswalkRationale": "Mapped via exact LGD sub-district code join (46/47 pre-2022 mandals). Because economic output, population, and livestock density vary sharply across urban, deltaic, coastal, and agency/tribal mandals, mandal count shares MUST NOT be used to proportionally disaggregate historical 13-district totals into 26-district observations."
+  },
+  {
+    "oldDistrict13LgdCode": 505,
+    "oldDistrict13Name": "East Godavari",
+    "pre2022LgdMandalCount": 64,
+    "matchedTo26Count": 64,
+    "unmatchedCount": 0,
+    "splitCardinality": "1:4",
+    "successorDistribution": [
+      {
+        "newDistrict26Name": "Kakinada",
+        "newDistrict26LgdCode": 746,
+        "mandalsMapped": 21,
+        "mandalSharePct": 32.81
+      },
+      {
+        "newDistrict26Name": "Dr. B.R. Ambedkar Konaseema",
+        "newDistrict26LgdCode": 747,
+        "mandalsMapped": 19,
+        "mandalSharePct": 29.69
+      },
+      {
+        "newDistrict26Name": "East Godavari",
+        "newDistrict26LgdCode": 505,
+        "mandalsMapped": 13,
+        "mandalSharePct": 20.31
+      },
+      {
+        "newDistrict26Name": "Alluri Sitharama Raju",
+        "newDistrict26LgdCode": 745,
+        "mandalsMapped": 11,
+        "mandalSharePct": 17.19
+      }
+    ],
+    "safeForProportionalDisaggregation": false,
+    "crosswalkRationale": "Mapped via exact LGD sub-district code join (64/64 pre-2022 mandals). Because economic output, population, and livestock density vary sharply across urban, deltaic, coastal, and agency/tribal mandals, mandal count shares MUST NOT be used to proportionally disaggregate historical 13-district totals into 26-district observations."
+  },
+  {
+    "oldDistrict13LgdCode": 523,
+    "oldDistrict13Name": "West Godavari",
+    "pre2022LgdMandalCount": 48,
+    "matchedTo26Count": 48,
+    "unmatchedCount": 0,
+    "splitCardinality": "1:3",
+    "successorDistribution": [
+      {
+        "newDistrict26Name": "West Godavari",
+        "newDistrict26LgdCode": 523,
+        "mandalsMapped": 20,
+        "mandalSharePct": 41.67
+      },
+      {
+        "newDistrict26Name": "Eluru",
+        "newDistrict26LgdCode": 748,
+        "mandalsMapped": 19,
+        "mandalSharePct": 39.58
+      },
+      {
+        "newDistrict26Name": "East Godavari",
+        "newDistrict26LgdCode": 505,
+        "mandalsMapped": 9,
+        "mandalSharePct": 18.75
+      }
+    ],
+    "safeForProportionalDisaggregation": false,
+    "crosswalkRationale": "Mapped via exact LGD sub-district code join (48/48 pre-2022 mandals). Because economic output, population, and livestock density vary sharply across urban, deltaic, coastal, and agency/tribal mandals, mandal count shares MUST NOT be used to proportionally disaggregate historical 13-district totals into 26-district observations."
+  },
+  {
+    "oldDistrict13LgdCode": 510,
+    "oldDistrict13Name": "Krishna",
+    "pre2022LgdMandalCount": 53,
+    "matchedTo26Count": 53,
+    "unmatchedCount": 0,
+    "splitCardinality": "1:3",
+    "successorDistribution": [
+      {
+        "newDistrict26Name": "Krishna",
+        "newDistrict26LgdCode": 510,
+        "mandalsMapped": 25,
+        "mandalSharePct": 47.17
+      },
+      {
+        "newDistrict26Name": "NTR",
+        "newDistrict26LgdCode": 749,
+        "mandalsMapped": 20,
+        "mandalSharePct": 37.74
+      },
+      {
+        "newDistrict26Name": "Eluru",
+        "newDistrict26LgdCode": 748,
+        "mandalsMapped": 8,
+        "mandalSharePct": 15.09
+      }
+    ],
+    "safeForProportionalDisaggregation": false,
+    "crosswalkRationale": "Mapped via exact LGD sub-district code join (53/53 pre-2022 mandals). Because economic output, population, and livestock density vary sharply across urban, deltaic, coastal, and agency/tribal mandals, mandal count shares MUST NOT be used to proportionally disaggregate historical 13-district totals into 26-district observations."
+  },
+  {
+    "oldDistrict13LgdCode": 506,
+    "oldDistrict13Name": "Guntur",
+    "pre2022LgdMandalCount": 58,
+    "matchedTo26Count": 58,
+    "unmatchedCount": 0,
+    "splitCardinality": "1:3",
+    "successorDistribution": [
+      {
+        "newDistrict26Name": "Palnadu",
+        "newDistrict26LgdCode": 751,
+        "mandalsMapped": 28,
+        "mandalSharePct": 48.28
+      },
+      {
+        "newDistrict26Name": "Guntur",
+        "newDistrict26LgdCode": 506,
+        "mandalsMapped": 18,
+        "mandalSharePct": 31.03
+      },
+      {
+        "newDistrict26Name": "Bapatla",
+        "newDistrict26LgdCode": 750,
+        "mandalsMapped": 12,
+        "mandalSharePct": 20.69
+      }
+    ],
+    "safeForProportionalDisaggregation": false,
+    "crosswalkRationale": "Mapped via exact LGD sub-district code join (58/58 pre-2022 mandals). Because economic output, population, and livestock density vary sharply across urban, deltaic, coastal, and agency/tribal mandals, mandal count shares MUST NOT be used to proportionally disaggregate historical 13-district totals into 26-district observations."
+  },
+  {
+    "oldDistrict13LgdCode": 517,
+    "oldDistrict13Name": "Prakasam",
+    "pre2022LgdMandalCount": 56,
+    "matchedTo26Count": 56,
+    "unmatchedCount": 0,
+    "splitCardinality": "1:2",
+    "successorDistribution": [
+      {
+        "newDistrict26Name": "Prakasam",
+        "newDistrict26LgdCode": 517,
+        "mandalsMapped": 48,
+        "mandalSharePct": 85.71
+      },
+      {
+        "newDistrict26Name": "Bapatla",
+        "newDistrict26LgdCode": 750,
+        "mandalsMapped": 8,
+        "mandalSharePct": 14.29
+      }
+    ],
+    "safeForProportionalDisaggregation": false,
+    "crosswalkRationale": "Mapped via exact LGD sub-district code join (56/56 pre-2022 mandals). Because economic output, population, and livestock density vary sharply across urban, deltaic, coastal, and agency/tribal mandals, mandal count shares MUST NOT be used to proportionally disaggregate historical 13-district totals into 26-district observations."
+  },
+  {
+    "oldDistrict13LgdCode": 515,
+    "oldDistrict13Name": "SPSR Nellore",
+    "pre2022LgdMandalCount": 46,
+    "matchedTo26Count": 46,
+    "unmatchedCount": 0,
+    "splitCardinality": "1:2",
+    "successorDistribution": [
+      {
+        "newDistrict26Name": "Sri Potti Sriramulu Nellore",
+        "newDistrict26LgdCode": 515,
+        "mandalsMapped": 35,
+        "mandalSharePct": 76.09
+      },
+      {
+        "newDistrict26Name": "Tirupati",
+        "newDistrict26LgdCode": 752,
+        "mandalsMapped": 11,
+        "mandalSharePct": 23.91
+      }
+    ],
+    "safeForProportionalDisaggregation": false,
+    "crosswalkRationale": "Mapped via exact LGD sub-district code join (46/46 pre-2022 mandals). Because economic output, population, and livestock density vary sharply across urban, deltaic, coastal, and agency/tribal mandals, mandal count shares MUST NOT be used to proportionally disaggregate historical 13-district totals into 26-district observations."
+  },
+  {
+    "oldDistrict13LgdCode": 511,
+    "oldDistrict13Name": "Kurnool",
+    "pre2022LgdMandalCount": 54,
+    "matchedTo26Count": 54,
+    "unmatchedCount": 0,
+    "splitCardinality": "1:2",
+    "successorDistribution": [
+      {
+        "newDistrict26Name": "Nandyal",
+        "newDistrict26LgdCode": 755,
+        "mandalsMapped": 29,
+        "mandalSharePct": 53.7
+      },
+      {
+        "newDistrict26Name": "Kurnool",
+        "newDistrict26LgdCode": 511,
+        "mandalsMapped": 25,
+        "mandalSharePct": 46.3
+      }
+    ],
+    "safeForProportionalDisaggregation": false,
+    "crosswalkRationale": "Mapped via exact LGD sub-district code join (54/54 pre-2022 mandals). Because economic output, population, and livestock density vary sharply across urban, deltaic, coastal, and agency/tribal mandals, mandal count shares MUST NOT be used to proportionally disaggregate historical 13-district totals into 26-district observations."
+  },
+  {
+    "oldDistrict13LgdCode": 502,
+    "oldDistrict13Name": "Ananthapuramu",
+    "pre2022LgdMandalCount": 63,
+    "matchedTo26Count": 63,
+    "unmatchedCount": 0,
+    "splitCardinality": "1:2",
+    "successorDistribution": [
+      {
+        "newDistrict26Name": "Sri Sathya Sai",
+        "newDistrict26LgdCode": 754,
+        "mandalsMapped": 32,
+        "mandalSharePct": 50.79
+      },
+      {
+        "newDistrict26Name": "Ananthapuramu",
+        "newDistrict26LgdCode": 502,
+        "mandalsMapped": 31,
+        "mandalSharePct": 49.21
+      }
+    ],
+    "safeForProportionalDisaggregation": false,
+    "crosswalkRationale": "Mapped via exact LGD sub-district code join (63/63 pre-2022 mandals). Because economic output, population, and livestock density vary sharply across urban, deltaic, coastal, and agency/tribal mandals, mandal count shares MUST NOT be used to proportionally disaggregate historical 13-district totals into 26-district observations."
+  },
+  {
+    "oldDistrict13LgdCode": 504,
+    "oldDistrict13Name": "Y.S.R. Kadapa",
+    "pre2022LgdMandalCount": 51,
+    "matchedTo26Count": 51,
+    "unmatchedCount": 0,
+    "splitCardinality": "1:3",
+    "successorDistribution": [
+      {
+        "newDistrict26Name": "YSR Kadapa",
+        "newDistrict26LgdCode": 504,
+        "mandalsMapped": 40,
+        "mandalSharePct": 78.43
+      },
+      {
+        "newDistrict26Name": "Annamayya",
+        "newDistrict26LgdCode": 753,
+        "mandalsMapped": 6,
+        "mandalSharePct": 11.76
+      },
+      {
+        "newDistrict26Name": "Tirupati",
+        "newDistrict26LgdCode": 752,
+        "mandalsMapped": 5,
+        "mandalSharePct": 9.8
+      }
+    ],
+    "safeForProportionalDisaggregation": false,
+    "crosswalkRationale": "Mapped via exact LGD sub-district code join (51/51 pre-2022 mandals). Because economic output, population, and livestock density vary sharply across urban, deltaic, coastal, and agency/tribal mandals, mandal count shares MUST NOT be used to proportionally disaggregate historical 13-district totals into 26-district observations."
+  },
+  {
+    "oldDistrict13LgdCode": 503,
+    "oldDistrict13Name": "Chittoor",
+    "pre2022LgdMandalCount": 66,
+    "matchedTo26Count": 66,
+    "unmatchedCount": 0,
+    "splitCardinality": "1:3",
+    "successorDistribution": [
+      {
+        "newDistrict26Name": "Chittoor",
+        "newDistrict26LgdCode": 503,
+        "mandalsMapped": 27,
+        "mandalSharePct": 40.91
+      },
+      {
+        "newDistrict26Name": "Tirupati",
+        "newDistrict26LgdCode": 752,
+        "mandalsMapped": 20,
+        "mandalSharePct": 30.3
+      },
+      {
+        "newDistrict26Name": "Annamayya",
+        "newDistrict26LgdCode": 753,
+        "mandalsMapped": 19,
+        "mandalSharePct": 28.79
+      }
+    ],
+    "safeForProportionalDisaggregation": false,
+    "crosswalkRationale": "Mapped via exact LGD sub-district code join (66/66 pre-2022 mandals). Because economic output, population, and livestock density vary sharply across urban, deltaic, coastal, and agency/tribal mandals, mandal count shares MUST NOT be used to proportionally disaggregate historical 13-district totals into 26-district observations."
+  }
+]

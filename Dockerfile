@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-# Multi-stage production Dockerfile for AP Economic Intelligence AI
+# Multi-stage production Dockerfile for VIJAYAAP — Andhra Pradesh Economic Intelligence Platform
 # Architecture: React 19 + Vite 8 + Express 4 + Firebase Firestore/Auth (Zero PostgreSQL)
 
 FROM node:22-alpine AS builder
@@ -32,6 +32,6 @@ USER node
 EXPOSE 3000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
-  CMD wget -qO- http://127.0.0.1:3000/api/v1/health || exit 1
+  CMD wget -qO- http://127.0.0.1:3000/api/v1/ready || exit 1
 
 CMD ["npx", "tsx", "server.ts"]

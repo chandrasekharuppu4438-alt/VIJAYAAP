@@ -1,0 +1,102 @@
+[
+  {
+    "sector": "Welfare of SC, ST, OBC, and Minorities",
+    "actuals2022_23Cr": 22531,
+    "be2023_24Cr": 50992,
+    "re2023_24Cr": 36185,
+    "be2024_25Cr": 47277,
+    "pctChangeReToBe": 31,
+    "keySchemeProvisions": "Rs 4,407 crore has been allocated towards NTR Bharosa Pension Scheme",
+    "sourceFile": "ch6/data/raw/prs_ap_budget_2024_25.html"
+  },
+  {
+    "sector": "Education, Sports, Arts, and Culture",
+    "actuals2022_23Cr": 26158,
+    "be2023_24Cr": 32658,
+    "re2023_24Cr": 31400,
+    "be2024_25Cr": 33111,
+    "pctChangeReToBe": 5,
+    "keySchemeProvisions": "Rs 3,507 crore has been allocated towards the Samagra Shiksha Abhiyan",
+    "sourceFile": "ch6/data/raw/prs_ap_budget_2024_25.html"
+  },
+  {
+    "sector": "Health and Family Welfare",
+    "actuals2022_23Cr": 11488,
+    "be2023_24Cr": 16207,
+    "re2023_24Cr": 15106,
+    "be2024_25Cr": 18732,
+    "pctChangeReToBe": 24,
+    "keySchemeProvisions": "Rs 4,000 crore will be allocated to the Dr. Nandamuri Taraka Ramarao Vaidya Seva Trust",
+    "sourceFile": "ch6/data/raw/prs_ap_budget_2024_25.html"
+  },
+  {
+    "sector": "Rural Development",
+    "actuals2022_23Cr": 12194,
+    "be2023_24Cr": 16159,
+    "re2023_24Cr": 14147,
+    "be2024_25Cr": 15899,
+    "pctChangeReToBe": 12,
+    "keySchemeProvisions": "Rs 4,415 crore will be spent on rural employment",
+    "sourceFile": "ch6/data/raw/prs_ap_budget_2024_25.html"
+  },
+  {
+    "sector": "Irrigation and Flood Control",
+    "actuals2022_23Cr": 5053,
+    "be2023_24Cr": 10969,
+    "re2023_24Cr": 6802,
+    "be2024_25Cr": 15237,
+    "pctChangeReToBe": 124,
+    "keySchemeProvisions": "Rs 5,449 crore is estimated to be spent on the Polavaram Project",
+    "sourceFile": "ch6/data/raw/prs_ap_budget_2024_25.html"
+  },
+  {
+    "sector": "Agriculture and Allied Activities",
+    "actuals2022_23Cr": 11272,
+    "be2023_24Cr": 13961,
+    "re2023_24Cr": 10022,
+    "be2024_25Cr": 12514,
+    "pctChangeReToBe": 25,
+    "keySchemeProvisions": "Rs 1,000 crore has been allocated towards the Annadata Sukhibhava Scheme Rs 1,023 crore has been allocated for PM Fasal Bima Yojana",
+    "sourceFile": "ch6/data/raw/prs_ap_budget_2024_25.html"
+  },
+  {
+    "sector": "Social Welfare and Nutrition",
+    "actuals2022_23Cr": 13401,
+    "be2023_24Cr": 11230,
+    "re2023_24Cr": 5957,
+    "be2024_25Cr": 11899,
+    "pctChangeReToBe": 100,
+    "keySchemeProvisions": "Rs 2,345 crore has been allocated to provide subsidies on rice",
+    "sourceFile": "ch6/data/raw/prs_ap_budget_2024_25.html"
+  },
+  {
+    "sector": "Urban Development",
+    "actuals2022_23Cr": 6185,
+    "be2023_24Cr": 8996,
+    "re2023_24Cr": 8633,
+    "be2024_25Cr": 11168,
+    "pctChangeReToBe": 29,
+    "keySchemeProvisions": "Rs 3,000 crore has been allocated for Amravati Capital City Development Projects Rs 1,054 crore has been allocated for development of the Andhra Pradesh Capital Region",
+    "sourceFile": "ch6/data/raw/prs_ap_budget_2024_25.html"
+  },
+  {
+    "sector": "Transport",
+    "actuals2022_23Cr": 5083,
+    "be2023_24Cr": 8679,
+    "re2023_24Cr": 6105,
+    "be2024_25Cr": 8035,
+    "pctChangeReToBe": 32,
+    "keySchemeProvisions": "Rs 1,942 crore has been allocated towards capital outlay on roads and bridges",
+    "sourceFile": "ch6/data/raw/prs_ap_budget_2024_25.html"
+  },
+  {
+    "sector": "Police",
+    "actuals2022_23Cr": 6622,
+    "be2023_24Cr": 7631,
+    "re2023_24Cr": 7248,
+    "be2024_25Cr": 7874,
+    "pctChangeReToBe": 9,
+    "keySchemeProvisions": "Rs 4,495 crore will be provided for the District Police Force",
+    "sourceFile": "ch6/data/raw/prs_ap_budget_2024_25.html"
+  }
+]

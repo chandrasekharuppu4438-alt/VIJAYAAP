@@ -52,5 +52,18 @@
     "tsx": "^4.21.0",
     "typescript": "^7.0.2",
     "@types/express": "^4.17.21"
-  }
+  },
+  "overrides": {
+    "unzipper": "^0.12.5",
+    "uuid": "^11.1.1"
+  },
+  "description": "**An integrated, enterprise-grade economic intelligence, geospatial analytics, trained ML/XAI, Hybrid RAG, forecasting, and policy decision-support platform for Andhra Pradesh.**",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
 }

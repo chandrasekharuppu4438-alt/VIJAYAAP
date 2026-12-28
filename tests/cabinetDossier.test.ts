@@ -18,7 +18,7 @@ describe('Phase 10 Statewide Multi-Page Executive Cabinet Dossier PDF Generator 
 
     expect(res.pageCount).toBe(4);
     expect(res.sha256).toMatch(/^[a-f0-9]{64}$/);
-    expect(res.filename).toBe('ap-cabinet-dossier-regional_convergence-bay_cyclone.pdf');
+    expect(res.filename).toBe('vijayaap-cabinet-dossier-regional_convergence-bay_cyclone.pdf');
     expect(res.buffer.subarray(0, 5).toString('utf8')).toBe('%PDF-');
     expect(res.buffer.length).toBeGreaterThan(3000);
   });

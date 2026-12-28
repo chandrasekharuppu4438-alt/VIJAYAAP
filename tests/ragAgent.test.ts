@@ -51,8 +51,8 @@ describe('Phase 5 Hybrid Semantic + BM25 RRF RAG Engine', () => {
 });
 
 describe('Phase 5 Deterministic Analytical Agent Tools', () => {
-  it('declares 15 valid Interactions API function tools', () => {
-    expect(AGENT_TOOL_DECLARATIONS).toHaveLength(15);
+  it('declares 16 valid Interactions API function tools', () => {
+    expect(AGENT_TOOL_DECLARATIONS).toHaveLength(16);
     const names = AGENT_TOOL_DECLARATIONS.map((t) => t.name);
     expect(names).toEqual([
       'search_knowledge_base',
@@ -70,6 +70,7 @@ describe('Phase 5 Deterministic Analytical Agent Tools', () => {
       'simulate_state_fiscal_frbm',
       'simulate_clean_energy_grid',
       'simulate_workforce_skill_dividend',
+      'simulate_water_irrigation_basin',
     ]);
   });
 

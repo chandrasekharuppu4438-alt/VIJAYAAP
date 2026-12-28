@@ -1,0 +1,160 @@
+{
+  "bootMs": 1235.6,
+  "shutdownMs": 0.5,
+  "memoryRssMb": 388.5,
+  "memoryHeapUsedMb": 94.3,
+  "bundleTotalKb": 3505.6,
+  "topChunksKb": [
+    {
+      "name": "UnifiedEnterpriseViews-BFueU6CR.js",
+      "kb": 830.4
+    },
+    {
+      "name": "vijayaap-firebase-C2Y4XMNA.js",
+      "kb": 567.9
+    },
+    {
+      "name": "vijayaap-charts-DRi8qRxp.js",
+      "kb": 553.4
+    },
+    {
+      "name": "vijayaap-react-BzyBIiy2.js",
+      "kb": 385
+    },
+    {
+      "name": "vijayaap-leaflet-BJ2Mm6g-.js",
+      "kb": 144.7
+    },
+    {
+      "name": "index-BaAnZnyd.js",
+      "kb": 106.9
+    },
+    {
+      "name": "DigitalTwinModule-CcJjMRVY.js",
+      "kb": 76.5
+    },
+    {
+      "name": "GisSpatialModule-flv3CwPM.js",
+      "kb": 75.8
+    }
+  ],
+  "concurrentLoad": {
+    "totalRequests": 42,
+    "all200": true,
+    "p50Ms": 1901.3,
+    "p95Ms": 2832,
+    "maxMs": 3208,
+    "gisP95Ms": 2827.5,
+    "districtP95Ms": 2832
+  },
+  "viewportResults": [
+    {
+      "name": "desktop_1440",
+      "width": 1440,
+      "height": 900,
+      "overflowPx": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "failedRequests": 0,
+      "moduleTested": "executive"
+    },
+    {
+      "name": "desktop_1280",
+      "width": 1280,
+      "height": 800,
+      "overflowPx": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "failedRequests": 0,
+      "moduleTested": "v2-district-intel"
+    },
+    {
+      "name": "tablet_768",
+      "width": 768,
+      "height": 1024,
+      "overflowPx": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "failedRequests": 0,
+      "moduleTested": "v2-investment-priority"
+    },
+    {
+      "name": "mobile_390",
+      "width": 390,
+      "height": 844,
+      "overflowPx": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "failedRequests": 0,
+      "moduleTested": "v2-advanced-scenarios"
+    }
+  ],
+  "moduleRenderChecks": [
+    {
+      "module": "executive",
+      "ok": true,
+      "overflowPx": 0
+    },
+    {
+      "module": "compare",
+      "ok": true,
+      "overflowPx": 0
+    },
+    {
+      "module": "gis",
+      "ok": true,
+      "overflowPx": 0
+    },
+    {
+      "module": "livestock",
+      "ok": true,
+      "overflowPx": 0
+    },
+    {
+      "module": "digital-twin",
+      "ok": true,
+      "overflowPx": 0
+    },
+    {
+      "module": "investment",
+      "ok": true,
+      "overflowPx": 0
+    },
+    {
+      "module": "v2-district-intel",
+      "ok": true,
+      "overflowPx": 0
+    },
+    {
+      "module": "v2-investment-priority",
+      "ok": true,
+      "overflowPx": 0
+    },
+    {
+      "module": "v2-historical-harmonization",
+      "ok": true,
+      "overflowPx": 0
+    },
+    {
+      "module": "v2-advanced-scenarios",
+      "ok": true,
+      "overflowPx": 0
+    },
+    {
+      "module": "v2-fiscal-sector",
+      "ok": true,
+      "overflowPx": 0
+    },
+    {
+      "module": "v2-agentic-ai",
+      "ok": true,
+      "overflowPx": 0
+    },
+    {
+      "module": "v2-vision-2047",
+      "ok": true,
+      "overflowPx": 0
+    }
+  ],
+  "navPageErrors": []
+}

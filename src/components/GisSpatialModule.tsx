@@ -26,6 +26,36 @@ import {
   haversineKm,
 } from '../data/apGeoJson';
 import { computeMoransI, formatInr, formatInrCrore } from '../utils/analytics';
+import { defaultAdministrativeHierarchy } from '../gis/administrativeHierarchy';
+import { defaultGisLayerService } from '../gis/gisLayerService';
+import type { DistrictEconomicMetricKey } from '../gis/spatialStatsTypes';
+import type { AccessibilityAnalysisReport } from '../gis/accessibilityTypes';
+import {
+  fetchGisQualityOverview,
+  runGisAccessibilityAnalysis,
+  runGisSpatialStatistics,
+  type GisSpatialStatsResponse,
+} from '../services/gisApi';
+import type { GisQualityOverviewReport } from '../gis/gisQualityTypes';
+import {
+  buildThematicLegendStops,
+  getDistrictFillColorForMode,
+  THEMATIC_INDICATORS,
+  type ThematicIndicatorId,
+  type ThematicMapMode,
+} from '../gis/thematicMapping';
+import { GisLayerPanel } from './gis/GisLayerPanel';
+import { GisQualityDashboard } from './gis/GisQualityDashboard';
+import { GisMapWorkspace } from './gis/GisMapWorkspace';
+import { GisMapLegend } from './gis/GisMapLegend';
+import { GisMetricSelector } from './gis/GisMetricSelector';
+import { GisTimeSelector } from './gis/GisTimeSelector';
+import { GisDistrictDetails } from './gis/GisDistrictDetails';
+import { GisAnalysisControls } from './gis/GisAnalysisControls';
+import { GisExportPanel } from './gis/GisExportPanel';
+import { SpatialStatisticsPanel } from './gis/SpatialStatisticsPanel';
+import { AccessibilityPanel } from './gis/AccessibilityPanel';
+import { SpatialDiagnosticsPanel } from './gis/SpatialDiagnosticsPanel';
 import { LogisticsNetworkPanel } from './LogisticsNetworkPanel';
 
 interface GisSpatialModuleProps {
@@ -148,12 +178,118 @@ export const GisSpatialModule: React.FC<GisSpatialModuleProps> = ({
   selectedDistrictId,
   onSelectDistrict,
 }) => {
-  const [workspaceView, setWorkspaceView] = useState<'map' | 'logistics'>('map');
+  const [workspaceView, setWorkspaceView] = useState<'map' | 'stats' | 'accessibility' | 'registry' | 'logistics'>('map');
+  const [statsIndicator, setStatsIndicator] = useState<DistrictEconomicMetricKey>('dei');
+  const [statsMethod, setStatsMethod] = useState<'knn' | 'distance-band' | 'inverse-distance'>('knn');
+  const [statsPermutations, setStatsPermutations] = useState<number>(499);
+  const [statsAlpha, setStatsAlpha] = useState<number>(0.05);
+  const [statsLoading, setStatsLoading] = useState(false);
+  const [statsError, setStatsError] = useState<string | null>(null);
+  const [statsData, setStatsData] = useState<GisSpatialStatsResponse | null>(null);
+  const statsAbortRef = useRef<AbortController | null>(null);
+
+  const [portsWeight, setPortsWeight] = useState(0.4);
+  const [airportsWeight, setAirportsWeight] = useState(0.3);
+  const [sezsWeight, setSezsWeight] = useState(0.2);
+  const [accLoading, setAccLoading] = useState(false);
+  const [accError, setAccError] = useState<string | null>(null);
+  const [accReport, setAccReport] = useState<AccessibilityAnalysisReport | null>(null);
+  const accAbortRef = useRef<AbortController | null>(null);
+
+  const [thematicIndicator, setThematicIndicator] = useState<ThematicIndicatorId>('dei');
+  const [thematicMode, setThematicMode] = useState<ThematicMapMode>('choropleth');
+  const [selectedYear, setSelectedYear] = useState<string>('2024-25');
+  const [tabularView, setTabularView] = useState<boolean>(false);
+  const [qualityOverview, setQualityOverview] = useState<GisQualityOverviewReport | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchGisQualityOverview(controller.signal)
+      .then((res) => setQualityOverview(res.overview))
+      .catch(() => {
+        // Non-blocking quality overview fetch
+      });
+    return () => controller.abort();
+  }, []);
+
+  const thematicMeta = THEMATIC_INDICATORS[thematicIndicator];
+  const { thematicMin, thematicMax, thematicLegendStops } = useMemo(() => {
+    const vals = analytics
+      .map((a) => thematicMeta.extractor(a, selectedYear))
+      .filter((v): v is number => v !== null && Number.isFinite(v));
+    const min = vals.length > 0 ? Math.min(...vals) : 0;
+    const max = vals.length > 0 ? Math.max(...vals) : 100;
+    return {
+      thematicMin: min,
+      thematicMax: max,
+      thematicLegendStops: buildThematicLegendStops(thematicMode, thematicMeta, min, max),
+    };
+  }, [analytics, thematicMeta, thematicMode, selectedYear]);
+
+  const handleRunSpatialStats = async () => {
+    statsAbortRef.current?.abort();
+    const controller = new AbortController();
+    statsAbortRef.current = controller;
+    setStatsLoading(true);
+    setStatsError(null);
+    try {
+      const res = await runGisSpatialStatistics(
+        {
+          indicator: statsIndicator,
+          weightingMethod: statsMethod,
+          permutations: statsPermutations,
+          alpha: statsAlpha,
+          seed: 2026,
+          method: 'all',
+        },
+        controller.signal
+      );
+      setStatsData(res);
+    } catch (err: unknown) {
+      if ((err as { name?: string })?.name === 'AbortError') return;
+      setStatsError(err instanceof Error ? err.message : 'Unable to compute spatial statistics.');
+    } finally {
+      setStatsLoading(false);
+    }
+  };
+
+  const handleRunAccessibility = async () => {
+    accAbortRef.current?.abort();
+    const controller = new AbortController();
+    accAbortRef.current = controller;
+    setAccLoading(true);
+    setAccError(null);
+    try {
+      const res = await runGisAccessibilityAnalysis(
+        {
+          distanceMethod: 'straight-line-haversine',
+          maxThresholdKm: 250,
+          weights: {
+            ports: portsWeight,
+            airports: airportsWeight,
+            sezs: sezsWeight,
+            'industrial-hubs': 0.1,
+          },
+        },
+        controller.signal
+      );
+      setAccReport(res.report);
+    } catch (err: unknown) {
+      if ((err as { name?: string })?.name === 'AbortError') return;
+      setAccError(err instanceof Error ? err.message : 'Unable to compute accessibility report.');
+    } finally {
+      setAccLoading(false);
+    }
+  };
   const [mapMode, setMapMode] = useState<'leaflet' | 'schematic'>('leaflet');
   const [activeMetric, setActiveMetric] = useState<ChoroplethMetric>('dei');
   const [showInfraLayer, setShowInfraLayer] = useState(true);
   const [showGnnGraph, setShowGnnGraph] = useState(false);
   const [showLabels, setShowLabels] = useState(true);
+  const [showLayerRegistry, setShowLayerRegistry] = useState(false);
+  const layerSummary = useMemo(() => defaultGisLayerService.getAvailabilitySummary(), []);
+  const hierarchySummary = useMemo(() => defaultAdministrativeHierarchy.validateHierarchy(), []);
+  const registeredLayers = useMemo(() => defaultGisLayerService.getAllLayers(), []);
   const [zoom, setZoom] = useState(1);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [selectedHubId, setSelectedHubId] = useState<string>('port-vsp');
@@ -315,13 +451,22 @@ export const GisSpatialModule: React.FC<GisSpatialModuleProps> = ({
             weight: 1,
           };
         }
-        const val = meta.extractor(item);
-        const norm = maxVal === minVal ? 0.5 : (val - minVal) / (maxVal - minVal);
         const isSel = item.district.id === selectedDistrictId;
         const isInBuf = showInfraLayer && bufferSet.has(item.district.id);
+        const fillColor = getDistrictFillColorForMode(
+          item.district.id,
+          item,
+          thematicMode,
+          thematicMeta,
+          selectedYear,
+          thematicMin,
+          thematicMax,
+          statsData,
+          qualityOverview
+        );
 
         return {
-          fillColor: interpolateColor(norm, meta.invertColor),
+          fillColor,
           fillOpacity: isSel ? 0.88 : 0.72,
           color: isSel ? '#0f172a' : isInBuf ? '#1d4ed8' : '#ffffff',
           weight: isSel ? 3 : isInBuf ? 2 : 1.2,
@@ -423,6 +568,13 @@ export const GisSpatialModule: React.FC<GisSpatialModuleProps> = ({
     selectedHubId,
     bufferRadiusKm,
     onSelectDistrict,
+    thematicMode,
+    thematicMeta,
+    selectedYear,
+    thematicMin,
+    thematicMax,
+    statsData,
+    qualityOverview,
   ]);
 
   const handleGeoJsonUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -475,6 +627,42 @@ export const GisSpatialModule: React.FC<GisSpatialModuleProps> = ({
             >
               <Globe2 className="w-3.5 h-3.5" />
               Spatial Choropleth &amp; Buffers
+            </button>
+            <button
+              type="button"
+              onClick={() => setWorkspaceView('stats')}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                workspaceView === 'stats'
+                  ? 'bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-400 shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400'
+              }`}
+            >
+              <Compass className="w-3.5 h-3.5" />
+              Spatial Stats (Moran/LISA/Gi*)
+            </button>
+            <button
+              type="button"
+              onClick={() => setWorkspaceView('accessibility')}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                workspaceView === 'accessibility'
+                  ? 'bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-400 shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400'
+              }`}
+            >
+              <Building2 className="w-3.5 h-3.5" />
+              Accessibility
+            </button>
+            <button
+              type="button"
+              onClick={() => setWorkspaceView('registry')}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                workspaceView === 'registry'
+                  ? 'bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-400 shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400'
+              }`}
+            >
+              <Layers className="w-3.5 h-3.5" />
+              Layers &amp; Diagnostics
             </button>
             <button
               type="button"
@@ -539,6 +727,58 @@ export const GisSpatialModule: React.FC<GisSpatialModuleProps> = ({
         </div>
       </div>
 
+      {workspaceView === 'stats' && (
+        <SpatialStatisticsPanel
+          indicator={statsIndicator}
+          onChangeIndicator={setStatsIndicator}
+          weightingMethod={statsMethod}
+          onChangeWeightingMethod={setStatsMethod}
+          permutations={statsPermutations}
+          onChangePermutations={setStatsPermutations}
+          alpha={statsAlpha}
+          onChangeAlpha={setStatsAlpha}
+          loading={statsLoading}
+          error={statsError}
+          data={statsData}
+          onRun={handleRunSpatialStats}
+          onSelectDistrict={onSelectDistrict}
+        />
+      )}
+
+      {workspaceView === 'accessibility' && (
+        <AccessibilityPanel
+          portsWeight={portsWeight}
+          airportsWeight={airportsWeight}
+          sezsWeight={sezsWeight}
+          onChangePortsWeight={setPortsWeight}
+          onChangeAirportsWeight={setAirportsWeight}
+          onChangeSezsWeight={setSezsWeight}
+          loading={accLoading}
+          error={accError}
+          report={accReport}
+          onRun={handleRunAccessibility}
+          onSelectDistrict={onSelectDistrict}
+        />
+      )}
+
+      {workspaceView === 'registry' && (
+        <div className="space-y-4">
+          <SpatialDiagnosticsPanel
+            hierarchy={hierarchySummary}
+            layerSummary={layerSummary}
+            spatialDiagnostics={statsData?.globalMoran?.diagnostics ?? null}
+            accessibilityDiagnostics={accReport?.diagnostics ?? null}
+            limitations={[
+              'Built-in 26-district polygons are ILLUSTRATIVE 8-vertex rings; Survey of India boundaries are pending.',
+              '679 statutory mandal polygons and road/railway network graphs are MISSING.',
+              'Spatial statistics on N=26 districts are exploratory diagnostics due to limited statistical power.',
+            ]}
+          />
+          <GisLayerPanel layers={registeredLayers} />
+          <GisQualityDashboard />
+        </div>
+      )}
+
       {workspaceView === 'logistics' ? (
         <LogisticsNetworkPanel
           analytics={analytics}
@@ -586,6 +826,18 @@ export const GisSpatialModule: React.FC<GisSpatialModuleProps> = ({
                 }`}
               >
                 Labels
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowLayerRegistry((v) => !v)}
+                className={`inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 ${
+                  showLayerRegistry
+                    ? 'bg-blue-700 text-white border-blue-700'
+                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                }`}
+              >
+                <Layers className="w-3.5 h-3.5" />
+                Registry ({layerSummary.availableCount}/{layerSummary.totalRegistered})
               </button>
             </div>
 
@@ -651,26 +903,87 @@ export const GisSpatialModule: React.FC<GisSpatialModuleProps> = ({
             </div>
           )}
 
+          {/* Stage 10 Thematic Controls Bar */}
+          <div className="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-wrap items-center justify-between gap-2">
+            <GisMetricSelector
+              selectedIndicator={thematicIndicator}
+              onSelectIndicator={(id) => {
+                setThematicIndicator(id);
+              }}
+              thematicMode={thematicMode}
+              onSelectMode={setThematicMode}
+            />
+            <div className="flex flex-wrap items-center gap-2">
+              <GisTimeSelector
+                selectedYear={selectedYear}
+                onSelectYear={setSelectedYear}
+                supportsHistoricalSeries={thematicMeta.supportsHistoricalSeries}
+              />
+              <GisAnalysisControls
+                tabularView={tabularView}
+                onToggleTabular={() => setTabularView((v) => !v)}
+                onRunSpatialStats={handleRunSpatialStats}
+                statsLoading={statsLoading}
+              />
+            </div>
+          </div>
+
+          {showLayerRegistry && (
+            <div className="p-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40 space-y-3">
+              <div>
+                <h3 className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+                  Centralized GIS Layer Registry &amp; Administrative Hierarchy
+                </h3>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  Hierarchy: {hierarchySummary.availableDistricts}/26 Districts ({hierarchySummary.pendingDistricts} pending validation) · {hierarchySummary.availableMandalRecords}/{hierarchySummary.expectedMandalsOfficial} Mandals · Layers: {layerSummary.availableCount} Available, {layerSummary.pendingValidationCount} Pending, {layerSummary.missingCount} Missing
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 max-h-60 overflow-y-auto pr-1">
+                {registeredLayers.map((layer) => (
+                  <div
+                    key={layer.id}
+                    className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-2.5 text-[11px]"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-slate-800 dark:text-slate-100 truncate">
+                        {layer.name}
+                      </span>
+                      <span
+                        className={`px-1.5 py-0.5 rounded text-[10px] font-semibold shrink-0 ${
+                          layer.availabilityStatus === 'available'
+                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                            : layer.availabilityStatus === 'pending_validation'
+                            ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+                            : 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
+                        }`}
+                      >
+                        {layer.availabilityStatus.toUpperCase()}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-[10px] text-slate-500 dark:text-slate-400">
+                      {layer.dataClassification} · {layer.administrativeLevel} · {layer.geometryType} · {layer.crs}
+                    </p>
+                    <p className="mt-1 text-[10px] text-slate-600 dark:text-slate-300">
+                      {layer.knownLimitations}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <GisMapWorkspace
+            indicator={thematicMeta}
+            mode={thematicMode}
+            selectedYear={selectedYear}
+            tabularView={tabularView}
+            analytics={analytics}
+            selectedDistrictId={selectedDistrictId}
+            onSelectDistrict={onSelectDistrict}
+          >
           {mapMode === 'leaflet' ? (
             <div className="relative bg-slate-100 dark:bg-slate-950">
               <div ref={mapContainerRef} className="w-full h-[560px] z-0" />
-              {/* Legend */}
-              <div className="absolute bottom-4 right-4 z-[400] bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-800 rounded-lg p-3 text-xs shadow-sm">
-                <p className="font-semibold text-slate-800 dark:text-slate-200 mb-1.5">{meta.label}</p>
-                <div className="flex items-center gap-1">
-                  {[0, 0.25, 0.5, 0.75, 1].map((t) => (
-                    <span
-                      key={t}
-                      className="w-7 h-2.5 rounded-xs"
-                      style={{ backgroundColor: interpolateColor(t, meta.invertColor) }}
-                    />
-                  ))}
-                </div>
-                <div className="flex justify-between mt-1 text-[10px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
-                  <span>{meta.format(minVal)}</span>
-                  <span>{meta.format(maxVal)}</span>
-                </div>
-              </div>
             </div>
           ) : (
             <div className="relative overflow-auto bg-slate-50 dark:bg-slate-950 p-4 min-h-[540px] flex items-center justify-center">
@@ -836,10 +1149,34 @@ export const GisSpatialModule: React.FC<GisSpatialModuleProps> = ({
               </svg>
             </div>
           )}
+          </GisMapWorkspace>
+          <div className="p-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
+            <GisMapLegend
+              title={thematicMeta.label}
+              unit={thematicMeta.unit}
+              classificationMethod={thematicMeta.classificationMethod}
+              stops={thematicLegendStops}
+              missingDataExplanation={thematicMeta.missingDataExplanation}
+            />
+            <GisExportPanel
+              analytics={analytics}
+              indicator={thematicMeta}
+              selectedYear={selectedYear}
+              statsData={statsData}
+              qualityOverview={qualityOverview}
+            />
+          </div>
         </div>
 
         {/* Right Spatial Analytics Column */}
         <div className="xl:col-span-4 space-y-5">
+          <GisDistrictDetails
+            selected={selected}
+            selectedYear={selectedYear}
+            statsData={statsData}
+            accReport={accReport}
+            qualityOverview={qualityOverview}
+          />
           {/* Global Moran's I Panel (Chapter 41.5) */}
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
             <div className="flex items-center justify-between gap-2">

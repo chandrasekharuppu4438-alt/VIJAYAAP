@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { Phase6ForecastPanel } from './phase6/Phase6ForecastPanel';
 import {
   Bar,
   BarChart,
@@ -23,6 +24,9 @@ import {
   type CloudRiskReviewRecord,
 } from '../services/firestoreService';
 import { DEV_CLASSES, runFullMlPipeline } from '../ml/index';
+import { useDistrictSpatialContext } from '../hooks/useSpatialContext';
+import { SpatialContextStrip } from './gis/SpatialContextStrip';
+import { MlGovernancePanel } from './ml/MlGovernancePanel';
 
 interface MlXaiRiskModuleProps {
   analytics: ComputedDistrictAnalytics[];
@@ -188,8 +192,11 @@ export const MlXaiRiskModule: React.FC<MlXaiRiskModuleProps> = ({
     }
   };
 
+  const { context: spatialContext } = useDistrictSpatialContext(selectedDistrictId, analytics);
+
   return (
     <div className="space-y-6">
+      <SpatialContextStrip context={spatialContext} workspaceFocus="risk" />
       {/* Header */}
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between border-b border-slate-200 dark:border-slate-800 pb-5">
         <div>
@@ -221,6 +228,12 @@ export const MlXaiRiskModule: React.FC<MlXaiRiskModuleProps> = ({
           </div>
         </div>
       </div>
+
+      <MlGovernancePanel
+        analytics={analytics}
+        selectedDistrictId={selectedDistrictId}
+        isolationForest={isolationForest}
+      />
 
       {/* Primary Workspace Sub-Navigation */}
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1233,6 +1246,8 @@ export const MlXaiRiskModule: React.FC<MlXaiRiskModuleProps> = ({
           </div>
         </div>
       )}
+
+      <Phase6ForecastPanel districtId={selectedDistrictId} />
     </div>
   );
 };

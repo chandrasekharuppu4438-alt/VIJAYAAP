@@ -1,0 +1,128 @@
+[
+  {
+    "head": "State's Own Tax",
+    "category": "REVENUE_SUMMARY",
+    "actuals2022_23Cr": 78026,
+    "be2023_24Cr": 102599,
+    "re2023_24Cr": 85922,
+    "be2024_25Cr": 109789,
+    "sourceFile": "ch6/data/raw/prs_ap_budget_2024_25.html"
+  },
+  {
+    "head": "State's Own Non-Tax",
+    "category": "REVENUE_SUMMARY",
+    "actuals2022_23Cr": 5417,
+    "be2023_24Cr": 15400,
+    "re2023_24Cr": 7432,
+    "be2024_25Cr": 10576,
+    "sourceFile": "ch6/data/raw/prs_ap_budget_2024_25.html"
+  },
+  {
+    "head": "Share in Central Taxes",
+    "category": "REVENUE_SUMMARY",
+    "actuals2022_23Cr": 38177,
+    "be2023_24Cr": 41391,
+    "re2023_24Cr": 45711,
+    "be2024_25Cr": 50475,
+    "sourceFile": "ch6/data/raw/prs_ap_budget_2024_25.html"
+  },
+  {
+    "head": "Grants-in-aid from Centre",
+    "category": "REVENUE_SUMMARY",
+    "actuals2022_23Cr": 36149,
+    "be2023_24Cr": 46835,
+    "re2023_24Cr": 34702,
+    "be2024_25Cr": 30334,
+    "sourceFile": "ch6/data/raw/prs_ap_budget_2024_25.html"
+  },
+  {
+    "head": "Revenue Receipts",
+    "category": "REVENUE_SUMMARY",
+    "actuals2022_23Cr": 157768,
+    "be2023_24Cr": 206224,
+    "re2023_24Cr": 173767,
+    "be2024_25Cr": 201174,
+    "sourceFile": "ch6/data/raw/prs_ap_budget_2024_25.html"
+  },
+  {
+    "head": "Non-debt Capital Receipts",
+    "category": "REVENUE_SUMMARY",
+    "actuals2022_23Cr": -4,
+    "be2023_24Cr": 56,
+    "re2023_24Cr": 24,
+    "be2024_25Cr": 12,
+    "sourceFile": "ch6/data/raw/prs_ap_budget_2024_25.html"
+  },
+  {
+    "head": "Net Receipts",
+    "category": "REVENUE_SUMMARY",
+    "actuals2022_23Cr": 157764,
+    "be2023_24Cr": 206280,
+    "re2023_24Cr": 173791,
+    "be2024_25Cr": 201186,
+    "sourceFile": "ch6/data/raw/prs_ap_budget_2024_25.html"
+  },
+  {
+    "head": "State GST",
+    "category": "OWN_TAX_COMPONENT",
+    "actuals2022_23Cr": 27981,
+    "be2023_24Cr": 34249,
+    "re2023_24Cr": 31130,
+    "be2024_25Cr": 37489,
+    "sourceFile": "ch6/data/raw/prs_ap_budget_2024_25.html"
+  },
+  {
+    "head": "Sales Tax/ VAT",
+    "category": "OWN_TAX_COMPONENT",
+    "actuals2022_23Cr": 8004,
+    "be2023_24Cr": 25402,
+    "re2023_24Cr": 18475,
+    "be2024_25Cr": 24500,
+    "sourceFile": "ch6/data/raw/prs_ap_budget_2024_25.html"
+  },
+  {
+    "head": "Stamps Duty and Registration Fees",
+    "category": "OWN_TAX_COMPONENT",
+    "actuals2022_23Cr": 8022,
+    "be2023_24Cr": 12000,
+    "re2023_24Cr": 9542,
+    "be2024_25Cr": 13500,
+    "sourceFile": "ch6/data/raw/prs_ap_budget_2024_25.html"
+  },
+  {
+    "head": "Taxes on Vehicles",
+    "category": "OWN_TAX_COMPONENT",
+    "actuals2022_23Cr": 4320,
+    "be2023_24Cr": 7000,
+    "re2023_24Cr": 4557,
+    "be2024_25Cr": 5203,
+    "sourceFile": "ch6/data/raw/prs_ap_budget_2024_25.html"
+  },
+  {
+    "head": "State Excise",
+    "category": "OWN_TAX_COMPONENT",
+    "actuals2022_23Cr": 14798,
+    "be2023_24Cr": 18000,
+    "re2023_24Cr": 15998,
+    "be2024_25Cr": 25597,
+    "sourceFile": "ch6/data/raw/prs_ap_budget_2024_25.html"
+  },
+  {
+    "head": "Land Revenue",
+    "category": "OWN_TAX_COMPONENT",
+    "actuals2022_23Cr": 110,
+    "be2023_24Cr": 58,
+    "re2023_24Cr": 52,
+    "be2024_25Cr": 58,
+    "sourceFile": "ch6/data/raw/prs_ap_budget_2024_25.html"
+  },
+  {
+    "head": "Taxes and Duties on Electricity",
+    "category": "OWN_TAX_COMPONENT",
+    "actuals2022_23Cr": 4243,
+    "be2023_24Cr": 5096,
+    "re2023_24Cr": 5528,
+    "be2024_25Cr": 2648,
+    "sourceFile": "ch6/data/raw/prs_ap_budget_2024_25.html"
+  }
+]

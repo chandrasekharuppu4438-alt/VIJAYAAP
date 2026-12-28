@@ -1,0 +1,262 @@
+[
+  {
+    "district26Id": "srikakulam",
+    "district26Name": "Srikakulam",
+    "lgdDistrictCode": 519,
+    "auditedDistrictRevenueCr": null,
+    "auditedDistrictCapexCr": null,
+    "auditedDistrictSchemeSpendCr": null,
+    "status": "UNAVAILABLE_AT_DISTRICT_LEVEL",
+    "identifiableStateProjectsNote": "No audited district-wise CFMS treasury disbursement ledger publicly available; statewide budget figures are never proportionally allocated."
+  },
+  {
+    "district26Id": "parvathipuram-manyam",
+    "district26Name": "Parvathipuram Manyam",
+    "lgdDistrictCode": 743,
+    "auditedDistrictRevenueCr": null,
+    "auditedDistrictCapexCr": null,
+    "auditedDistrictSchemeSpendCr": null,
+    "status": "UNAVAILABLE_AT_DISTRICT_LEVEL",
+    "identifiableStateProjectsNote": "No audited district-wise CFMS treasury disbursement ledger publicly available; statewide budget figures are never proportionally allocated."
+  },
+  {
+    "district26Id": "vizianagaram",
+    "district26Name": "Vizianagaram",
+    "lgdDistrictCode": 521,
+    "auditedDistrictRevenueCr": null,
+    "auditedDistrictCapexCr": null,
+    "auditedDistrictSchemeSpendCr": null,
+    "status": "UNAVAILABLE_AT_DISTRICT_LEVEL",
+    "identifiableStateProjectsNote": "No audited district-wise CFMS treasury disbursement ledger publicly available; statewide budget figures are never proportionally allocated."
+  },
+  {
+    "district26Id": "visakhapatnam",
+    "district26Name": "Visakhapatnam",
+    "lgdDistrictCode": 520,
+    "auditedDistrictRevenueCr": null,
+    "auditedDistrictCapexCr": null,
+    "auditedDistrictSchemeSpendCr": null,
+    "status": "UNAVAILABLE_AT_DISTRICT_LEVEL",
+    "identifiableStateProjectsNote": "No audited district-wise CFMS treasury disbursement ledger publicly available; statewide budget figures are never proportionally allocated."
+  },
+  {
+    "district26Id": "anakapalli",
+    "district26Name": "Anakapalli",
+    "lgdDistrictCode": 744,
+    "auditedDistrictRevenueCr": null,
+    "auditedDistrictCapexCr": null,
+    "auditedDistrictSchemeSpendCr": null,
+    "status": "UNAVAILABLE_AT_DISTRICT_LEVEL",
+    "identifiableStateProjectsNote": "No audited district-wise CFMS treasury disbursement ledger publicly available; statewide budget figures are never proportionally allocated."
+  },
+  {
+    "district26Id": "alluri-sitharama-raju",
+    "district26Name": "Alluri Sitharama Raju",
+    "lgdDistrictCode": 745,
+    "auditedDistrictRevenueCr": null,
+    "auditedDistrictCapexCr": null,
+    "auditedDistrictSchemeSpendCr": null,
+    "status": "UNAVAILABLE_AT_DISTRICT_LEVEL",
+    "identifiableStateProjectsNote": "Submergence/headworks zone of Polavaram Project (statewide irrigation budget)."
+  },
+  {
+    "district26Id": "kakinada",
+    "district26Name": "Kakinada",
+    "lgdDistrictCode": 746,
+    "auditedDistrictRevenueCr": null,
+    "auditedDistrictCapexCr": null,
+    "auditedDistrictSchemeSpendCr": null,
+    "status": "UNAVAILABLE_AT_DISTRICT_LEVEL",
+    "identifiableStateProjectsNote": "No audited district-wise CFMS treasury disbursement ledger publicly available; statewide budget figures are never proportionally allocated."
+  },
+  {
+    "district26Id": "east-godavari",
+    "district26Name": "East Godavari",
+    "lgdDistrictCode": 505,
+    "auditedDistrictRevenueCr": null,
+    "auditedDistrictCapexCr": null,
+    "auditedDistrictSchemeSpendCr": null,
+    "status": "UNAVAILABLE_AT_DISTRICT_LEVEL",
+    "identifiableStateProjectsNote": "Downstream Godavari command of Polavaram Project (statewide irrigation budget)."
+  },
+  {
+    "district26Id": "konaseema",
+    "district26Name": "Dr. B.R. Ambedkar Konaseema",
+    "lgdDistrictCode": 747,
+    "auditedDistrictRevenueCr": null,
+    "auditedDistrictCapexCr": null,
+    "auditedDistrictSchemeSpendCr": null,
+    "status": "UNAVAILABLE_AT_DISTRICT_LEVEL",
+    "identifiableStateProjectsNote": "No audited district-wise CFMS treasury disbursement ledger publicly available; statewide budget figures are never proportionally allocated."
+  },
+  {
+    "district26Id": "west-godavari",
+    "district26Name": "West Godavari",
+    "lgdDistrictCode": 523,
+    "auditedDistrictRevenueCr": null,
+    "auditedDistrictCapexCr": null,
+    "auditedDistrictSchemeSpendCr": null,
+    "status": "UNAVAILABLE_AT_DISTRICT_LEVEL",
+    "identifiableStateProjectsNote": "No audited district-wise CFMS treasury disbursement ledger publicly available; statewide budget figures are never proportionally allocated."
+  },
+  {
+    "district26Id": "eluru",
+    "district26Name": "Eluru",
+    "lgdDistrictCode": 748,
+    "auditedDistrictRevenueCr": null,
+    "auditedDistrictCapexCr": null,
+    "auditedDistrictSchemeSpendCr": null,
+    "status": "UNAVAILABLE_AT_DISTRICT_LEVEL",
+    "identifiableStateProjectsNote": "Partially hosts Polavaram Irrigation Project (Rs 5,449 Cr state provision in BE 2024–25, multi-district catchment)."
+  },
+  {
+    "district26Id": "krishna",
+    "district26Name": "Krishna",
+    "lgdDistrictCode": 510,
+    "auditedDistrictRevenueCr": null,
+    "auditedDistrictCapexCr": null,
+    "auditedDistrictSchemeSpendCr": null,
+    "status": "UNAVAILABLE_AT_DISTRICT_LEVEL",
+    "identifiableStateProjectsNote": "No audited district-wise CFMS treasury disbursement ledger publicly available; statewide budget figures are never proportionally allocated."
+  },
+  {
+    "district26Id": "ntr",
+    "district26Name": "NTR",
+    "lgdDistrictCode": 749,
+    "auditedDistrictRevenueCr": null,
+    "auditedDistrictCapexCr": null,
+    "auditedDistrictSchemeSpendCr": null,
+    "status": "UNAVAILABLE_AT_DISTRICT_LEVEL",
+    "identifiableStateProjectsNote": "Co-anchor of Andhra Pradesh Capital Region Development Authority (Rs 1,054 Cr APCRDA state provision in BE 2024–25)."
+  },
+  {
+    "district26Id": "guntur",
+    "district26Name": "Guntur",
+    "lgdDistrictCode": 506,
+    "auditedDistrictRevenueCr": null,
+    "auditedDistrictCapexCr": null,
+    "auditedDistrictSchemeSpendCr": null,
+    "status": "UNAVAILABLE_AT_DISTRICT_LEVEL",
+    "identifiableStateProjectsNote": "Hosts Amaravati Capital City Development Projects (Rs 3,000 Cr + Rs 1,054 Cr APCRDA provision in BE 2024–25)."
+  },
+  {
+    "district26Id": "palnadu",
+    "district26Name": "Palnadu",
+    "lgdDistrictCode": 751,
+    "auditedDistrictRevenueCr": null,
+    "auditedDistrictCapexCr": null,
+    "auditedDistrictSchemeSpendCr": null,
+    "status": "UNAVAILABLE_AT_DISTRICT_LEVEL",
+    "identifiableStateProjectsNote": "No audited district-wise CFMS treasury disbursement ledger publicly available; statewide budget figures are never proportionally allocated."
+  },
+  {
+    "district26Id": "bapatla",
+    "district26Name": "Bapatla",
+    "lgdDistrictCode": 750,
+    "auditedDistrictRevenueCr": null,
+    "auditedDistrictCapexCr": null,
+    "auditedDistrictSchemeSpendCr": null,
+    "status": "UNAVAILABLE_AT_DISTRICT_LEVEL",
+    "identifiableStateProjectsNote": "No audited district-wise CFMS treasury disbursement ledger publicly available; statewide budget figures are never proportionally allocated."
+  },
+  {
+    "district26Id": "prakasam",
+    "district26Name": "Prakasam",
+    "lgdDistrictCode": 517,
+    "auditedDistrictRevenueCr": null,
+    "auditedDistrictCapexCr": null,
+    "auditedDistrictSchemeSpendCr": null,
+    "status": "UNAVAILABLE_AT_DISTRICT_LEVEL",
+    "identifiableStateProjectsNote": "No audited district-wise CFMS treasury disbursement ledger publicly available; statewide budget figures are never proportionally allocated."
+  },
+  {
+    "district26Id": "nellore",
+    "district26Name": "Sri Potti Sriramulu Nellore",
+    "lgdDistrictCode": 515,
+    "auditedDistrictRevenueCr": null,
+    "auditedDistrictCapexCr": null,
+    "auditedDistrictSchemeSpendCr": null,
+    "status": "UNAVAILABLE_AT_DISTRICT_LEVEL",
+    "identifiableStateProjectsNote": "No audited district-wise CFMS treasury disbursement ledger publicly available; statewide budget figures are never proportionally allocated."
+  },
+  {
+    "district26Id": "kurnool",
+    "district26Name": "Kurnool",
+    "lgdDistrictCode": 511,
+    "auditedDistrictRevenueCr": null,
+    "auditedDistrictCapexCr": null,
+    "auditedDistrictSchemeSpendCr": null,
+    "status": "UNAVAILABLE_AT_DISTRICT_LEVEL",
+    "identifiableStateProjectsNote": "No audited district-wise CFMS treasury disbursement ledger publicly available; statewide budget figures are never proportionally allocated."
+  },
+  {
+    "district26Id": "nandyal",
+    "district26Name": "Nandyal",
+    "lgdDistrictCode": 755,
+    "auditedDistrictRevenueCr": null,
+    "auditedDistrictCapexCr": null,
+    "auditedDistrictSchemeSpendCr": null,
+    "status": "UNAVAILABLE_AT_DISTRICT_LEVEL",
+    "identifiableStateProjectsNote": "No audited district-wise CFMS treasury disbursement ledger publicly available; statewide budget figures are never proportionally allocated."
+  },
+  {
+    "district26Id": "ananthapuramu",
+    "district26Name": "Ananthapuramu",
+    "lgdDistrictCode": 502,
+    "auditedDistrictRevenueCr": null,
+    "auditedDistrictCapexCr": null,
+    "auditedDistrictSchemeSpendCr": null,
+    "status": "UNAVAILABLE_AT_DISTRICT_LEVEL",
+    "identifiableStateProjectsNote": "No audited district-wise CFMS treasury disbursement ledger publicly available; statewide budget figures are never proportionally allocated."
+  },
+  {
+    "district26Id": "sri-sathya-sai",
+    "district26Name": "Sri Sathya Sai",
+    "lgdDistrictCode": 754,
+    "auditedDistrictRevenueCr": null,
+    "auditedDistrictCapexCr": null,
+    "auditedDistrictSchemeSpendCr": null,
+    "status": "UNAVAILABLE_AT_DISTRICT_LEVEL",
+    "identifiableStateProjectsNote": "No audited district-wise CFMS treasury disbursement ledger publicly available; statewide budget figures are never proportionally allocated."
+  },
+  {
+    "district26Id": "ysr-kadapa",
+    "district26Name": "YSR Kadapa",
+    "lgdDistrictCode": 504,
+    "auditedDistrictRevenueCr": null,
+    "auditedDistrictCapexCr": null,
+    "auditedDistrictSchemeSpendCr": null,
+    "status": "UNAVAILABLE_AT_DISTRICT_LEVEL",
+    "identifiableStateProjectsNote": "No audited district-wise CFMS treasury disbursement ledger publicly available; statewide budget figures are never proportionally allocated."
+  },
+  {
+    "district26Id": "annamayya",
+    "district26Name": "Annamayya",
+    "lgdDistrictCode": 753,
+    "auditedDistrictRevenueCr": null,
+    "auditedDistrictCapexCr": null,
+    "auditedDistrictSchemeSpendCr": null,
+    "status": "UNAVAILABLE_AT_DISTRICT_LEVEL",
+    "identifiableStateProjectsNote": "No audited district-wise CFMS treasury disbursement ledger publicly available; statewide budget figures are never proportionally allocated."
+  },
+  {
+    "district26Id": "chittoor",
+    "district26Name": "Chittoor",
+    "lgdDistrictCode": 503,
+    "auditedDistrictRevenueCr": null,
+    "auditedDistrictCapexCr": null,
+    "auditedDistrictSchemeSpendCr": null,
+    "status": "UNAVAILABLE_AT_DISTRICT_LEVEL",
+    "identifiableStateProjectsNote": "No audited district-wise CFMS treasury disbursement ledger publicly available; statewide budget figures are never proportionally allocated."
+  },
+  {
+    "district26Id": "tirupati",
+    "district26Name": "Tirupati",
+    "lgdDistrictCode": 752,
+    "auditedDistrictRevenueCr": null,
+    "auditedDistrictCapexCr": null,
+    "auditedDistrictSchemeSpendCr": null,
+    "status": "UNAVAILABLE_AT_DISTRICT_LEVEL",
+    "identifiableStateProjectsNote": "No audited district-wise CFMS treasury disbursement ledger publicly available; statewide budget figures are never proportionally allocated."
+  }
+]

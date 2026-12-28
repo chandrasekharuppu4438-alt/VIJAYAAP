@@ -15,6 +15,10 @@ import {
 import { Bookmark, Cloud, HardDrive, Loader2, RotateCcw, Trash2 } from 'lucide-react';
 import type { ComputedDistrictAnalytics } from '../types/economic';
 import { useFirebase } from '../contexts/FirebaseContext';
+import { useDistrictSpatialContext } from '../hooks/useSpatialContext';
+import { SpatialContextStrip } from './gis/SpatialContextStrip';
+import { DigitalTwinGovernancePanel } from './twin/DigitalTwinGovernancePanel';
+import { Phase6PolicySimPanel } from './phase6/Phase6PolicySimPanel';
 import {
   deleteScenarioFromCloud,
   listUserScenarios,
@@ -295,8 +299,12 @@ export const DigitalTwinModule: React.FC<DigitalTwinModuleProps> = ({
     setParams(sc.params);
   };
 
+  const { context: spatialContext } = useDistrictSpatialContext(selectedDistrictId, analytics);
+
   return (
     <div className="space-y-6">
+      <SpatialContextStrip context={spatialContext} workspaceFocus="digital-twin" />
+      <DigitalTwinGovernancePanel analytics={analytics} selectedDistrictId={selectedDistrictId} />
       {/* Header */}
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between border-b border-slate-200 dark:border-slate-800 pb-5">
         <div>
@@ -989,6 +997,8 @@ export const DigitalTwinModule: React.FC<DigitalTwinModuleProps> = ({
       </div>
       </>
       )}
+
+      <Phase6PolicySimPanel districtId={selectedDistrictId} />
     </div>
   );
 };

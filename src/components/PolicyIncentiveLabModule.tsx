@@ -23,6 +23,8 @@ import {
   type StrategicCorridorId,
 } from '../utils/policyIncentiveEngine';
 import { WorkforceDividendPanel } from './WorkforceDividendPanel';
+import { useDistrictSpatialContext } from '../hooks/useSpatialContext';
+import { SpatialContextStrip } from './gis/SpatialContextStrip';
 
 interface PolicyIncentiveLabModuleProps {
   analytics: ComputedDistrictAnalytics[];
@@ -151,8 +153,11 @@ export const PolicyIncentiveLabModule: React.FC<PolicyIncentiveLabModuleProps> =
     URL.revokeObjectURL(url);
   };
 
+  const { context: spatialContext } = useDistrictSpatialContext(selectedDistrictId, analytics);
+
   return (
     <div className="space-y-6">
+      <SpatialContextStrip context={spatialContext} workspaceFocus="investment" />
       {/* Header & Segmented Mode Switch */}
       <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 sm:p-6">
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">

@@ -298,6 +298,7 @@ export interface ResearchVerificationSummary {
   invalidPolicyMentions: string[];
   groundedNumbersCount: number;
   totalNumericMentions: number;
+  ungroundedNumbers?: string[];
   groundingStatus: 'verified' | 'caution';
 }
 

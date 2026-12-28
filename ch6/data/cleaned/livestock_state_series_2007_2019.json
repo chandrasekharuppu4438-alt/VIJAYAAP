@@ -1,0 +1,44 @@
+[
+  {
+    "censusEdition": "18th Livestock Census",
+    "censusYear": 2007,
+    "geographyScope": "Andhra Pradesh (Post-Bifurcation 13-District Comparable State Total)",
+    "cattleMillions": 5.47,
+    "buffaloMillions": 8.23,
+    "sheepMillions": 12.18,
+    "goatMillions": 4.82,
+    "exactCattle": null,
+    "exactBuffalo": null,
+    "exactSheep": null,
+    "exactGoat": null,
+    "sourceReference": "DAHD 18th Livestock Census (2007) AP Post-Bifurcation Comparative State Series"
+  },
+  {
+    "censusEdition": "19th Livestock Census",
+    "censusYear": 2012,
+    "geographyScope": "Andhra Pradesh (Post-Bifurcation 13-District Comparable State Total)",
+    "cattleMillions": 4.72,
+    "buffaloMillions": 6.46,
+    "sheepMillions": 13.56,
+    "goatMillions": 4.5,
+    "exactCattle": null,
+    "exactBuffalo": null,
+    "exactSheep": null,
+    "exactGoat": null,
+    "sourceReference": "DAHD 19th Livestock Census (2012) AP Post-Bifurcation Comparative State Series"
+  },
+  {
+    "censusEdition": "20th Livestock Census",
+    "censusYear": 2019,
+    "geographyScope": "Andhra Pradesh (Post-Bifurcation 13-District Comparable State Total)",
+    "cattleMillions": 4.6,
+    "buffaloMillions": 6.22,
+    "sheepMillions": 17.63,
+    "goatMillions": 5.52,
+    "exactCattle": 4600087,
+    "exactBuffalo": 6219499,
+    "exactSheep": 17626971,
+    "exactGoat": 5522133,
+    "sourceReference": "DAHD / PIB 20th Livestock Census (2019) Official State Release"
+  }
+]

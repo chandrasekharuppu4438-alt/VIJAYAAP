@@ -370,7 +370,7 @@ describe('Express REST API Security, Validation & Contract Tests', () => {
     expect(await verifyFirebaseIdToken('a.b.c')).toBeNull();
   });
 
-  it('enforces production auth config guard, production CSP headers, and CORS origin rejection', async () => {
+  it('enforces production auth config guard, production CSP headers, and strict dev/prod CORS allowlisting', async () => {
     const prevRequireAuth = process.env.REQUIRE_API_AUTH;
     delete process.env.REQUIRE_API_AUTH;
     try {
@@ -379,25 +379,136 @@ describe('Express REST API Security, Validation & Contract Tests', () => {
       if (prevRequireAuth !== undefined) process.env.REQUIRE_API_AUTH = prevRequireAuth;
     }
 
+    // Development preserves localhost and 127.0.0.1
+    const devApp = createApp({
+      nodeEnv: 'development',
+      aiClientFactory: () => makeMockAiClient('ok'),
+    });
+    const devLocalhost = await request(devApp)
+      .get('/api/v1/health')
+      .set('Origin', 'http://localhost:3000');
+    expect(devLocalhost.status).toBe(200);
+    expect(devLocalhost.headers['access-control-allow-origin']).toBe('http://localhost:3000');
+
+    const devLoopback = await request(devApp)
+      .get('/api/v1/health')
+      .set('Origin', 'http://127.0.0.1:3000');
+    expect(devLoopback.status).toBe(200);
+    expect(devLoopback.headers['access-control-allow-origin']).toBe('http://127.0.0.1:3000');
+
+    // Production allows only explicit HTTPS origins and rejects localhost, loopback, http, wildcard, and unknown
     const prodApp = createApp({
       nodeEnv: 'production',
       requireAuth: true,
+      appUrl: 'https://vijayaap.onrender.com',
+      corsAllowedOrigins: 'https://portal.ap.gov.in, http://localhost:3000, http://insecure.example.com, *',
       aiClientFactory: () => makeMockAiClient('ok'),
       verifyAuthToken: async () => null,
     });
 
-    const allowedCors = await request(prodApp)
+    const allowedAppUrl = await request(prodApp)
       .get('/api/v1/health')
-      .set('Origin', 'http://localhost:3000');
-    expect(allowedCors.status).toBe(200);
-    expect(allowedCors.headers['access-control-allow-origin']).toBe('http://localhost:3000');
-    expect(allowedCors.headers['content-security-policy']).toContain("default-src 'self'");
-    expect(allowedCors.headers['x-frame-options']).toBe('SAMEORIGIN');
+      .set('Origin', 'https://vijayaap.onrender.com');
+    expect(allowedAppUrl.status).toBe(200);
+    expect(allowedAppUrl.headers['access-control-allow-origin']).toBe('https://vijayaap.onrender.com');
+    expect(allowedAppUrl.headers['content-security-policy']).toContain("default-src 'self'");
+    expect(allowedAppUrl.headers['x-frame-options']).toBe('SAMEORIGIN');
 
-    const rejectedCors = await request(prodApp)
+    const allowedExtra = await request(prodApp)
       .get('/api/v1/health')
-      .set('Origin', 'https://untrusted.attacker.example');
-    expect(rejectedCors.status).toBe(200);
-    expect(rejectedCors.headers['access-control-allow-origin']).toBeUndefined();
+      .set('Origin', 'https://portal.ap.gov.in');
+    expect(allowedExtra.status).toBe(200);
+    expect(allowedExtra.headers['access-control-allow-origin']).toBe('https://portal.ap.gov.in');
+
+    for (const blockedOrigin of [
+      'http://localhost:3000',
+      'http://127.0.0.1:3000',
+      'https://untrusted.attacker.example',
+    ]) {
+      const rejected = await request(prodApp)
+        .get('/api/v1/health')
+        .set('Origin', blockedOrigin);
+      expect(rejected.status).toBe(200);
+      expect(rejected.headers['access-control-allow-origin']).toBeUndefined();
+    }
+
+    // No Origin header (same-origin / health probe) still succeeds
+    const noOrigin = await request(prodApp).get('/api/v1/health');
+    expect(noOrigin.status).toBe(200);
+    expect(noOrigin.headers['access-control-allow-origin']).toBeUndefined();
+  });
+
+  it('verifies VIJAYAAP health/ready branding, JSON 404, Power BI filename, offline RAG fallback, and authenticated water/irrigation route', async () => {
+    const validUser = {
+      uid: 'u-1',
+      email: 'analyst@ap.gov.in',
+      emailVerified: true,
+      role: 'Analyst' as const,
+    };
+    const app = createApp({
+      requireAuth: true,
+      verifyAuthToken: async (token) => (token === 'valid-jwt' ? validUser : null),
+      aiClientFactory: () => {
+        throw new Error('GEMINI_API_KEY_MISSING');
+      },
+      mlRateLimitMax: 2,
+    });
+
+    const health = await request(app).get('/api/v1/health');
+    expect(health.status).toBe(200);
+    expect(health.body.product).toContain('VIJAYAAP');
+
+    const ready = await request(app).get('/api/v1/ready');
+    expect(ready.status).toBe(200);
+    expect(ready.body.ready).toBe(true);
+    expect(ready.body.checks.districtsLoaded).toBe(true);
+    expect(ready.body.checks.ragIndexReady).toBe(true);
+
+    const notFound = await request(app).get('/api/v1/does-not-exist');
+    expect(notFound.status).toBe(404);
+    expect(notFound.body.error).toBe('API endpoint not found.');
+
+    const biRes = await request(app).get('/api/v1/bi/powerbi-template.m');
+    expect(biRes.status).toBe(200);
+    expect(biRes.headers['content-disposition']).toContain('vijayaap-powerbi-connector.m');
+
+    // Offline Hybrid RAG fallback still requires authentication first
+    const unauthChat = await request(app)
+      .post('/api/v1/ai/chat/stream')
+      .send({ messages: [{ role: 'user', content: 'Visakhapatnam outlook' }] });
+    expect(unauthChat.status).toBe(401);
+
+    const offlineChat = await request(app)
+      .post('/api/v1/ai/chat/stream')
+      .set('Authorization', 'Bearer valid-jwt')
+      .send({ messages: [{ role: 'user', content: 'Visakhapatnam outlook' }] });
+    expect(offlineChat.status).toBe(200);
+    expect(offlineChat.text).toContain('offline_hybrid_rag');
+    expect(offlineChat.text).toContain('VIJAYAAP Offline Grounded Brief');
+
+    // POST /api/v1/water/irrigation requires auth + validates input + applies ML rate limit
+    const unauthWater = await request(app).post('/api/v1/water/irrigation').send({});
+    expect(unauthWater.status).toBe(401);
+
+    const badWater = await request(app)
+      .post('/api/v1/water/irrigation')
+      .set('Authorization', 'Bearer valid-jwt')
+      .send({ polavaramCompletionPct: 5 });
+    expect(badWater.status).toBe(400);
+
+    const okWater = await request(app)
+      .post('/api/v1/water/irrigation')
+      .set('Authorization', 'Bearer valid-jwt')
+      .send({ preset: 'polavaram_interlinking' });
+    expect(okWater.status).toBe(200);
+    expect(okWater.body.success).toBe(true);
+    expect(okWater.body.water).toBeDefined();
+
+    // 3rd ML-limited call hits 429
+    const limitedWater = await request(app)
+      .post('/api/v1/water/irrigation')
+      .set('Authorization', 'Bearer valid-jwt')
+      .send({ preset: 'baseline_canal' });
+    expect(limitedWater.status).toBe(429);
   });
 });

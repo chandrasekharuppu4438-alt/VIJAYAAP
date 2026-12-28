@@ -29,6 +29,7 @@ import {
 } from 'lucide-react';
 import { AP_DISTRICTS } from './data/apDistricts';
 import { useFirebase } from './contexts/FirebaseContext';
+import { GisProvider } from './contexts/GisContext';
 import { computeAllDistrictAnalytics, DEFAULT_DEI_WEIGHTS, formatInr, formatInrCrore } from './utils/analytics';
 import { CommandPalette } from './components/CommandPalette';
 import { useDataQualityScorecard } from './hooks/useDataQualityScorecard';
@@ -394,7 +395,7 @@ Methodological Note: Research analytical baseline calibrated to AP Socio-Economi
   );
 
   return (
-    <div className="min-h-screen flex bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+    <div className="min-h-screen flex overflow-x-hidden bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
       {/* Desktop Fixed Sidebar */}
       {!presentationMode && (
         <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 z-30">
@@ -662,7 +663,7 @@ Methodological Note: Research analytical baseline calibrated to AP Socio-Economi
         )}
 
         {/* Main Analytical Viewport */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto space-y-4">
+        <main className="flex-1 min-w-0 overflow-x-hidden p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto space-y-4">
           {/* Global Live Data-Quality & Provenance Strip across all 12 workspaces */}
           <div className="bg-amber-50/80 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-800/70 rounded-xl px-4 py-2.5 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -712,6 +713,7 @@ Methodological Note: Research analytical baseline calibrated to AP Socio-Economi
             )}
           </div>
 
+          <GisProvider selectedDistrictId={selectedDistrictId} onSelectDistrict={setSelectedDistrictId}>
           <Suspense
             fallback={
               <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-8 text-xs text-slate-500 dark:text-slate-400">
@@ -826,6 +828,7 @@ Methodological Note: Research analytical baseline calibrated to AP Socio-Economi
               />
             )}
           </Suspense>
+          </GisProvider>
         </main>
 
         {/* Quiet Institutional Footer */}

@@ -1,0 +1,194 @@
+{
+  "metadata": {
+    "datasetId": "CH6-LIV-01",
+    "title": "Andhra Pradesh Livestock Census Official Verified Series (18th 2007, 19th 2012, 20th 2019)",
+    "publisher": "Department of Animal Husbandry and Dairying (DAHD), Ministry of Fisheries, Animal Husbandry and Dairying, Govt. of India / PIB",
+    "primaryUrl": "https://dahd.gov.in/schemes/programmes/animal-husbandry-statistics",
+    "verificationUrl": "https://pib.gov.in/",
+    "reconciliationStatus": "EXACT_SINGLE_ANIMAL_MATCH_2019_13_DISTRICTS",
+    "geographyNote": "20th Livestock Census (2019) was enumerated across the 13 pre-April-2022 districts of Andhra Pradesh. Proportional disaggregation into 26 successor districts is strictly prohibited pending official mandal-level LGD microdata."
+  },
+  "stateSeries2007to2019": [
+    {
+      "censusEdition": "18th Livestock Census",
+      "censusYear": 2007,
+      "geographyScope": "Andhra Pradesh (Post-Bifurcation 13-District Comparable State Total)",
+      "cattleMillions": 5.47,
+      "buffaloMillions": 8.23,
+      "sheepMillions": 12.18,
+      "goatMillions": 4.82,
+      "exactCattle": null,
+      "exactBuffalo": null,
+      "exactSheep": null,
+      "exactGoat": null,
+      "sourceReference": "DAHD 18th Livestock Census (2007) AP Post-Bifurcation Comparative State Series"
+    },
+    {
+      "censusEdition": "19th Livestock Census",
+      "censusYear": 2012,
+      "geographyScope": "Andhra Pradesh (Post-Bifurcation 13-District Comparable State Total)",
+      "cattleMillions": 4.72,
+      "buffaloMillions": 6.46,
+      "sheepMillions": 13.56,
+      "goatMillions": 4.50,
+      "exactCattle": null,
+      "exactBuffalo": null,
+      "exactSheep": null,
+      "exactGoat": null,
+      "sourceReference": "DAHD 19th Livestock Census (2012) AP Post-Bifurcation Comparative State Series"
+    },
+    {
+      "censusEdition": "20th Livestock Census",
+      "censusYear": 2019,
+      "geographyScope": "Andhra Pradesh (Post-Bifurcation 13-District Comparable State Total)",
+      "cattleMillions": 4.60,
+      "buffaloMillions": 6.22,
+      "sheepMillions": 17.63,
+      "goatMillions": 5.52,
+      "exactCattle": 4600087,
+      "exactBuffalo": 6219499,
+      "exactSheep": 17626971,
+      "exactGoat": 5522133,
+      "sourceReference": "DAHD / PIB 20th Livestock Census (2019) Official State Release"
+    }
+  ],
+  "officialStateTotals2019": {
+    "cattle": 4600087,
+    "buffalo": 6219499,
+    "sheep": 17626971,
+    "goat": 5522133,
+    "totalMajorLivestock": 33968690
+  },
+  "districts13Census2019": [
+    {
+      "oldDistrict13LgdCode": 519,
+      "oldDistrict13Name": "Srikakulam",
+      "region": "North Andhra",
+      "cattle": 571943,
+      "buffalo": 48481,
+      "sheep": 738910,
+      "goat": 335684,
+      "successor26Districts": ["Srikakulam", "Parvathipuram Manyam", "Vizianagaram"]
+    },
+    {
+      "oldDistrict13LgdCode": 521,
+      "oldDistrict13Name": "Vizianagaram",
+      "region": "North Andhra",
+      "cattle": 490989,
+      "buffalo": 135858,
+      "sheep": 540336,
+      "goat": 271205,
+      "successor26Districts": ["Vizianagaram", "Parvathipuram Manyam"]
+    },
+    {
+      "oldDistrict13LgdCode": 520,
+      "oldDistrict13Name": "Visakhapatnam",
+      "region": "North Andhra",
+      "cattle": 648743,
+      "buffalo": 318846,
+      "sheep": 371430,
+      "goat": 435620,
+      "successor26Districts": ["Visakhapatnam", "Anakapalli", "Alluri Sitharama Raju"]
+    },
+    {
+      "oldDistrict13LgdCode": 505,
+      "oldDistrict13Name": "East Godavari",
+      "region": "Coastal Andhra",
+      "cattle": 396021,
+      "buffalo": 585246,
+      "sheep": 316480,
+      "goat": 318696,
+      "successor26Districts": ["Kakinada", "East Godavari", "Dr. B.R. Ambedkar Konaseema", "Alluri Sitharama Raju"]
+    },
+    {
+      "oldDistrict13LgdCode": 523,
+      "oldDistrict13Name": "West Godavari",
+      "region": "Coastal Andhra",
+      "cattle": 201102,
+      "buffalo": 627909,
+      "sheep": 478551,
+      "goat": 207067,
+      "successor26Districts": ["West Godavari", "Eluru", "East Godavari"]
+    },
+    {
+      "oldDistrict13LgdCode": 510,
+      "oldDistrict13Name": "Krishna",
+      "region": "Coastal Andhra",
+      "cattle": 78846,
+      "buffalo": 669773,
+      "sheep": 593007,
+      "goat": 196986,
+      "successor26Districts": ["Krishna", "NTR", "Eluru"]
+    },
+    {
+      "oldDistrict13LgdCode": 506,
+      "oldDistrict13Name": "Guntur",
+      "region": "Coastal Andhra",
+      "cattle": 95927,
+      "buffalo": 882347,
+      "sheep": 704863,
+      "goat": 196153,
+      "successor26Districts": ["Guntur", "Palnadu", "Bapatla"]
+    },
+    {
+      "oldDistrict13LgdCode": 517,
+      "oldDistrict13Name": "Prakasam",
+      "region": "Coastal Andhra",
+      "cattle": 68309,
+      "buffalo": 926651,
+      "sheep": 2033479,
+      "goat": 498472,
+      "successor26Districts": ["Prakasam", "Bapatla", "Sri Potti Sriramulu Nellore"]
+    },
+    {
+      "oldDistrict13LgdCode": 515,
+      "oldDistrict13Name": "SPSR Nellore",
+      "region": "Coastal Andhra",
+      "cattle": 107858,
+      "buffalo": 745829,
+      "sheep": 1370812,
+      "goat": 453820,
+      "successor26Districts": ["Sri Potti Sriramulu Nellore", "Tirupati"]
+    },
+    {
+      "oldDistrict13LgdCode": 504,
+      "oldDistrict13Name": "Y.S.R. Kadapa",
+      "region": "Rayalaseema",
+      "cattle": 137099,
+      "buffalo": 486581,
+      "sheep": 1869861,
+      "goat": 578607,
+      "successor26Districts": ["YSR Kadapa", "Annamayya"]
+    },
+    {
+      "oldDistrict13LgdCode": 511,
+      "oldDistrict13Name": "Kurnool",
+      "region": "Rayalaseema",
+      "cattle": 356122,
+      "buffalo": 419855,
+      "sheep": 1985957,
+      "goat": 610574,
+      "successor26Districts": ["Kurnool", "Nandyal"]
+    },
+    {
+      "oldDistrict13LgdCode": 502,
+      "oldDistrict13Name": "Ananthapuramu",
+      "region": "Rayalaseema",
+      "cattle": 497102,
+      "buffalo": 285443,
+      "sheep": 4926587,
+      "goat": 884186,
+      "successor26Districts": ["Ananthapuramu", "Sri Sathya Sai"]
+    },
+    {
+      "oldDistrict13LgdCode": 503,
+      "oldDistrict13Name": "Chittoor",
+      "region": "Rayalaseema",
+      "cattle": 950026,
+      "buffalo": 86680,
+      "sheep": 1696698,
+      "goat": 535063,
+      "successor26Districts": ["Chittoor", "Tirupati", "Annamayya"]
+    }
+  ]
+}

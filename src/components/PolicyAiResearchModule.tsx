@@ -1,5 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { authFetch } from '../lib/authFetch';
+import { useDistrictSpatialContext } from '../hooks/useSpatialContext';
+import { SpatialContextStrip } from './gis/SpatialContextStrip';
+import { Phase6ResearchPanel } from './phase6/Phase6ResearchPanel';
 import {
   CheckCircle2,
   ChevronDown,
@@ -553,8 +556,11 @@ export const PolicyAiResearchModule: React.FC<PolicyAiResearchModuleProps> = ({
 
   const categories = ['All', ...Array.from(new Set(AP_POLICIES.map((p) => p.category)))];
 
+  const { context: spatialContext } = useDistrictSpatialContext(selectedDistrictId, analytics);
+
   return (
     <div className="space-y-6">
+      <SpatialContextStrip context={spatialContext} workspaceFocus="executive" />
       {/* Header */}
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between border-b border-slate-200 dark:border-slate-800 pb-5">
         <div>
@@ -1513,6 +1519,8 @@ export const PolicyAiResearchModule: React.FC<PolicyAiResearchModuleProps> = ({
           </div>
         )}
       </div>
+
+      <Phase6ResearchPanel />
     </div>
   );
 };

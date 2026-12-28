@@ -1,0 +1,232 @@
+[
+  {
+    "oldDistrict13LgdCode": 519,
+    "oldDistrict13Name": "Srikakulam",
+    "region": "North Andhra",
+    "censusYear": 2019,
+    "censusEdition": "20th Livestock Census",
+    "cattle": 571943,
+    "buffalo": 48481,
+    "sheep": 738910,
+    "goat": 335684,
+    "totalMajorLivestock": 1695018,
+    "successor26Districts": [
+      "Srikakulam",
+      "Parvathipuram Manyam",
+      "Vizianagaram"
+    ],
+    "evidenceTier": "VERIFIED_OFFICIAL_13_DISTRICT"
+  },
+  {
+    "oldDistrict13LgdCode": 521,
+    "oldDistrict13Name": "Vizianagaram",
+    "region": "North Andhra",
+    "censusYear": 2019,
+    "censusEdition": "20th Livestock Census",
+    "cattle": 490989,
+    "buffalo": 135858,
+    "sheep": 540336,
+    "goat": 271205,
+    "totalMajorLivestock": 1438388,
+    "successor26Districts": [
+      "Vizianagaram",
+      "Parvathipuram Manyam"
+    ],
+    "evidenceTier": "VERIFIED_OFFICIAL_13_DISTRICT"
+  },
+  {
+    "oldDistrict13LgdCode": 520,
+    "oldDistrict13Name": "Visakhapatnam",
+    "region": "North Andhra",
+    "censusYear": 2019,
+    "censusEdition": "20th Livestock Census",
+    "cattle": 648743,
+    "buffalo": 318846,
+    "sheep": 371430,
+    "goat": 435620,
+    "totalMajorLivestock": 1774639,
+    "successor26Districts": [
+      "Visakhapatnam",
+      "Anakapalli",
+      "Alluri Sitharama Raju"
+    ],
+    "evidenceTier": "VERIFIED_OFFICIAL_13_DISTRICT"
+  },
+  {
+    "oldDistrict13LgdCode": 505,
+    "oldDistrict13Name": "East Godavari",
+    "region": "Coastal Andhra",
+    "censusYear": 2019,
+    "censusEdition": "20th Livestock Census",
+    "cattle": 396021,
+    "buffalo": 585246,
+    "sheep": 316480,
+    "goat": 318696,
+    "totalMajorLivestock": 1616443,
+    "successor26Districts": [
+      "Kakinada",
+      "East Godavari",
+      "Dr. B.R. Ambedkar Konaseema",
+      "Alluri Sitharama Raju"
+    ],
+    "evidenceTier": "VERIFIED_OFFICIAL_13_DISTRICT"
+  },
+  {
+    "oldDistrict13LgdCode": 523,
+    "oldDistrict13Name": "West Godavari",
+    "region": "Coastal Andhra",
+    "censusYear": 2019,
+    "censusEdition": "20th Livestock Census",
+    "cattle": 201102,
+    "buffalo": 627909,
+    "sheep": 478551,
+    "goat": 207067,
+    "totalMajorLivestock": 1514629,
+    "successor26Districts": [
+      "West Godavari",
+      "Eluru",
+      "East Godavari"
+    ],
+    "evidenceTier": "VERIFIED_OFFICIAL_13_DISTRICT"
+  },
+  {
+    "oldDistrict13LgdCode": 510,
+    "oldDistrict13Name": "Krishna",
+    "region": "Coastal Andhra",
+    "censusYear": 2019,
+    "censusEdition": "20th Livestock Census",
+    "cattle": 78846,
+    "buffalo": 669773,
+    "sheep": 593007,
+    "goat": 196986,
+    "totalMajorLivestock": 1538612,
+    "successor26Districts": [
+      "Krishna",
+      "NTR",
+      "Eluru"
+    ],
+    "evidenceTier": "VERIFIED_OFFICIAL_13_DISTRICT"
+  },
+  {
+    "oldDistrict13LgdCode": 506,
+    "oldDistrict13Name": "Guntur",
+    "region": "Coastal Andhra",
+    "censusYear": 2019,
+    "censusEdition": "20th Livestock Census",
+    "cattle": 95927,
+    "buffalo": 882347,
+    "sheep": 704863,
+    "goat": 196153,
+    "totalMajorLivestock": 1879290,
+    "successor26Districts": [
+      "Guntur",
+      "Palnadu",
+      "Bapatla"
+    ],
+    "evidenceTier": "VERIFIED_OFFICIAL_13_DISTRICT"
+  },
+  {
+    "oldDistrict13LgdCode": 517,
+    "oldDistrict13Name": "Prakasam",
+    "region": "Coastal Andhra",
+    "censusYear": 2019,
+    "censusEdition": "20th Livestock Census",
+    "cattle": 68309,
+    "buffalo": 926651,
+    "sheep": 2033479,
+    "goat": 498472,
+    "totalMajorLivestock": 3526911,
+    "successor26Districts": [
+      "Prakasam",
+      "Bapatla",
+      "Sri Potti Sriramulu Nellore"
+    ],
+    "evidenceTier": "VERIFIED_OFFICIAL_13_DISTRICT"
+  },
+  {
+    "oldDistrict13LgdCode": 515,
+    "oldDistrict13Name": "SPSR Nellore",
+    "region": "Coastal Andhra",
+    "censusYear": 2019,
+    "censusEdition": "20th Livestock Census",
+    "cattle": 107858,
+    "buffalo": 745829,
+    "sheep": 1370812,
+    "goat": 453820,
+    "totalMajorLivestock": 2678319,
+    "successor26Districts": [
+      "Sri Potti Sriramulu Nellore",
+      "Tirupati"
+    ],
+    "evidenceTier": "VERIFIED_OFFICIAL_13_DISTRICT"
+  },
+  {
+    "oldDistrict13LgdCode": 504,
+    "oldDistrict13Name": "Y.S.R. Kadapa",
+    "region": "Rayalaseema",
+    "censusYear": 2019,
+    "censusEdition": "20th Livestock Census",
+    "cattle": 137099,
+    "buffalo": 486581,
+    "sheep": 1869861,
+    "goat": 578607,
+    "totalMajorLivestock": 3072148,
+    "successor26Districts": [
+      "YSR Kadapa",
+      "Annamayya"
+    ],
+    "evidenceTier": "VERIFIED_OFFICIAL_13_DISTRICT"
+  },
+  {
+    "oldDistrict13LgdCode": 511,
+    "oldDistrict13Name": "Kurnool",
+    "region": "Rayalaseema",
+    "censusYear": 2019,
+    "censusEdition": "20th Livestock Census",
+    "cattle": 356122,
+    "buffalo": 419855,
+    "sheep": 1985957,
+    "goat": 610574,
+    "totalMajorLivestock": 3372508,
+    "successor26Districts": [
+      "Kurnool",
+      "Nandyal"
+    ],
+    "evidenceTier": "VERIFIED_OFFICIAL_13_DISTRICT"
+  },
+  {
+    "oldDistrict13LgdCode": 502,
+    "oldDistrict13Name": "Ananthapuramu",
+    "region": "Rayalaseema",
+    "censusYear": 2019,
+    "censusEdition": "20th Livestock Census",
+    "cattle": 497102,
+    "buffalo": 285443,
+    "sheep": 4926587,
+    "goat": 884186,
+    "totalMajorLivestock": 6593318,
+    "successor26Districts": [
+      "Ananthapuramu",
+      "Sri Sathya Sai"
+    ],
+    "evidenceTier": "VERIFIED_OFFICIAL_13_DISTRICT"
+  },
+  {
+    "oldDistrict13LgdCode": 503,
+    "oldDistrict13Name": "Chittoor",
+    "region": "Rayalaseema",
+    "censusYear": 2019,
+    "censusEdition": "20th Livestock Census",
+    "cattle": 950026,
+    "buffalo": 86680,
+    "sheep": 1696698,
+    "goat": 535063,
+    "totalMajorLivestock": 3268467,
+    "successor26Districts": [
+      "Chittoor",
+      "Tirupati",
+      "Annamayya"
+    ],
+    "evidenceTier": "VERIFIED_OFFICIAL_13_DISTRICT"
+  }
+]

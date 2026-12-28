@@ -51,7 +51,8 @@ describe('Phase 6 Power BI Semantic Layer, PDF/XLSX Exports, Async Jobs & Observ
 
     const mRes = await request(app).get('/api/v1/bi/powerbi-template.m');
     expect(mRes.status).toBe(200);
-    expect(mRes.headers['content-disposition']).toContain('ap-economic-intelligence-powerbi.m');
+    expect(mRes.headers['content-disposition']).toContain('vijayaap-powerbi-connector.m');
+    expect(mRes.text).toContain('VIJAYAAP');
     expect(mRes.text).toContain('Web.Contents');
     expect(mRes.text).toContain('/api/v1/bi/semantic-model');
   });

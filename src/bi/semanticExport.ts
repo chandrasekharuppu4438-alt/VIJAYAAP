@@ -37,6 +37,7 @@ export const POWER_BI_TABLES = [
 export type PowerBiTableName = (typeof POWER_BI_TABLES)[number];
 
 export interface PowerBiSemanticModelBundle {
+  product: 'VIJAYAAP — Andhra Pradesh Economic Intelligence Platform';
   schemaVersion: string;
   generatedAtUtc: string;
   dataArchitecture: 'Firebase Firestore + Zero-SQL Semantic Feed';
@@ -164,6 +165,7 @@ export function buildPowerBiSemanticModel(): PowerBiSemanticModelBundle {
     .digest('hex');
 
   return {
+    product: 'VIJAYAAP — Andhra Pradesh Economic Intelligence Platform',
     schemaVersion: '2026.6.0-star',
     generatedAtUtc: new Date().toISOString(),
     dataArchitecture: 'Firebase Firestore + Zero-SQL Semantic Feed',
@@ -224,8 +226,9 @@ export function rowsToCsv(rows: Array<Record<string, string | number>>): string 
 
 export function buildPowerQueryScript(baseUrl: string): string {
   const safeBase = baseUrl.replace(/[^a-zA-Z0-9:/._-]/g, '').replace(/\/+$/, '');
-  return `// AP Economic Intelligence AI — Power BI Desktop Power Query (M) Semantic Connector
-// Architecture: Zero-SQL REST JSON Star Schema (Chapters 43–45)
+  return `// VIJAYAAP — Andhra Pradesh Economic Intelligence Platform
+// Power BI Desktop Power Query (M) Semantic Connector
+// Architecture: Zero-SQL REST JSON Star Schema (26 Districts + 13-District Historical Livestock)
 // Usage: Power BI Desktop -> Home -> Get Data -> Blank Query -> Advanced Editor -> Paste
 
 let
@@ -293,8 +296,8 @@ export async function generateDistrictBriefPdfBuffer(
       size: 'A4',
       margin: 48,
       info: {
-        Title: `AP Economic Intelligence Brief — ${d.name}`,
-        Author: 'AP Economic Intelligence AI',
+        Title: `VIJAYAAP — District Economic Intelligence Brief: ${d.name}`,
+        Author: 'VIJAYAAP — Andhra Pradesh Economic Intelligence Platform',
         Subject: `District Economic Brief (${d.code}, ${d.region})`,
       },
     });
@@ -307,7 +310,7 @@ export async function generateDistrictBriefPdfBuffer(
     // Header Banner
     doc.rect(0, 0, doc.page.width, 92).fill('#0f172a');
     doc.fillColor('#93c5fd').font('Helvetica-Bold').fontSize(9).text(
-      'AP ECONOMIC INTELLIGENCE AI · EXECUTIVE DECISION BRIEF',
+      'VIJAYAAP — ANDHRA PRADESH ECONOMIC INTELLIGENCE PLATFORM · EXECUTIVE BRIEF',
       48,
       24
     );
@@ -444,10 +447,10 @@ export async function generateDistrictBriefPdfBuffer(
     }
 
     // Provenance Footer
-    const footerY = doc.page.height - 72;
+    const footerY = doc.page.height - 76;
     doc.moveTo(48, footerY).lineTo(doc.page.width - 48, footerY).strokeColor('#cbd5e1').stroke();
-    doc.font('Helvetica').fontSize(7.8).fillColor('#64748b').text(
-      `Generated UTC: ${generatedUtc} · Dataset SHA-256: ${bundleHash}… · Governance: Calibrated 2024–25 research baseline & conditional statistical models (not official DES/AP Government statutory determinations).`,
+    doc.font('Helvetica').fontSize(7.5).fillColor('#64748b').text(
+      `VIJAYAAP · Generated UTC: ${generatedUtc} · Dataset SHA-256: ${bundleHash}… · Reporting Period: 2024–25 Calibrated Baseline (Units: INR Cr, INR/capita, %, 0–100). Limitations: Official SOI/APSAC boundaries, 26-district livestock disaggregation, and district fiscal actuals remain pending official ingestion.`,
       48,
       footerY + 8,
       { width: doc.page.width - 96 }
@@ -459,7 +462,7 @@ export async function generateDistrictBriefPdfBuffer(
   const sha256 = crypto.createHash('sha256').update(buffer).digest('hex');
   return {
     buffer,
-    filename: `ap-economic-brief-${d.id}.pdf`,
+    filename: `vijayaap-district-brief-${d.id}.pdf`,
     sha256,
   };
 }
@@ -477,7 +480,7 @@ export async function generateExecutiveWorkbookBuffer(regionFilter: 'All' | Regi
       : analytics.filter((a) => a.district.region === regionFilter);
 
   const wb = new ExcelJS.Workbook();
-  wb.creator = 'AP Economic Intelligence AI';
+  wb.creator = 'VIJAYAAP — Andhra Pradesh Economic Intelligence Platform';
   wb.created = new Date();
 
   const headerStyle: Partial<ExcelJS.Style> = {
@@ -488,10 +491,11 @@ export async function generateExecutiveWorkbookBuffer(regionFilter: 'All' | Regi
 
   // Sheet 1: Executive Summary
   const s1 = wb.addWorksheet('Executive_Summary', { views: [{ state: 'frozen', ySplit: 4 }] });
-  s1.addRow(['AP Economic Intelligence AI — Enterprise Executive Workbook']);
+  s1.addRow(['VIJAYAAP — Andhra Pradesh Economic Intelligence Platform · Executive Workbook']);
   s1.getRow(1).font = { bold: true, size: 14, color: { argb: 'FF1E3A8A' } };
   s1.addRow([
     `Region Scope: ${regionFilter}`,
+    `Reporting Period: 2024–25 Calibrated Baseline`,
     `Generated UTC: ${bundle.generatedAtUtc}`,
     `Dataset SHA-256: ${bundle.datasetSha256.slice(0, 24)}`,
   ]);
@@ -507,14 +511,20 @@ export async function generateExecutiveWorkbookBuffer(regionFilter: 'All' | Regi
   const meanGrowth = scoped.reduce((s, a) => s + a.district.realGrowthPct, 0) / Math.max(1, scoped.length);
   const meanDei = scoped.reduce((s, a) => s + a.deiScore, 0) / Math.max(1, scoped.length);
 
-  const kpiHdr = s1.addRow(['Metric', 'Value', 'Unit / Basis', 'Notes']);
+  const kpiHdr = s1.addRow(['Metric', 'Value', 'Unit / Basis', 'Source, Methodology & Limitations']);
   kpiHdr.eachCell((c) => Object.assign(c, headerStyle));
-  s1.addRow(['Districts Covered', scoped.length, 'Count', `Filtered scope (${regionFilter})`]);
-  s1.addRow(['Aggregate GDDP (Current)', Math.round(totalGddp), 'INR Crore', '2024–25 calibrated baseline']);
-  s1.addRow(['Weighted Per Capita Income', Math.round(weightedPci), 'INR / Annum', 'Population-weighted NDDP/capita']);
-  s1.addRow(['Mean Real Growth Rate', Number(meanGrowth.toFixed(2)), '% YoY', 'Constant 2011–12 price basis']);
-  s1.addRow(['Mean Composite DEI Score', Number(meanDei.toFixed(2)), '0–100 Scale', '6-dimension Chapter 14 index']);
-  s1.columns = [{ width: 30 }, { width: 22 }, { width: 22 }, { width: 42 }];
+  s1.addRow(['Districts Covered', scoped.length, 'Count', `Filtered geography scope (${regionFilter})`]);
+  s1.addRow(['Aggregate GDDP (Current)', Math.round(totalGddp), 'INR Crore', '2024–25 calibrated baseline (DS-001 structure)']);
+  s1.addRow(['Weighted Per Capita Income', Math.round(weightedPci), 'INR / Annum', 'Population-weighted NDDP per capita']);
+  s1.addRow(['Mean Real Growth Rate', Number(meanGrowth.toFixed(2)), '% YoY', 'Constant 2011–12 price basis (DS-003 deflator standard)']);
+  s1.addRow(['Mean Composite DEI Score', Number(meanDei.toFixed(2)), '0–100 Scale', 'Derived 6-dimension min-max weighted index']);
+  s1.addRow([
+    'External Data Limitations',
+    'Pending Ingestion',
+    'Governance Note',
+    'Official SOI/APSAC boundaries, 26-district livestock disaggregation, and district-level fiscal actuals are not fabricated.',
+  ]);
+  s1.columns = [{ width: 30 }, { width: 22 }, { width: 22 }, { width: 64 }];
 
   // Sheet 2: 26-District Metrics
   const s2 = wb.addWorksheet('District_Metrics', { views: [{ state: 'frozen', ySplit: 1 }] });
@@ -606,7 +616,7 @@ export async function generateExecutiveWorkbookBuffer(regionFilter: 'All' | Regi
 
   return {
     buffer,
-    filename: `ap-economic-intelligence-${slug}.xlsx`,
+    filename: `vijayaap-executive-workbook-${slug}.xlsx`,
     sha256,
   };
 }
@@ -669,12 +679,12 @@ export async function generateCabinetDossierPdfBuffer(
   const pageCount = includeSpotlight ? 4 : 3;
 
   const drawFooter = (doc: PDFKit.PDFDocument, pageNum: number) => {
-    const footerY = doc.page.height - 58;
+    const footerY = doc.page.height - 64;
     doc.moveTo(48, footerY).lineTo(doc.page.width - 48, footerY).strokeColor('#cbd5e1').stroke();
-    doc.font('Helvetica').fontSize(7.5).fillColor('#64748b').text(
-      `AP Economic Intelligence AI · Cabinet Dossier · Page ${pageNum} of ${pageCount} · UTC ${generatedUtc.slice(0, 19)}Z · Dataset SHA-256: ${bundleHash}…`,
+    doc.font('Helvetica').fontSize(7.2).fillColor('#64748b').text(
+      `VIJAYAAP — Andhra Pradesh Economic Intelligence Platform · Cabinet Dossier · Page ${pageNum} of ${pageCount} · UTC ${generatedUtc.slice(0, 19)}Z · Dataset SHA-256: ${bundleHash}…\n2024–25 Calibrated Baseline & Conditional Simulations. Limitations: Official SOI/APSAC boundaries, 26-district livestock disaggregation & district fiscal actuals pending official ingestion.`,
       48,
-      footerY + 8,
+      footerY + 6,
       { width: doc.page.width - 96 }
     );
   };
@@ -684,8 +694,8 @@ export async function generateCabinetDossierPdfBuffer(
       size: 'A4',
       margin: 48,
       info: {
-        Title: 'Andhra Pradesh Statewide Executive Cabinet Dossier',
-        Author: 'AP Economic Intelligence AI',
+        Title: 'VIJAYAAP — Andhra Pradesh Statewide Executive Cabinet Dossier',
+        Author: 'VIJAYAAP — Andhra Pradesh Economic Intelligence Platform',
         Subject: 'Statewide Macroeconomics, KKT Capital Allocation & Macro-Shock Stress Dossier',
       },
     });
@@ -698,7 +708,7 @@ export async function generateCabinetDossierPdfBuffer(
     // ================= PAGE 1: STATEWIDE MACRO OVERVIEW =================
     doc.rect(0, 0, doc.page.width, 96).fill('#0f172a');
     doc.fillColor('#93c5fd').font('Helvetica-Bold').fontSize(9).text(
-      'ANDHRA PRADESH ECONOMIC INTELLIGENCE AI · STATEWIDE CABINET DOSSIER',
+      'VIJAYAAP — ANDHRA PRADESH ECONOMIC INTELLIGENCE PLATFORM · CABINET DOSSIER',
       48,
       24
     );
@@ -966,7 +976,7 @@ export async function generateCabinetDossierPdfBuffer(
   const sha256 = crypto.createHash('sha256').update(buffer).digest('hex');
   return {
     buffer,
-    filename: `ap-cabinet-dossier-${allocationStrategy}-${shockPreset}.pdf`,
+    filename: `vijayaap-cabinet-dossier-${allocationStrategy}-${shockPreset}.pdf`,
     sha256,
     pageCount,
   };

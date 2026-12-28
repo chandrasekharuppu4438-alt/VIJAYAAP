@@ -1,0 +1,531 @@
+[
+  {
+    "district26Id": "srikakulam",
+    "district26Name": "Srikakulam",
+    "lgdDistrictCode": 519,
+    "parent13Districts": [
+      "Srikakulam"
+    ],
+    "splitComplexity": "DIRECT_SUBSET_SINGLE_PARENT",
+    "cattle2019Actual": null,
+    "buffalo2019Actual": null,
+    "sheep2019Actual": null,
+    "goat2019Actual": null,
+    "harmonizationStatus": "UNAVAILABLE_PENDING_MANDAL_MICRODATA",
+    "parent13EnvelopeCattleMax": 571943,
+    "parent13EnvelopeBuffaloMax": 48481,
+    "parent13EnvelopeSheepMax": 738910,
+    "parent13EnvelopeGoatMax": 335684,
+    "proportionalAllocationProhibited": true,
+    "methodologyNote": "Srikakulam is a strict geographic subset of original Srikakulam district. Proportional disaggregation by area or mandal count is prohibited because livestock density varies sharply across urban/rural mandals."
+  },
+  {
+    "district26Id": "parvathipuram-manyam",
+    "district26Name": "Parvathipuram Manyam",
+    "lgdDistrictCode": 743,
+    "parent13Districts": [
+      "Vizianagaram",
+      "Srikakulam"
+    ],
+    "splitComplexity": "MULTI_PARENT_REORGANISATION",
+    "cattle2019Actual": null,
+    "buffalo2019Actual": null,
+    "sheep2019Actual": null,
+    "goat2019Actual": null,
+    "harmonizationStatus": "UNAVAILABLE_PENDING_MANDAL_MICRODATA",
+    "parent13EnvelopeCattleMax": 1062932,
+    "parent13EnvelopeBuffaloMax": 184339,
+    "parent13EnvelopeSheepMax": 1279246,
+    "parent13EnvelopeGoatMax": 606889,
+    "proportionalAllocationProhibited": true,
+    "methodologyNote": "Parvathipuram Manyam merges mandals from Vizianagaram & Srikakulam. Official 20th Livestock Census (2019) counts exist only at 13-district level; mandal-level LGD microdata are required for bottom-up aggregation."
+  },
+  {
+    "district26Id": "vizianagaram",
+    "district26Name": "Vizianagaram",
+    "lgdDistrictCode": 521,
+    "parent13Districts": [
+      "Vizianagaram",
+      "Srikakulam"
+    ],
+    "splitComplexity": "MULTI_PARENT_REORGANISATION",
+    "cattle2019Actual": null,
+    "buffalo2019Actual": null,
+    "sheep2019Actual": null,
+    "goat2019Actual": null,
+    "harmonizationStatus": "UNAVAILABLE_PENDING_MANDAL_MICRODATA",
+    "parent13EnvelopeCattleMax": 1062932,
+    "parent13EnvelopeBuffaloMax": 184339,
+    "parent13EnvelopeSheepMax": 1279246,
+    "parent13EnvelopeGoatMax": 606889,
+    "proportionalAllocationProhibited": true,
+    "methodologyNote": "Vizianagaram merges mandals from Vizianagaram & Srikakulam. Official 20th Livestock Census (2019) counts exist only at 13-district level; mandal-level LGD microdata are required for bottom-up aggregation."
+  },
+  {
+    "district26Id": "visakhapatnam",
+    "district26Name": "Visakhapatnam",
+    "lgdDistrictCode": 520,
+    "parent13Districts": [
+      "Visakhapatnam"
+    ],
+    "splitComplexity": "DIRECT_SUBSET_SINGLE_PARENT",
+    "cattle2019Actual": null,
+    "buffalo2019Actual": null,
+    "sheep2019Actual": null,
+    "goat2019Actual": null,
+    "harmonizationStatus": "UNAVAILABLE_PENDING_MANDAL_MICRODATA",
+    "parent13EnvelopeCattleMax": 648743,
+    "parent13EnvelopeBuffaloMax": 318846,
+    "parent13EnvelopeSheepMax": 371430,
+    "parent13EnvelopeGoatMax": 435620,
+    "proportionalAllocationProhibited": true,
+    "methodologyNote": "Visakhapatnam is a strict geographic subset of original Visakhapatnam district. Proportional disaggregation by area or mandal count is prohibited because livestock density varies sharply across urban/rural mandals."
+  },
+  {
+    "district26Id": "anakapalli",
+    "district26Name": "Anakapalli",
+    "lgdDistrictCode": 744,
+    "parent13Districts": [
+      "Visakhapatnam"
+    ],
+    "splitComplexity": "DIRECT_SUBSET_SINGLE_PARENT",
+    "cattle2019Actual": null,
+    "buffalo2019Actual": null,
+    "sheep2019Actual": null,
+    "goat2019Actual": null,
+    "harmonizationStatus": "UNAVAILABLE_PENDING_MANDAL_MICRODATA",
+    "parent13EnvelopeCattleMax": 648743,
+    "parent13EnvelopeBuffaloMax": 318846,
+    "parent13EnvelopeSheepMax": 371430,
+    "parent13EnvelopeGoatMax": 435620,
+    "proportionalAllocationProhibited": true,
+    "methodologyNote": "Anakapalli is a strict geographic subset of original Visakhapatnam district. Proportional disaggregation by area or mandal count is prohibited because livestock density varies sharply across urban/rural mandals."
+  },
+  {
+    "district26Id": "alluri-sitharama-raju",
+    "district26Name": "Alluri Sitharama Raju",
+    "lgdDistrictCode": 745,
+    "parent13Districts": [
+      "Visakhapatnam",
+      "East Godavari"
+    ],
+    "splitComplexity": "MULTI_PARENT_REORGANISATION",
+    "cattle2019Actual": null,
+    "buffalo2019Actual": null,
+    "sheep2019Actual": null,
+    "goat2019Actual": null,
+    "harmonizationStatus": "UNAVAILABLE_PENDING_MANDAL_MICRODATA",
+    "parent13EnvelopeCattleMax": 1044764,
+    "parent13EnvelopeBuffaloMax": 904092,
+    "parent13EnvelopeSheepMax": 687910,
+    "parent13EnvelopeGoatMax": 754316,
+    "proportionalAllocationProhibited": true,
+    "methodologyNote": "Alluri Sitharama Raju merges mandals from Visakhapatnam & East Godavari. Official 20th Livestock Census (2019) counts exist only at 13-district level; mandal-level LGD microdata are required for bottom-up aggregation."
+  },
+  {
+    "district26Id": "kakinada",
+    "district26Name": "Kakinada",
+    "lgdDistrictCode": 746,
+    "parent13Districts": [
+      "East Godavari"
+    ],
+    "splitComplexity": "DIRECT_SUBSET_SINGLE_PARENT",
+    "cattle2019Actual": null,
+    "buffalo2019Actual": null,
+    "sheep2019Actual": null,
+    "goat2019Actual": null,
+    "harmonizationStatus": "UNAVAILABLE_PENDING_MANDAL_MICRODATA",
+    "parent13EnvelopeCattleMax": 396021,
+    "parent13EnvelopeBuffaloMax": 585246,
+    "parent13EnvelopeSheepMax": 316480,
+    "parent13EnvelopeGoatMax": 318696,
+    "proportionalAllocationProhibited": true,
+    "methodologyNote": "Kakinada is a strict geographic subset of original East Godavari district. Proportional disaggregation by area or mandal count is prohibited because livestock density varies sharply across urban/rural mandals."
+  },
+  {
+    "district26Id": "east-godavari",
+    "district26Name": "East Godavari",
+    "lgdDistrictCode": 505,
+    "parent13Districts": [
+      "East Godavari",
+      "West Godavari"
+    ],
+    "splitComplexity": "MULTI_PARENT_REORGANISATION",
+    "cattle2019Actual": null,
+    "buffalo2019Actual": null,
+    "sheep2019Actual": null,
+    "goat2019Actual": null,
+    "harmonizationStatus": "UNAVAILABLE_PENDING_MANDAL_MICRODATA",
+    "parent13EnvelopeCattleMax": 597123,
+    "parent13EnvelopeBuffaloMax": 1213155,
+    "parent13EnvelopeSheepMax": 795031,
+    "parent13EnvelopeGoatMax": 525763,
+    "proportionalAllocationProhibited": true,
+    "methodologyNote": "East Godavari merges mandals from East Godavari & West Godavari. Official 20th Livestock Census (2019) counts exist only at 13-district level; mandal-level LGD microdata are required for bottom-up aggregation."
+  },
+  {
+    "district26Id": "konaseema",
+    "district26Name": "Dr. B.R. Ambedkar Konaseema",
+    "lgdDistrictCode": 747,
+    "parent13Districts": [
+      "East Godavari"
+    ],
+    "splitComplexity": "DIRECT_SUBSET_SINGLE_PARENT",
+    "cattle2019Actual": null,
+    "buffalo2019Actual": null,
+    "sheep2019Actual": null,
+    "goat2019Actual": null,
+    "harmonizationStatus": "UNAVAILABLE_PENDING_MANDAL_MICRODATA",
+    "parent13EnvelopeCattleMax": 396021,
+    "parent13EnvelopeBuffaloMax": 585246,
+    "parent13EnvelopeSheepMax": 316480,
+    "parent13EnvelopeGoatMax": 318696,
+    "proportionalAllocationProhibited": true,
+    "methodologyNote": "Dr. B.R. Ambedkar Konaseema is a strict geographic subset of original East Godavari district. Proportional disaggregation by area or mandal count is prohibited because livestock density varies sharply across urban/rural mandals."
+  },
+  {
+    "district26Id": "west-godavari",
+    "district26Name": "West Godavari",
+    "lgdDistrictCode": 523,
+    "parent13Districts": [
+      "West Godavari"
+    ],
+    "splitComplexity": "DIRECT_SUBSET_SINGLE_PARENT",
+    "cattle2019Actual": null,
+    "buffalo2019Actual": null,
+    "sheep2019Actual": null,
+    "goat2019Actual": null,
+    "harmonizationStatus": "UNAVAILABLE_PENDING_MANDAL_MICRODATA",
+    "parent13EnvelopeCattleMax": 201102,
+    "parent13EnvelopeBuffaloMax": 627909,
+    "parent13EnvelopeSheepMax": 478551,
+    "parent13EnvelopeGoatMax": 207067,
+    "proportionalAllocationProhibited": true,
+    "methodologyNote": "West Godavari is a strict geographic subset of original West Godavari district. Proportional disaggregation by area or mandal count is prohibited because livestock density varies sharply across urban/rural mandals."
+  },
+  {
+    "district26Id": "eluru",
+    "district26Name": "Eluru",
+    "lgdDistrictCode": 748,
+    "parent13Districts": [
+      "West Godavari",
+      "Krishna"
+    ],
+    "splitComplexity": "MULTI_PARENT_REORGANISATION",
+    "cattle2019Actual": null,
+    "buffalo2019Actual": null,
+    "sheep2019Actual": null,
+    "goat2019Actual": null,
+    "harmonizationStatus": "UNAVAILABLE_PENDING_MANDAL_MICRODATA",
+    "parent13EnvelopeCattleMax": 279948,
+    "parent13EnvelopeBuffaloMax": 1297682,
+    "parent13EnvelopeSheepMax": 1071558,
+    "parent13EnvelopeGoatMax": 404053,
+    "proportionalAllocationProhibited": true,
+    "methodologyNote": "Eluru merges mandals from West Godavari & Krishna. Official 20th Livestock Census (2019) counts exist only at 13-district level; mandal-level LGD microdata are required for bottom-up aggregation."
+  },
+  {
+    "district26Id": "krishna",
+    "district26Name": "Krishna",
+    "lgdDistrictCode": 510,
+    "parent13Districts": [
+      "Krishna"
+    ],
+    "splitComplexity": "DIRECT_SUBSET_SINGLE_PARENT",
+    "cattle2019Actual": null,
+    "buffalo2019Actual": null,
+    "sheep2019Actual": null,
+    "goat2019Actual": null,
+    "harmonizationStatus": "UNAVAILABLE_PENDING_MANDAL_MICRODATA",
+    "parent13EnvelopeCattleMax": 78846,
+    "parent13EnvelopeBuffaloMax": 669773,
+    "parent13EnvelopeSheepMax": 593007,
+    "parent13EnvelopeGoatMax": 196986,
+    "proportionalAllocationProhibited": true,
+    "methodologyNote": "Krishna is a strict geographic subset of original Krishna district. Proportional disaggregation by area or mandal count is prohibited because livestock density varies sharply across urban/rural mandals."
+  },
+  {
+    "district26Id": "ntr",
+    "district26Name": "NTR",
+    "lgdDistrictCode": 749,
+    "parent13Districts": [
+      "Krishna"
+    ],
+    "splitComplexity": "DIRECT_SUBSET_SINGLE_PARENT",
+    "cattle2019Actual": null,
+    "buffalo2019Actual": null,
+    "sheep2019Actual": null,
+    "goat2019Actual": null,
+    "harmonizationStatus": "UNAVAILABLE_PENDING_MANDAL_MICRODATA",
+    "parent13EnvelopeCattleMax": 78846,
+    "parent13EnvelopeBuffaloMax": 669773,
+    "parent13EnvelopeSheepMax": 593007,
+    "parent13EnvelopeGoatMax": 196986,
+    "proportionalAllocationProhibited": true,
+    "methodologyNote": "NTR is a strict geographic subset of original Krishna district. Proportional disaggregation by area or mandal count is prohibited because livestock density varies sharply across urban/rural mandals."
+  },
+  {
+    "district26Id": "guntur",
+    "district26Name": "Guntur",
+    "lgdDistrictCode": 506,
+    "parent13Districts": [
+      "Guntur"
+    ],
+    "splitComplexity": "DIRECT_SUBSET_SINGLE_PARENT",
+    "cattle2019Actual": null,
+    "buffalo2019Actual": null,
+    "sheep2019Actual": null,
+    "goat2019Actual": null,
+    "harmonizationStatus": "UNAVAILABLE_PENDING_MANDAL_MICRODATA",
+    "parent13EnvelopeCattleMax": 95927,
+    "parent13EnvelopeBuffaloMax": 882347,
+    "parent13EnvelopeSheepMax": 704863,
+    "parent13EnvelopeGoatMax": 196153,
+    "proportionalAllocationProhibited": true,
+    "methodologyNote": "Guntur is a strict geographic subset of original Guntur district. Proportional disaggregation by area or mandal count is prohibited because livestock density varies sharply across urban/rural mandals."
+  },
+  {
+    "district26Id": "palnadu",
+    "district26Name": "Palnadu",
+    "lgdDistrictCode": 751,
+    "parent13Districts": [
+      "Guntur"
+    ],
+    "splitComplexity": "DIRECT_SUBSET_SINGLE_PARENT",
+    "cattle2019Actual": null,
+    "buffalo2019Actual": null,
+    "sheep2019Actual": null,
+    "goat2019Actual": null,
+    "harmonizationStatus": "UNAVAILABLE_PENDING_MANDAL_MICRODATA",
+    "parent13EnvelopeCattleMax": 95927,
+    "parent13EnvelopeBuffaloMax": 882347,
+    "parent13EnvelopeSheepMax": 704863,
+    "parent13EnvelopeGoatMax": 196153,
+    "proportionalAllocationProhibited": true,
+    "methodologyNote": "Palnadu is a strict geographic subset of original Guntur district. Proportional disaggregation by area or mandal count is prohibited because livestock density varies sharply across urban/rural mandals."
+  },
+  {
+    "district26Id": "bapatla",
+    "district26Name": "Bapatla",
+    "lgdDistrictCode": 750,
+    "parent13Districts": [
+      "Guntur",
+      "Prakasam"
+    ],
+    "splitComplexity": "MULTI_PARENT_REORGANISATION",
+    "cattle2019Actual": null,
+    "buffalo2019Actual": null,
+    "sheep2019Actual": null,
+    "goat2019Actual": null,
+    "harmonizationStatus": "UNAVAILABLE_PENDING_MANDAL_MICRODATA",
+    "parent13EnvelopeCattleMax": 164236,
+    "parent13EnvelopeBuffaloMax": 1808998,
+    "parent13EnvelopeSheepMax": 2738342,
+    "parent13EnvelopeGoatMax": 694625,
+    "proportionalAllocationProhibited": true,
+    "methodologyNote": "Bapatla merges mandals from Guntur & Prakasam. Official 20th Livestock Census (2019) counts exist only at 13-district level; mandal-level LGD microdata are required for bottom-up aggregation."
+  },
+  {
+    "district26Id": "prakasam",
+    "district26Name": "Prakasam",
+    "lgdDistrictCode": 517,
+    "parent13Districts": [
+      "Prakasam"
+    ],
+    "splitComplexity": "DIRECT_SUBSET_SINGLE_PARENT",
+    "cattle2019Actual": null,
+    "buffalo2019Actual": null,
+    "sheep2019Actual": null,
+    "goat2019Actual": null,
+    "harmonizationStatus": "UNAVAILABLE_PENDING_MANDAL_MICRODATA",
+    "parent13EnvelopeCattleMax": 68309,
+    "parent13EnvelopeBuffaloMax": 926651,
+    "parent13EnvelopeSheepMax": 2033479,
+    "parent13EnvelopeGoatMax": 498472,
+    "proportionalAllocationProhibited": true,
+    "methodologyNote": "Prakasam is a strict geographic subset of original Prakasam district. Proportional disaggregation by area or mandal count is prohibited because livestock density varies sharply across urban/rural mandals."
+  },
+  {
+    "district26Id": "nellore",
+    "district26Name": "Sri Potti Sriramulu Nellore",
+    "lgdDistrictCode": 515,
+    "parent13Districts": [
+      "SPSR Nellore",
+      "Prakasam"
+    ],
+    "splitComplexity": "MULTI_PARENT_REORGANISATION",
+    "cattle2019Actual": null,
+    "buffalo2019Actual": null,
+    "sheep2019Actual": null,
+    "goat2019Actual": null,
+    "harmonizationStatus": "UNAVAILABLE_PENDING_MANDAL_MICRODATA",
+    "parent13EnvelopeCattleMax": 176167,
+    "parent13EnvelopeBuffaloMax": 1672480,
+    "parent13EnvelopeSheepMax": 3404291,
+    "parent13EnvelopeGoatMax": 952292,
+    "proportionalAllocationProhibited": true,
+    "methodologyNote": "Sri Potti Sriramulu Nellore merges mandals from SPSR Nellore & Prakasam. Official 20th Livestock Census (2019) counts exist only at 13-district level; mandal-level LGD microdata are required for bottom-up aggregation."
+  },
+  {
+    "district26Id": "kurnool",
+    "district26Name": "Kurnool",
+    "lgdDistrictCode": 511,
+    "parent13Districts": [
+      "Kurnool"
+    ],
+    "splitComplexity": "DIRECT_SUBSET_SINGLE_PARENT",
+    "cattle2019Actual": null,
+    "buffalo2019Actual": null,
+    "sheep2019Actual": null,
+    "goat2019Actual": null,
+    "harmonizationStatus": "UNAVAILABLE_PENDING_MANDAL_MICRODATA",
+    "parent13EnvelopeCattleMax": 356122,
+    "parent13EnvelopeBuffaloMax": 419855,
+    "parent13EnvelopeSheepMax": 1985957,
+    "parent13EnvelopeGoatMax": 610574,
+    "proportionalAllocationProhibited": true,
+    "methodologyNote": "Kurnool is a strict geographic subset of original Kurnool district. Proportional disaggregation by area or mandal count is prohibited because livestock density varies sharply across urban/rural mandals."
+  },
+  {
+    "district26Id": "nandyal",
+    "district26Name": "Nandyal",
+    "lgdDistrictCode": 755,
+    "parent13Districts": [
+      "Kurnool"
+    ],
+    "splitComplexity": "DIRECT_SUBSET_SINGLE_PARENT",
+    "cattle2019Actual": null,
+    "buffalo2019Actual": null,
+    "sheep2019Actual": null,
+    "goat2019Actual": null,
+    "harmonizationStatus": "UNAVAILABLE_PENDING_MANDAL_MICRODATA",
+    "parent13EnvelopeCattleMax": 356122,
+    "parent13EnvelopeBuffaloMax": 419855,
+    "parent13EnvelopeSheepMax": 1985957,
+    "parent13EnvelopeGoatMax": 610574,
+    "proportionalAllocationProhibited": true,
+    "methodologyNote": "Nandyal is a strict geographic subset of original Kurnool district. Proportional disaggregation by area or mandal count is prohibited because livestock density varies sharply across urban/rural mandals."
+  },
+  {
+    "district26Id": "ananthapuramu",
+    "district26Name": "Ananthapuramu",
+    "lgdDistrictCode": 502,
+    "parent13Districts": [
+      "Ananthapuramu"
+    ],
+    "splitComplexity": "DIRECT_SUBSET_SINGLE_PARENT",
+    "cattle2019Actual": null,
+    "buffalo2019Actual": null,
+    "sheep2019Actual": null,
+    "goat2019Actual": null,
+    "harmonizationStatus": "UNAVAILABLE_PENDING_MANDAL_MICRODATA",
+    "parent13EnvelopeCattleMax": 497102,
+    "parent13EnvelopeBuffaloMax": 285443,
+    "parent13EnvelopeSheepMax": 4926587,
+    "parent13EnvelopeGoatMax": 884186,
+    "proportionalAllocationProhibited": true,
+    "methodologyNote": "Ananthapuramu is a strict geographic subset of original Ananthapuramu district. Proportional disaggregation by area or mandal count is prohibited because livestock density varies sharply across urban/rural mandals."
+  },
+  {
+    "district26Id": "sri-sathya-sai",
+    "district26Name": "Sri Sathya Sai",
+    "lgdDistrictCode": 754,
+    "parent13Districts": [
+      "Ananthapuramu"
+    ],
+    "splitComplexity": "DIRECT_SUBSET_SINGLE_PARENT",
+    "cattle2019Actual": null,
+    "buffalo2019Actual": null,
+    "sheep2019Actual": null,
+    "goat2019Actual": null,
+    "harmonizationStatus": "UNAVAILABLE_PENDING_MANDAL_MICRODATA",
+    "parent13EnvelopeCattleMax": 497102,
+    "parent13EnvelopeBuffaloMax": 285443,
+    "parent13EnvelopeSheepMax": 4926587,
+    "parent13EnvelopeGoatMax": 884186,
+    "proportionalAllocationProhibited": true,
+    "methodologyNote": "Sri Sathya Sai is a strict geographic subset of original Ananthapuramu district. Proportional disaggregation by area or mandal count is prohibited because livestock density varies sharply across urban/rural mandals."
+  },
+  {
+    "district26Id": "ysr-kadapa",
+    "district26Name": "YSR Kadapa",
+    "lgdDistrictCode": 504,
+    "parent13Districts": [
+      "Y.S.R. Kadapa"
+    ],
+    "splitComplexity": "DIRECT_SUBSET_SINGLE_PARENT",
+    "cattle2019Actual": null,
+    "buffalo2019Actual": null,
+    "sheep2019Actual": null,
+    "goat2019Actual": null,
+    "harmonizationStatus": "UNAVAILABLE_PENDING_MANDAL_MICRODATA",
+    "parent13EnvelopeCattleMax": 137099,
+    "parent13EnvelopeBuffaloMax": 486581,
+    "parent13EnvelopeSheepMax": 1869861,
+    "parent13EnvelopeGoatMax": 578607,
+    "proportionalAllocationProhibited": true,
+    "methodologyNote": "YSR Kadapa is a strict geographic subset of original Y.S.R. Kadapa district. Proportional disaggregation by area or mandal count is prohibited because livestock density varies sharply across urban/rural mandals."
+  },
+  {
+    "district26Id": "annamayya",
+    "district26Name": "Annamayya",
+    "lgdDistrictCode": 753,
+    "parent13Districts": [
+      "Y.S.R. Kadapa",
+      "Chittoor"
+    ],
+    "splitComplexity": "MULTI_PARENT_REORGANISATION",
+    "cattle2019Actual": null,
+    "buffalo2019Actual": null,
+    "sheep2019Actual": null,
+    "goat2019Actual": null,
+    "harmonizationStatus": "UNAVAILABLE_PENDING_MANDAL_MICRODATA",
+    "parent13EnvelopeCattleMax": 1087125,
+    "parent13EnvelopeBuffaloMax": 573261,
+    "parent13EnvelopeSheepMax": 3566559,
+    "parent13EnvelopeGoatMax": 1113670,
+    "proportionalAllocationProhibited": true,
+    "methodologyNote": "Annamayya merges mandals from Y.S.R. Kadapa & Chittoor. Official 20th Livestock Census (2019) counts exist only at 13-district level; mandal-level LGD microdata are required for bottom-up aggregation."
+  },
+  {
+    "district26Id": "chittoor",
+    "district26Name": "Chittoor",
+    "lgdDistrictCode": 503,
+    "parent13Districts": [
+      "Chittoor"
+    ],
+    "splitComplexity": "DIRECT_SUBSET_SINGLE_PARENT",
+    "cattle2019Actual": null,
+    "buffalo2019Actual": null,
+    "sheep2019Actual": null,
+    "goat2019Actual": null,
+    "harmonizationStatus": "UNAVAILABLE_PENDING_MANDAL_MICRODATA",
+    "parent13EnvelopeCattleMax": 950026,
+    "parent13EnvelopeBuffaloMax": 86680,
+    "parent13EnvelopeSheepMax": 1696698,
+    "parent13EnvelopeGoatMax": 535063,
+    "proportionalAllocationProhibited": true,
+    "methodologyNote": "Chittoor is a strict geographic subset of original Chittoor district. Proportional disaggregation by area or mandal count is prohibited because livestock density varies sharply across urban/rural mandals."
+  },
+  {
+    "district26Id": "tirupati",
+    "district26Name": "Tirupati",
+    "lgdDistrictCode": 752,
+    "parent13Districts": [
+      "Chittoor",
+      "SPSR Nellore"
+    ],
+    "splitComplexity": "MULTI_PARENT_REORGANISATION",
+    "cattle2019Actual": null,
+    "buffalo2019Actual": null,
+    "sheep2019Actual": null,
+    "goat2019Actual": null,
+    "harmonizationStatus": "UNAVAILABLE_PENDING_MANDAL_MICRODATA",
+    "parent13EnvelopeCattleMax": 1057884,
+    "parent13EnvelopeBuffaloMax": 832509,
+    "parent13EnvelopeSheepMax": 3067510,
+    "parent13EnvelopeGoatMax": 988883,
+    "proportionalAllocationProhibited": true,
+    "methodologyNote": "Tirupati merges mandals from Chittoor & SPSR Nellore. Official 20th Livestock Census (2019) counts exist only at 13-district level; mandal-level LGD microdata are required for bottom-up aggregation."
+  }
+]

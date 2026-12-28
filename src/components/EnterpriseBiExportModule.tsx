@@ -39,6 +39,7 @@ import {
   createDatasetManifest,
   publishDistrictOverride,
 } from '../services/firestoreService';
+import { EnterpriseBiWorkbench } from './bi/EnterpriseBiWorkbench';
 
 interface EnterpriseBiExportModuleProps {
   analytics: ComputedDistrictAnalytics[];
@@ -292,7 +293,7 @@ export const EnterpriseBiExportModule: React.FC<EnterpriseBiExportModuleProps> =
         throw new Error(errBody?.error || `Dossier export failed (HTTP ${resp.status})`);
       }
       const shaHeader = resp.headers.get('x-content-sha256') || '';
-      const filename = `ap-cabinet-dossier-${dossierStrategy}-${dossierShock}.pdf`;
+      const filename = `vijayaap-cabinet-dossier-${dossierStrategy}-${dossierShock}.pdf`;
       const blob = await resp.blob();
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -361,7 +362,7 @@ export const EnterpriseBiExportModule: React.FC<EnterpriseBiExportModuleProps> =
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'ap-des-official-26-district-template.csv';
+    a.download = 'vijayaap-des-official-26-district-template.csv';
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -451,6 +452,7 @@ export const EnterpriseBiExportModule: React.FC<EnterpriseBiExportModuleProps> =
 
   return (
     <div className="space-y-6">
+      <EnterpriseBiWorkbench analytics={analytics} selectedDistrictId={selectedDistrictId} />
       {/* Header & Workspace Mode Switcher */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between border-b border-slate-200 dark:border-slate-800 pb-5">
         <div>
@@ -882,7 +884,7 @@ export const EnterpriseBiExportModule: React.FC<EnterpriseBiExportModuleProps> =
                   onClick={() =>
                     downloadFromApi(
                       '/api/v1/bi/powerbi-template.m',
-                      'ap-economic-intelligence-powerbi.m',
+                      'vijayaap-powerbi-connector.m',
                       'm-script'
                     )
                   }

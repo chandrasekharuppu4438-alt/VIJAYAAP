@@ -1,0 +1,644 @@
+[
+  {
+    "districtId": "srikakulam",
+    "canonicalName": "Srikakulam",
+    "lgdDistrictCode": 519,
+    "apStateCode": 28,
+    "region": "North Andhra",
+    "predecessor13Names": [
+      "Srikakulam"
+    ],
+    "predecessor13LgdCodes": [
+      519
+    ],
+    "census2001Code": "11",
+    "census2011Code": "542",
+    "gazetteMandals2022": 30,
+    "lgdMatchedMandals": 30,
+    "lgdVillagesCount": 1472,
+    "geoAreaSqKm": 4477.69,
+    "centroidLngLat": [
+      84.00971,
+      18.58538
+    ],
+    "post2025Note": null
+  },
+  {
+    "districtId": "parvathipuram-manyam",
+    "canonicalName": "Parvathipuram Manyam",
+    "lgdDistrictCode": 743,
+    "apStateCode": 28,
+    "region": "North Andhra",
+    "predecessor13Names": [
+      "Vizianagaram",
+      "Srikakulam"
+    ],
+    "predecessor13LgdCodes": [
+      521,
+      519
+    ],
+    "census2001Code": null,
+    "census2011Code": null,
+    "gazetteMandals2022": 15,
+    "lgdMatchedMandals": 15,
+    "lgdVillagesCount": 967,
+    "geoAreaSqKm": 3645,
+    "centroidLngLat": [
+      83.51996,
+      18.71768
+    ],
+    "post2025Note": null
+  },
+  {
+    "districtId": "vizianagaram",
+    "canonicalName": "Vizianagaram",
+    "lgdDistrictCode": 521,
+    "apStateCode": 28,
+    "region": "North Andhra",
+    "predecessor13Names": [
+      "Vizianagaram",
+      "Srikakulam"
+    ],
+    "predecessor13LgdCodes": [
+      521,
+      519
+    ],
+    "census2001Code": "12",
+    "census2011Code": "543",
+    "gazetteMandals2022": 27,
+    "lgdMatchedMandals": 28,
+    "lgdVillagesCount": 983,
+    "geoAreaSqKm": 3885.16,
+    "centroidLngLat": [
+      83.47087,
+      18.33435
+    ],
+    "post2025Note": null
+  },
+  {
+    "districtId": "visakhapatnam",
+    "canonicalName": "Visakhapatnam",
+    "lgdDistrictCode": 520,
+    "apStateCode": 28,
+    "region": "North Andhra",
+    "predecessor13Names": [
+      "Visakhapatnam"
+    ],
+    "predecessor13LgdCodes": [
+      520
+    ],
+    "census2001Code": "13",
+    "census2011Code": "544",
+    "gazetteMandals2022": 11,
+    "lgdMatchedMandals": 11,
+    "lgdVillagesCount": 165,
+    "geoAreaSqKm": 994.83,
+    "centroidLngLat": [
+      83.30285,
+      17.8152
+    ],
+    "post2025Note": null
+  },
+  {
+    "districtId": "anakapalli",
+    "canonicalName": "Anakapalli",
+    "lgdDistrictCode": 744,
+    "apStateCode": 28,
+    "region": "North Andhra",
+    "predecessor13Names": [
+      "Visakhapatnam"
+    ],
+    "predecessor13LgdCodes": [
+      520
+    ],
+    "census2001Code": null,
+    "census2011Code": null,
+    "gazetteMandals2022": 24,
+    "lgdMatchedMandals": 24,
+    "lgdVillagesCount": 740,
+    "geoAreaSqKm": 4040.56,
+    "centroidLngLat": [
+      82.74764,
+      17.67716
+    ],
+    "post2025Note": null
+  },
+  {
+    "districtId": "alluri-sitharama-raju",
+    "canonicalName": "Alluri Sitharama Raju",
+    "lgdDistrictCode": 745,
+    "apStateCode": 28,
+    "region": "North Andhra",
+    "predecessor13Names": [
+      "Visakhapatnam",
+      "East Godavari"
+    ],
+    "predecessor13LgdCodes": [
+      520,
+      505
+    ],
+    "census2001Code": null,
+    "census2011Code": null,
+    "gazetteMandals2022": 22,
+    "lgdMatchedMandals": 23,
+    "lgdVillagesCount": 3311,
+    "geoAreaSqKm": 12731.08,
+    "centroidLngLat": [
+      82.27223,
+      17.8226
+    ],
+    "post2025Note": "Post-2025 LGD evolution carved Polavaram (LGD 791, 12 mandals) from ASR/Eluru tribal belt; canonical VIJAYAAP baseline retains April 2022 26-district geometry."
+  },
+  {
+    "districtId": "kakinada",
+    "canonicalName": "Kakinada",
+    "lgdDistrictCode": 746,
+    "apStateCode": 28,
+    "region": "Coastal Andhra",
+    "predecessor13Names": [
+      "East Godavari"
+    ],
+    "predecessor13LgdCodes": [
+      505
+    ],
+    "census2001Code": null,
+    "census2011Code": null,
+    "gazetteMandals2022": 21,
+    "lgdMatchedMandals": 21,
+    "lgdVillagesCount": 436,
+    "geoAreaSqKm": 3423.19,
+    "centroidLngLat": [
+      82.20144,
+      17.12885
+    ],
+    "post2025Note": null
+  },
+  {
+    "districtId": "east-godavari",
+    "canonicalName": "East Godavari",
+    "lgdDistrictCode": 505,
+    "apStateCode": 28,
+    "region": "Coastal Andhra",
+    "predecessor13Names": [
+      "East Godavari",
+      "West Godavari"
+    ],
+    "predecessor13LgdCodes": [
+      505,
+      523
+    ],
+    "census2001Code": "14",
+    "census2011Code": "545",
+    "gazetteMandals2022": 19,
+    "lgdMatchedMandals": 22,
+    "lgdVillagesCount": 323,
+    "geoAreaSqKm": 2628.6,
+    "centroidLngLat": [
+      81.73024,
+      17.02158
+    ],
+    "post2025Note": null
+  },
+  {
+    "districtId": "konaseema",
+    "canonicalName": "Dr. B.R. Ambedkar Konaseema",
+    "lgdDistrictCode": 747,
+    "apStateCode": 28,
+    "region": "Coastal Andhra",
+    "predecessor13Names": [
+      "East Godavari"
+    ],
+    "predecessor13LgdCodes": [
+      505
+    ],
+    "census2001Code": null,
+    "census2011Code": null,
+    "gazetteMandals2022": 22,
+    "lgdMatchedMandals": 19,
+    "lgdVillagesCount": 283,
+    "geoAreaSqKm": 2254.65,
+    "centroidLngLat": [
+      81.99899,
+      16.67408
+    ],
+    "post2025Note": null
+  },
+  {
+    "districtId": "west-godavari",
+    "canonicalName": "West Godavari",
+    "lgdDistrictCode": 523,
+    "apStateCode": 28,
+    "region": "Coastal Andhra",
+    "predecessor13Names": [
+      "West Godavari"
+    ],
+    "predecessor13LgdCodes": [
+      523
+    ],
+    "census2001Code": "15",
+    "census2011Code": "546",
+    "gazetteMandals2022": 20,
+    "lgdMatchedMandals": 20,
+    "lgdVillagesCount": 319,
+    "geoAreaSqKm": 2150.25,
+    "centroidLngLat": [
+      81.54683,
+      16.68495
+    ],
+    "post2025Note": null
+  },
+  {
+    "districtId": "eluru",
+    "canonicalName": "Eluru",
+    "lgdDistrictCode": 748,
+    "apStateCode": 28,
+    "region": "Coastal Andhra",
+    "predecessor13Names": [
+      "West Godavari",
+      "Krishna"
+    ],
+    "predecessor13LgdCodes": [
+      523,
+      510
+    ],
+    "census2001Code": null,
+    "census2011Code": null,
+    "gazetteMandals2022": 27,
+    "lgdMatchedMandals": 28,
+    "lgdVillagesCount": 668,
+    "geoAreaSqKm": 6733.23,
+    "centroidLngLat": [
+      81.27644,
+      16.91122
+    ],
+    "post2025Note": "Post-2025 LGD evolution carved Polavaram (LGD 791, 12 mandals) from ASR/Eluru tribal belt; canonical VIJAYAAP baseline retains April 2022 26-district geometry."
+  },
+  {
+    "districtId": "krishna",
+    "canonicalName": "Krishna",
+    "lgdDistrictCode": 510,
+    "apStateCode": 28,
+    "region": "Coastal Andhra",
+    "predecessor13Names": [
+      "Krishna"
+    ],
+    "predecessor13LgdCodes": [
+      510
+    ],
+    "census2001Code": "16",
+    "census2011Code": "547",
+    "gazetteMandals2022": 25,
+    "lgdMatchedMandals": 26,
+    "lgdVillagesCount": 507,
+    "geoAreaSqKm": 3825.24,
+    "centroidLngLat": [
+      81.03339,
+      16.3381
+    ],
+    "post2025Note": null
+  },
+  {
+    "districtId": "ntr",
+    "canonicalName": "NTR",
+    "lgdDistrictCode": 749,
+    "apStateCode": 28,
+    "region": "Coastal Andhra",
+    "predecessor13Names": [
+      "Krishna"
+    ],
+    "predecessor13LgdCodes": [
+      510
+    ],
+    "census2001Code": null,
+    "census2011Code": null,
+    "gazetteMandals2022": 20,
+    "lgdMatchedMandals": 20,
+    "lgdVillagesCount": 327,
+    "geoAreaSqKm": 3306.02,
+    "centroidLngLat": [
+      80.4767,
+      16.83119
+    ],
+    "post2025Note": null
+  },
+  {
+    "districtId": "guntur",
+    "canonicalName": "Guntur",
+    "lgdDistrictCode": 506,
+    "apStateCode": 28,
+    "region": "Coastal Andhra",
+    "predecessor13Names": [
+      "Guntur"
+    ],
+    "predecessor13LgdCodes": [
+      506
+    ],
+    "census2001Code": "17",
+    "census2011Code": "548",
+    "gazetteMandals2022": 18,
+    "lgdMatchedMandals": 18,
+    "lgdVillagesCount": 224,
+    "geoAreaSqKm": 2426.08,
+    "centroidLngLat": [
+      80.42704,
+      16.2473
+    ],
+    "post2025Note": null
+  },
+  {
+    "districtId": "palnadu",
+    "canonicalName": "Palnadu",
+    "lgdDistrictCode": 751,
+    "apStateCode": 28,
+    "region": "Coastal Andhra",
+    "predecessor13Names": [
+      "Guntur"
+    ],
+    "predecessor13LgdCodes": [
+      506
+    ],
+    "census2001Code": null,
+    "census2011Code": null,
+    "gazetteMandals2022": 28,
+    "lgdMatchedMandals": 28,
+    "lgdVillagesCount": 364,
+    "geoAreaSqKm": 7319.97,
+    "centroidLngLat": [
+      79.94044,
+      16.30003
+    ],
+    "post2025Note": null
+  },
+  {
+    "districtId": "bapatla",
+    "canonicalName": "Bapatla",
+    "lgdDistrictCode": 750,
+    "apStateCode": 28,
+    "region": "Coastal Andhra",
+    "predecessor13Names": [
+      "Guntur",
+      "Prakasam"
+    ],
+    "predecessor13LgdCodes": [
+      506,
+      517
+    ],
+    "census2001Code": null,
+    "census2011Code": null,
+    "gazetteMandals2022": 25,
+    "lgdMatchedMandals": 20,
+    "lgdVillagesCount": 211,
+    "geoAreaSqKm": 3902.52,
+    "centroidLngLat": [
+      80.3535,
+      15.89704
+    ],
+    "post2025Note": null
+  },
+  {
+    "districtId": "prakasam",
+    "canonicalName": "Prakasam",
+    "lgdDistrictCode": 517,
+    "apStateCode": 28,
+    "region": "Coastal Andhra",
+    "predecessor13Names": [
+      "Prakasam"
+    ],
+    "predecessor13LgdCodes": [
+      517
+    ],
+    "census2001Code": "18",
+    "census2011Code": "549",
+    "gazetteMandals2022": 38,
+    "lgdMatchedMandals": 49,
+    "lgdVillagesCount": 1030,
+    "geoAreaSqKm": 14301.77,
+    "centroidLngLat": [
+      79.63276,
+      15.42672
+    ],
+    "post2025Note": "Post-2025 LGD evolution carved Markapuram (LGD 790, 21 mandals) from Prakasam; canonical VIJAYAAP baseline retains April 2022 26-district geometry."
+  },
+  {
+    "districtId": "nellore",
+    "canonicalName": "Sri Potti Sriramulu Nellore",
+    "lgdDistrictCode": 515,
+    "apStateCode": 28,
+    "region": "Coastal Andhra",
+    "predecessor13Names": [
+      "SPSR Nellore",
+      "Prakasam"
+    ],
+    "predecessor13LgdCodes": [
+      515,
+      517
+    ],
+    "census2001Code": "19",
+    "census2011Code": "550",
+    "gazetteMandals2022": 38,
+    "lgdMatchedMandals": 36,
+    "lgdVillagesCount": 718,
+    "geoAreaSqKm": 10445.42,
+    "centroidLngLat": [
+      79.58593,
+      14.73536
+    ],
+    "post2025Note": null
+  },
+  {
+    "districtId": "kurnool",
+    "canonicalName": "Kurnool",
+    "lgdDistrictCode": 511,
+    "apStateCode": 28,
+    "region": "Rayalaseema",
+    "predecessor13Names": [
+      "Kurnool"
+    ],
+    "predecessor13LgdCodes": [
+      511
+    ],
+    "census2001Code": "21",
+    "census2011Code": "552",
+    "gazetteMandals2022": 26,
+    "lgdMatchedMandals": 27,
+    "lgdVillagesCount": 472,
+    "geoAreaSqKm": 7924.12,
+    "centroidLngLat": [
+      77.69759,
+      15.54477
+    ],
+    "post2025Note": null
+  },
+  {
+    "districtId": "nandyal",
+    "canonicalName": "Nandyal",
+    "lgdDistrictCode": 755,
+    "apStateCode": 28,
+    "region": "Rayalaseema",
+    "predecessor13Names": [
+      "Kurnool"
+    ],
+    "predecessor13LgdCodes": [
+      511
+    ],
+    "census2001Code": null,
+    "census2011Code": null,
+    "gazetteMandals2022": 29,
+    "lgdMatchedMandals": 30,
+    "lgdVillagesCount": 457,
+    "geoAreaSqKm": 9785.86,
+    "centroidLngLat": [
+      78.21212,
+      15.41431
+    ],
+    "post2025Note": null
+  },
+  {
+    "districtId": "ananthapuramu",
+    "canonicalName": "Ananthapuramu",
+    "lgdDistrictCode": 502,
+    "apStateCode": 28,
+    "region": "Rayalaseema",
+    "predecessor13Names": [
+      "Ananthapuramu"
+    ],
+    "predecessor13LgdCodes": [
+      502
+    ],
+    "census2001Code": "22",
+    "census2011Code": "553",
+    "gazetteMandals2022": 31,
+    "lgdMatchedMandals": 32,
+    "lgdVillagesCount": 506,
+    "geoAreaSqKm": 10239.42,
+    "centroidLngLat": [
+      77.52726,
+      14.74642
+    ],
+    "post2025Note": null
+  },
+  {
+    "districtId": "sri-sathya-sai",
+    "canonicalName": "Sri Sathya Sai",
+    "lgdDistrictCode": 754,
+    "apStateCode": 28,
+    "region": "Rayalaseema",
+    "predecessor13Names": [
+      "Ananthapuramu"
+    ],
+    "predecessor13LgdCodes": [
+      502
+    ],
+    "census2001Code": null,
+    "census2011Code": null,
+    "gazetteMandals2022": 32,
+    "lgdMatchedMandals": 32,
+    "lgdVillagesCount": 458,
+    "geoAreaSqKm": 8980.73,
+    "centroidLngLat": [
+      77.70263,
+      14.11853
+    ],
+    "post2025Note": null
+  },
+  {
+    "districtId": "ysr-kadapa",
+    "canonicalName": "YSR Kadapa",
+    "lgdDistrictCode": 504,
+    "apStateCode": 28,
+    "region": "Rayalaseema",
+    "predecessor13Names": [
+      "Y.S.R. Kadapa"
+    ],
+    "predecessor13LgdCodes": [
+      504
+    ],
+    "census2001Code": "20",
+    "census2011Code": "551",
+    "gazetteMandals2022": 36,
+    "lgdMatchedMandals": 40,
+    "lgdVillagesCount": 802,
+    "geoAreaSqKm": 10262.02,
+    "centroidLngLat": [
+      78.75631,
+      14.61143
+    ],
+    "post2025Note": null
+  },
+  {
+    "districtId": "annamayya",
+    "canonicalName": "Annamayya",
+    "lgdDistrictCode": 753,
+    "apStateCode": 28,
+    "region": "Rayalaseema",
+    "predecessor13Names": [
+      "Y.S.R. Kadapa",
+      "Chittoor"
+    ],
+    "predecessor13LgdCodes": [
+      504,
+      503
+    ],
+    "census2001Code": null,
+    "census2011Code": null,
+    "gazetteMandals2022": 30,
+    "lgdMatchedMandals": 25,
+    "lgdVillagesCount": 362,
+    "geoAreaSqKm": 8970.65,
+    "centroidLngLat": [
+      78.84576,
+      13.96448
+    ],
+    "post2025Note": null
+  },
+  {
+    "districtId": "chittoor",
+    "canonicalName": "Chittoor",
+    "lgdDistrictCode": 503,
+    "apStateCode": 28,
+    "region": "Rayalaseema",
+    "predecessor13Names": [
+      "Chittoor"
+    ],
+    "predecessor13LgdCodes": [
+      503
+    ],
+    "census2001Code": "23",
+    "census2011Code": "554",
+    "gazetteMandals2022": 31,
+    "lgdMatchedMandals": 28,
+    "lgdVillagesCount": 767,
+    "geoAreaSqKm": 6755.73,
+    "centroidLngLat": [
+      78.71851,
+      12.95252
+    ],
+    "post2025Note": null
+  },
+  {
+    "districtId": "tirupati",
+    "canonicalName": "Tirupati",
+    "lgdDistrictCode": 752,
+    "apStateCode": 28,
+    "region": "Rayalaseema",
+    "predecessor13Names": [
+      "Chittoor",
+      "SPSR Nellore"
+    ],
+    "predecessor13LgdCodes": [
+      503,
+      515
+    ],
+    "census2001Code": null,
+    "census2011Code": null,
+    "gazetteMandals2022": 34,
+    "lgdMatchedMandals": 36,
+    "lgdVillagesCount": 1082,
+    "geoAreaSqKm": 8478.67,
+    "centroidLngLat": [
+      79.57212,
+      13.80582
+    ],
+    "post2025Note": null
+  }
+]

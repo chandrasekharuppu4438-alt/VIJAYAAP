@@ -1,9 +1,9 @@
 services:
-  ap-economic-intelligence:
+  vijayaap:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: ap-economic-intelligence-ai
+    container_name: vijayaap-platform
     restart: unless-stopped
     ports:
       - "3000:3000"
@@ -18,7 +18,7 @@ services:
           cpus: "1.5"
           memory: 1024M
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/v1/health"]
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/v1/ready"]
       interval: 30s
       timeout: 5s
       retries: 3
